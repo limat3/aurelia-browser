@@ -866,13 +866,13 @@ pub const RESET_BODY: &str = reset_body(crate::platform_copy::PLATFORM);
 pub const fn daily_count_short(platform: Platform) -> &'static str {
     match platform {
         Platform::Mac => {
-            "Either way, Aurelia sends one anonymous “opened today” count a day, with its version and macOS version and no persistent ID."
+            "Aurelia sends no daily count either. What it records stays on this Mac."
         }
         Platform::Windows => {
-            "Either way, Aurelia sends one anonymous “opened today” count a day, with its version, that it runs on Windows, and no OS version or persistent ID."
+            "Aurelia sends no daily count either. What it records stays on this PC."
         }
         Platform::Linux => {
-            "Either way, Aurelia sends one anonymous “opened today” count a day, with its version, that it runs on Linux, and no OS version or persistent ID."
+            "Aurelia sends no daily count either. What it records stays on this computer."
         }
     }
 }
@@ -880,13 +880,13 @@ pub const fn daily_count_short(platform: Platform) -> &'static str {
 pub const fn sharing_footnote(platform: Platform) -> &'static str {
     match platform {
         Platform::Mac => {
-            "Sent to ardia.dev with a random ID made on this Mac, and kept on our own servers. No third parties. Turning this off stops it at once and deletes anything waiting to be sent. This setting doesn't sync."
+            "This version of Aurelia sends nothing, even with this on. What it records stays on this Mac. This setting doesn't sync."
         }
         Platform::Windows => {
-            "Sent to ardia.dev with a random ID made on this PC, and kept on our own servers. No third parties. Turning this off stops it at once and deletes anything waiting to be sent. This setting doesn't sync."
+            "This version of Aurelia sends nothing, even with this on. What it records stays on this PC. This setting doesn't sync."
         }
         Platform::Linux => {
-            "Sent to ardia.dev with a random ID made on this computer, and kept on our own servers. No third parties. Turning this off stops it at once and deletes anything waiting to be sent. This setting doesn't sync."
+            "This version of Aurelia sends nothing, even with this on. What it records stays on this computer. This setting doesn't sync."
         }
     }
 }
@@ -1121,10 +1121,10 @@ mod tests {
                 );
             }
         }
-        for platform in [Platform::Windows, Platform::Linux] {
-            assert!(daily_count_short(platform).contains("no OS version"));
+        for platform in [Platform::Mac, Platform::Windows, Platform::Linux] {
+            assert!(daily_count_short(platform).contains("no daily count"));
+            assert!(sharing_footnote(platform).contains("sends nothing"));
         }
-        assert!(daily_count_short(Platform::Mac).contains("macOS version"));
         assert_eq!(
             sharing_footnote(Platform::Mac).matches("this Mac").count(),
             1

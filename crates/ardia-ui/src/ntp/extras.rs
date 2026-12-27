@@ -854,7 +854,6 @@ impl NtpExtrasLayer {
             return;
         }
         let host = Arc::clone(&self.host);
-        let emit = self.emit.clone();
         let window_id = self.window_id.clone();
         let ui = ui.clone();
         window.defer(cx, move |window, cx| {
@@ -870,14 +869,7 @@ impl NtpExtrasLayer {
                 }
                 host.change_ntp_extras(leaving.change);
                 if leaving.report {
-                    emit.send(
-                        crate::report::sheet::open_report_from(
-                            &window_id,
-                            crate::report::state::ReportSource::CheckIn,
-                        ),
-                        window,
-                        cx,
-                    );
+                    host.run_app_command(window_id.clone(), "reportProblem");
                 }
             }
             if postcard_gone {

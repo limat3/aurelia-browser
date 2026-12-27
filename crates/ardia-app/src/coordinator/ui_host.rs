@@ -526,6 +526,11 @@ impl UiHost for AppCoordinator {
             .data_dir
             .as_deref()
             .map(crate::ntp_extras::extras)
+            .map(|mut extras| {
+                extras.telemetry.ask_done |=
+                    !ardia_telemetry::client::REPORTS_LEAVE_THIS_COMPUTER;
+                extras
+            })
             .unwrap_or_default()
     }
 
