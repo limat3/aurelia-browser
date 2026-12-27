@@ -282,7 +282,7 @@ fn extensions_case(cx: &mut TestAppContext, n: usize) -> Duration {
         json!({ "extensions": rows }),
     );
     handle.with_view(cx, |view, _, cx| {
-        view.go_to(crate::settings::rows::Pane::Profiles, cx);
+        view.go_to(crate::settings::rows::Pane::Plugins, cx);
         view.reveal("profiles.extensions", cx)
     });
     cx.run_until_parked();

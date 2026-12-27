@@ -10,7 +10,7 @@ use ardia_ui::popovers::toast::{TOAST_MS, next_toast_id};
 use crate::coordinator::AppCoordinator;
 
 pub const CONFIG_FILE: &str = "config.json";
-pub const WHERE: &str = "Settings › Advanced › Automation";
+pub const WHERE: &str = "Settings › Developer › Automation";
 const ICON: &str = "lock.fill";
 
 #[derive(Debug, Default)]

@@ -457,7 +457,7 @@ fn next_meeting_colors(p: &Palette, text: &str) -> (Hsla, Hsla) {
     if text == "Now" {
         (
             p.destructive,
-            crate::primitives::theme_bridge::hsla(ardia_theme::tokens::DARK.on_accent),
+            p.knob,
         )
     } else {
         (
@@ -992,10 +992,7 @@ mod tests {
         let state = crate::mock::fresh_state();
         for (appearance, expected) in [
             (gpui::WindowAppearance::Light, gpui::black()),
-            (
-                gpui::WindowAppearance::Dark,
-                crate::primitives::theme_bridge::hsla(ardia_theme::tokens::DARK.on_accent),
-            ),
+            (gpui::WindowAppearance::Dark, gpui::white()),
         ] {
             let p = crate::look::Look::new(&state, "w", appearance).p;
             assert_eq!(next_meeting_colors(&p, "48m"), (expected, p.on_go));

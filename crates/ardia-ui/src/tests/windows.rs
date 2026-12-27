@@ -614,7 +614,7 @@ fn settings_panes_controls_popups_and_history_work_end_to_end(cx: &mut TestAppCo
     scroll_to(&mut s, 240.);
     let tabs_y = offset(&s);
     assert!(tabs_y < px(0.));
-    s.click("settings-pane:Advanced");
+    s.click("settings-pane:Developer");
     assert_eq!(offset(&s), px(0.));
     scroll_to(&mut s, 120.);
     let adv_y = offset(&s);
@@ -797,7 +797,7 @@ fn sidebar_text_size_slider_keys_and_menu_resize_the_sidebar_live(cx: &mut TestA
     };
     let mut s = Win::settings_on(cx, "settings-pane:Appearance");
     s.reveal("appearance.sidebarTextSize");
-    assert_eq!(shown(&mut s), (13, Some("default".into()), 34.0));
+    assert_eq!(shown(&mut s), (13, Some("default".into()), 32.0));
     assert!(!s.has("sidebar-text-size-reset"));
 
     let slider = s.bounds("slider:sidebarTextSize").expect("slider");
@@ -826,7 +826,7 @@ fn sidebar_text_size_slider_keys_and_menu_resize_the_sidebar_live(cx: &mut TestA
         s.keys(key);
         assert_eq!(s.cfg().sidebar_text_size.pt(), points, "{key}");
     }
-    assert_eq!(shown(&mut s), (13, Some("default".into()), 34.0));
+    assert_eq!(shown(&mut s), (13, Some("default".into()), 32.0));
     s.keys("end");
     assert_eq!(shown(&mut s), (20, Some(20.into()), 52.0));
     s.keys("home");
@@ -860,7 +860,7 @@ fn sidebar_text_size_slider_keys_and_menu_resize_the_sidebar_live(cx: &mut TestA
     );
     assert_eq!(shown(&mut s), (15, Some("large".into()), 39.0));
     s.click("sidebar-text-size-reset");
-    assert_eq!(shown(&mut s), (13, Some("default".into()), 34.0));
+    assert_eq!(shown(&mut s), (13, Some("default".into()), 32.0));
     assert_eq!(s.cfg().sidebar_text_size, SidebarTextSize::DEFAULT);
     assert!(!s.has("sidebar-text-size-reset"));
 }
@@ -1304,7 +1304,7 @@ fn settings_sidebar_empty_space_drags_and_double_clicks_like_the_titlebar(cx: &m
     let mut s = Win::settings(cx);
     let search = s.bounds("settings-search").unwrap();
     let toolbar = s.bounds("settings-toolbar").unwrap();
-    let last = s.bounds("settings-pane:Advanced").unwrap();
+    let last = s.bounds("settings-pane:Developer").unwrap();
     let mut visual = VisualTestContext::from_window(s.handle.into(), s.cx);
     let button = MouseButton::Left;
     let modifiers = Modifiers::none();

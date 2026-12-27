@@ -55,7 +55,7 @@ fn notices_wait_for_a_window_and_then_name_what_still_waits() {
         notices.release(Some(window.clone()), &waiting),
         Some(Notice {
             window: window.clone(),
-            message: "hooks.json, config.json: 2 automation rules wait for your approval\nSettings › Advanced › Automation".into(),
+            message: "hooks.json, config.json: 2 automation rules wait for your approval\nSettings › Developer › Automation".into(),
         })
     );
     assert!(!notices.waiting_release());
@@ -65,7 +65,7 @@ fn notices_wait_for_a_window_and_then_name_what_still_waits() {
         notices.notice(HOOKS_FILE, &fresh, Some(window.clone())),
         Some(Notice {
             window,
-            message: "hooks.json: “Home” waits for your approval\nSettings › Advanced › Automation"
+            message: "hooks.json: “Home” waits for your approval\nSettings › Developer › Automation"
                 .into(),
         }),
         "only the new rule, shown at once"
@@ -128,7 +128,7 @@ fn the_launch_check_holds_the_notice_and_the_first_window_shows_it() {
     assert_eq!(shown.len(), 1, "{shown:?}");
     assert_eq!(
         shown[0].message,
-        "hooks.json: “Work” waits for your approval\nSettings › Advanced › Automation"
+        "hooks.json: “Work” waits for your approval\nSettings › Developer › Automation"
     );
     assert_eq!(shown[0].icon.as_deref(), Some(ICON));
     assert_eq!(shown[0].expires_at, Some(shown[0].created_at + TOAST_MS));
@@ -145,7 +145,7 @@ fn the_launch_check_holds_the_notice_and_the_first_window_shows_it() {
     assert_eq!(shown.len(), 2, "{shown:?}");
     assert_eq!(
         shown[1].message,
-        "hooks.json: “Home” waits for your approval\nSettings › Advanced › Automation"
+        "hooks.json: “Home” waits for your approval\nSettings › Developer › Automation"
     );
 }
 
@@ -169,7 +169,7 @@ fn both_files_waiting_at_once_share_one_toast() {
         Some(Notice {
             window,
             message: format!(
-                "hooks.json, config.json: {} automation rules wait for your approval\nSettings › Advanced › Automation",
+                "hooks.json, config.json: {} automation rules wait for your approval\nSettings › Developer › Automation",
                 route.len() + launch.len()
             ),
         })

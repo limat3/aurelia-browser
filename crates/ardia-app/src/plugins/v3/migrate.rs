@@ -12,9 +12,9 @@ use crate::plugins::official::{Store, folder_id, read_manifest_text};
 use crate::plugins::records::{approval_hash, read_records};
 
 pub const NOT_OFFICIAL: &str =
-    "it isn't the copy Aurelia's catalog pins, so it needs your review in Settings › Plugins";
+    "it isn't the copy Aurelia's catalog pins, so it needs your review in Settings › Extensions";
 pub const CHANGED_SINCE: &str =
-    "it asks for access you haven't reviewed yet, so it needs your review in Settings › Plugins";
+    "it asks for access you haven't reviewed yet, so it needs your review in Settings › Extensions";
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Migration {

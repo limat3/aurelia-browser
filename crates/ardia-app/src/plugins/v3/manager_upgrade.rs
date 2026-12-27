@@ -145,7 +145,7 @@ impl Manager {
             .get(name)
             .is_some_and(|grant| !grant.approved.is_empty());
         if !approved {
-            log::info!(target: "ardia_app::plugins::v3", "{name} stays off: it was never approved, so it waits for your review in Settings › Plugins");
+            log::info!(target: "ardia_app::plugins::v3", "{name} stays off: it was never approved, so it waits for your review in Settings › Extensions");
             return CommandLineStep::LeaveAsIs;
         }
         CommandLineStep::TurnOn(Box::new(manifest))

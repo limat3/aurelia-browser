@@ -41,7 +41,7 @@ pub const ROW_MIN_HEIGHT: f32 = row_metrics::MIN_HEIGHT;
 pub const ROW_PAD_X: f32 = space::L;
 pub const ROW_PAD_Y: f32 = space::M;
 pub const SECTION_TOP: f32 = space::XXXL;
-pub const COLUMN_MAX_WIDTH: f32 = 696.;
+pub const COLUMN_MAX_WIDTH: f32 = 640.;
 pub const COLUMN_PAD_X: f32 = space::XXXL;
 pub const PANE_BOTTOM: f32 = 40.;
 pub const PICTURE_LARGE: f32 = 104.0;
@@ -2081,7 +2081,6 @@ pub(crate) enum ShortcutPiece {
     Entry {
         index: usize,
         first: bool,
-        last: bool,
     },
 }
 
@@ -2196,7 +2195,6 @@ fn shortcut_sections(
             pieces.push(ShortcutPiece::Entry {
                 index,
                 first: at == 0,
-                last: at + 1 == members.len(),
             });
             items.push(VirtualItem::new(
                 format!("shortcut-row:{}", resolved[index].entry.id),
@@ -2540,10 +2538,9 @@ fn shortcut_list(view: &SettingsWindowView, row: &'static Row) -> AnyElement {
                 })
                 .render(|ix, _| match &shown.pieces[ix] {
                     ShortcutPiece::Menu(menu) => wrapped(section_header(&p, menu.clone(), None)),
-                    ShortcutPiece::Entry { index, first, last } => group_piece(
+                    ShortcutPiece::Entry { index, first } => group_piece(
                         &group,
                         *first,
-                        *last,
                         shortcut_row(view, &resolved[*index].entry),
                     ),
                 }),
@@ -3747,7 +3744,7 @@ pub(super) fn page_blocks(
             },
             Planned::Header(title) => Block {
                 rows: vec![],
-                element: if pane == Pane::Profiles && title == "Extensions" {
+                element: if pane == Pane::Plugins && title == "Extensions" {
                     crate::settings::subpages::extensions_header(view, title)
                 } else {
                     section_header(

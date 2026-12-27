@@ -210,12 +210,19 @@ pub fn open_store(config: &LaunchConfig) -> anyhow::Result<(Arc<BrowserStore>, b
     ))
 }
 
+const START_SIDEBAR_WIDTH: f64 = 232.0;
+const START_PAGE_FRAME: f64 = 6.0;
+
 pub fn light_start_settings() -> ardia_state::settings::SettingsPatch {
     ardia_state::settings::SettingsPatch::new()
         .set("searchSuggestions", false)
         .set("cliControl", false)
         .set("memorySaverMode", "maximum")
         .set("sleepUnusedTabsAfter", "1h")
+        .set("sidebarWidth", START_SIDEBAR_WIDTH)
+        .set("pageFrame", START_PAGE_FRAME)
+        .set("selectedTabGlow", "off")
+        .set("elementOutlines", false)
 }
 
 fn start_light(store: &BrowserStore) {
@@ -224,6 +231,15 @@ fn start_light(store: &BrowserStore) {
         from_sync: false,
     }) {
         log::warn!("couldn't apply the light settings: {problem}");
+    }
+    if let Err(problem) = store.dispatch(ardia_state::Action::UpdateProfile {
+        profile: ardia_state::ids::ProfileId::default_profile(),
+        patch: ardia_state::ProfilePatch {
+            color: Some(ardia_theme::ProfileColor::Purple),
+            ..ardia_state::ProfilePatch::default()
+        },
+    }) {
+        log::warn!("couldn't color the first profile: {problem}");
     }
 }
 

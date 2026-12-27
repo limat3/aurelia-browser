@@ -222,8 +222,8 @@ pub(crate) fn grouped_list<T>(
     group(p, [list]).into_any_element()
 }
 
-pub(crate) fn group_piece(p: &Palette, first: bool, last: bool, row: AnyElement) -> AnyElement {
-    crate::primitives::list::group_frame(p, first, last)
+pub(crate) fn group_piece(p: &Palette, first: bool, row: AnyElement) -> AnyElement {
+    crate::primitives::list::flat_group()
         .when(!first, |this| this.child(divider(p, true, row_inset())))
         .child(row)
         .into_any_element()

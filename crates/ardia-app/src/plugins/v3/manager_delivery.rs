@@ -231,7 +231,7 @@ impl Manager {
                 log::warn!(target: "ardia_app::plugins::v3", "{name} didn't migrate: {reason}");
             }
             Migration::NotApproved if migrate::legacy_enabled(&self.config.data_dir, name) => {
-                log::warn!(target: "ardia_app::plugins::v3", "{name} needs approval again. Review it in Settings › Plugins.");
+                log::warn!(target: "ardia_app::plugins::v3", "{name} needs approval again. Review it in Settings › Extensions.");
             }
             _ => {}
         }
@@ -314,7 +314,7 @@ impl Manager {
             manifest,
         ) != migrate::LegacyApproval::ApprovedWithControl
         {
-            log::warn!(target: "ardia_app::plugins::v3", "Command Line's earlier approval changed. Review it in Settings › Plugins.");
+            log::warn!(target: "ardia_app::plugins::v3", "Command Line's earlier approval changed. Review it in Settings › Extensions.");
         } else if let Err(problem) = self.env.restore_migrated_control() {
             log::warn!("Command Line: couldn't restore control: {problem}");
             return;

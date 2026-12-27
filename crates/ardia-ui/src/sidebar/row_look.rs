@@ -743,16 +743,8 @@ mod tests {
                 assert_eq!(look.glass, style == InterfaceStyle::Glass);
                 assert_eq!(look.dark, appearance == Dark);
                 let stock = row_fill_for(look.ink(), false, true, false);
-                let roles = ardia_theme::tokens::roles(look.ink().dark);
-                let [top, bottom] = roles.tab_selected_border.map(hsla);
-                assert_eq!(
-                    stock.border,
-                    Some(Hairline {
-                        top,
-                        bottom,
-                        width: sidebar::ROW_SELECTED_HAIRLINE
-                    })
-                );
+                let bottom = look.p.divider;
+                assert_eq!(stock.border, None, "a selected tab is a plain fill");
                 assert!(stock.rest.unwrap().a > 0.0);
 
                 let _custom = base_theme_here(parsed.roles.clone());
@@ -809,12 +801,12 @@ mod tests {
         assert_eq!(chrome_radius(), 6.0);
         assert!(!sync_chrome_radius(Some(6.0), false));
         assert!(sync_chrome_radius(None, false));
-        assert_eq!(chrome_radius(), 10.0);
+        assert_eq!(chrome_radius(), 8.0);
     }
 
     #[test]
     fn the_close_button_is_concentric_with_the_row() {
-        assert_eq!(chrome_radius(), 10.0);
+        assert_eq!(chrome_radius(), 8.0);
         assert_eq!(close_radius(), 4.0);
     }
 

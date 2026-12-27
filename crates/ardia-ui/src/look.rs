@@ -178,6 +178,7 @@ pub struct Palette {
     pub hud_close_glyph: Hsla,
     pub accent: Hsla,
     pub form_accent: Hsla,
+    pub brand: Hsla,
     pub on_accent: Hsla,
     pub field: Hsla,
     pub field_border: Hsla,
@@ -224,6 +225,14 @@ impl Palette {
         } else {
             self.panel
         }
+    }
+
+    pub fn column(&self) -> Hsla {
+        self.canvas().blend(if self.dark {
+            hsla(tokens::DESIGN_CANVAS_SHADE)
+        } else {
+            self.group_fill
+        })
     }
 
     pub fn new(theme: &Theme, treatment: &WindowTreatment, profile_name: RgbaColor) -> Self {
@@ -315,6 +324,7 @@ impl Palette {
             hud_close_glyph: c(roles.hud_close_glyph),
             accent: c(roles.accent),
             form_accent: c(roles.form_accent),
+            brand: c(tokens::brand_gold(roles.dark)),
             on_accent: c(roles.on_accent),
             field: c(roles.field),
             field_border: c(roles.field_border),

@@ -1334,7 +1334,7 @@ pub fn unavailable_note(
     let plugin = plugin?;
     Some(if plugin.installed {
         format!(
-            "{} is off, so this profile uses Aurelia until you turn it back on in Plugins or pick another password manager.",
+            "{} is off, so this profile uses Aurelia until you turn it back on in Extensions or pick another password manager.",
             plugin.title
         )
     } else {
@@ -2443,7 +2443,7 @@ mod tests {
             )
             .as_deref(),
             Some(
-                "Gone is off, so this profile uses Aurelia until you turn it back on in Plugins or pick another password manager."
+                "Gone is off, so this profile uses Aurelia until you turn it back on in Extensions or pick another password manager."
             )
         );
         assert_eq!(handed_over_note("ardia", &plugins), None);

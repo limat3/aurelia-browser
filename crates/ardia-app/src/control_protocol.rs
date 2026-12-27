@@ -125,7 +125,7 @@ pub fn client_protocol_problem(params: &Value, version: &str) -> Option<ControlE
         ControlError::new(
             "unsupported_protocol",
             format!(
-                "This ardia command speaks control protocol {asked}, and Aurelia {version} needs {MIN_CLIENT_PROTOCOL} or later: update the command (Settings › Plugins, or its install.sh)."
+                "This ardia command speaks control protocol {asked}, and Aurelia {version} needs {MIN_CLIENT_PROTOCOL} or later: update the command (Settings › Extensions, or its install.sh)."
             ),
         )
     })
@@ -782,7 +782,7 @@ mod tests {
         assert_eq!(old.code, "unsupported_protocol");
         assert_eq!(
             old.message,
-            "This ardia command speaks control protocol 3, and Aurelia 1.0 needs 4 or later: update the command (Settings › Plugins, or its install.sh)."
+            "This ardia command speaks control protocol 3, and Aurelia 1.0 needs 4 or later: update the command (Settings › Extensions, or its install.sh)."
         );
         assert_eq!(
             client_protocol_problem(&json!({"protocol": "4"}), "1.0")

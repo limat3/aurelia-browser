@@ -31,6 +31,8 @@ pub fn section_id(pane: Pane) -> &'static str {
         Pane::Automations => "automations",
         Pane::Plugins => "plugins",
         Pane::Shortcuts => "shortcuts",
+        Pane::Privacy => "privacy",
+        Pane::Performance => "performance",
         Pane::Advanced => "advanced",
     }
 }
@@ -92,12 +94,14 @@ mod tests {
             ids,
             [
                 "general",
-                "profiles",
-                "tabs",
                 "appearance",
-                "automations",
+                "tabs",
+                "profiles",
+                "privacy",
+                "performance",
                 "plugins",
                 "shortcuts",
+                "automations",
                 "advanced"
             ]
         );

@@ -107,7 +107,7 @@ impl Manager {
             }
             Err(problem) => {
                 ardia_telemetry::counts::count(AUTO_UPDATE_FAILED);
-                log::warn!(target: "ardia_app::plugins::v3", "{name} didn't update on its own, so its earlier copy stays and Settings › Plugins still offers the update: {problem}");
+                log::warn!(target: "ardia_app::plugins::v3", "{name} didn't update on its own, so its earlier copy stays and Settings › Extensions still offers the update: {problem}");
             }
         }
         updated.map(|_| ())

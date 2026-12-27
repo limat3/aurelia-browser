@@ -5,7 +5,7 @@ use super::crash_guard::{self, UnsavedLaunch, Verdict};
 pub use crate::platform::safe_mode::shift_held_now;
 
 pub const SAFE_MODE_ON: &str =
-    "Safe Mode is on. Turn it off in Settings › Plugins or the Plugin Inspector first.";
+    "Safe Mode is on. Turn it off in Settings › Extensions or the Plugin Inspector first.";
 pub const SAFE_MODE_ENV: &str = "ARDIA_SAFE_MODE";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

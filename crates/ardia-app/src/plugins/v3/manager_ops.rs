@@ -476,7 +476,7 @@ impl Manager {
 
     pub fn turn_on_with_access(self: &Arc<Self>, id: &str, reviewed: Option<&str>) -> bool {
         let Some(manifest) = self.manifest(id) else {
-            log::warn!(target: "ardia_app::plugins::v3", "{id} didn't turn on: check plugin.json in Settings › Plugins");
+            log::warn!(target: "ardia_app::plugins::v3", "{id} didn't turn on: check plugin.json in Settings › Extensions");
             return false;
         };
         let hash = manifest.capability_hash();

@@ -499,9 +499,14 @@ mod tests {
                     look.high_contrast = contrast;
                     let ink = Ink::of(&look);
                     assert_eq!(ink.p.form_accent, neutral);
-                    assert_eq!(ink.p.on_accent, ink.actions.primary_text);
+                    let on_ring = if look.dark { shade(1.) } else { highlight(1.) };
+                    assert_eq!(ink.p.on_accent, on_ring);
+                    assert_eq!(
+                        ink.actions.primary,
+                        hsla(ardia_theme::tokens::roles(look.dark).go_button)
+                    );
                     assert_eq!(ink.choice.ink.radio.on, neutral);
-                    assert_eq!(ink.choice.ink.radio.dot, ink.actions.primary_text);
+                    assert_eq!(ink.choice.ink.radio.dot, on_ring);
                     let edge = if contrast {
                         neutral
                     } else {

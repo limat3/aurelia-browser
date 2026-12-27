@@ -14,6 +14,6 @@ nonisolated public enum Spacing {
 }
 
 nonisolated enum SharedColors {
-  static let formAccent = SchemeColor(light: RGBA(hex: 0x007AFF), dark: RGBA(hex: 0x0A84FF))
+  static let formAccent = SchemeColor(light: RGBA(hex: 0x0D1B3A), dark: RGBA(hex: 0xD9B24A))
   static let destructive = SchemeColor(light: RGBA(hex: 0xFF3B30), dark: RGBA(hex: 0xFF453A))
 }

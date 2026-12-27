@@ -2,6 +2,7 @@ use serde::{Deserialize, Serialize};
 
 pub const CARD_INSET: f32 = 9.0;
 pub const DEFAULT_WINDOW_CORNER_RADIUS: f32 = 16.0;
+pub const SMALL_WINDOW_CORNER: f32 = 8.0;
 pub const PAGE_FRAME_MIN: u8 = 0;
 pub const PAGE_FRAME_MAX: u8 = 12;
 pub const PAGE_FRAME_DEFAULT: u8 = 9;
@@ -97,7 +98,12 @@ impl PageFrame {
     pub fn concentric(inset: f32, window_radius: f32) -> Self {
         let inset = inset.max(0.0);
         let corner = (window_radius.max(0.0) - inset).max(0.0);
-        Self::with_corner(inset, concentric_radius(window_radius, inset), corner)
+        let radius = if inset > 0.0 && window_radius <= SMALL_WINDOW_CORNER {
+            window_radius.max(0.0)
+        } else {
+            concentric_radius(window_radius, inset)
+        };
+        Self::with_corner(inset, radius, corner)
     }
 
     pub fn default_window(inset: f32) -> Self {
@@ -277,19 +283,19 @@ pub mod sidebar {
     pub const HEADER: f32 = 46.0;
     pub const INSET: f32 = super::CARD_INSET;
     pub const PINNED_TOP: f32 = 54.0;
-    pub const PINNED_TILE_HEIGHT: f32 = 41.0;
+    pub const PINNED_TILE_HEIGHT: f32 = 36.0;
     pub const PINNED_TILE_GAP: f32 = 6.0;
-    pub const ROW_RADIUS: f32 = 10.0;
+    pub const ROW_RADIUS: f32 = 8.0;
     pub const PINNED_TILE_RADIUS: f32 = ROW_RADIUS;
     pub const PINNED_RESTING_HAIRLINE: f32 = 0.5;
-    pub const ROW_HEIGHT: f32 = 34.0;
-    pub const ROW_GAP: f32 = 3.0;
+    pub const ROW_HEIGHT: f32 = 32.0;
+    pub const ROW_GAP: f32 = 2.0;
     pub const ROW_PITCH: f32 = ROW_HEIGHT + ROW_GAP;
     pub const ROW_CONTENT_LEFT: f32 = 9.0;
     pub const ROW_TRAILING: f32 = 6.0;
     pub const ROW_FAVICON: f32 = 16.0;
     pub const ROW_TITLE_GAP: f32 = 5.0;
-    pub const DIA_ROW_TITLE_GAP: f32 = 7.0;
+    pub const DIA_ROW_TITLE_GAP: f32 = 9.0;
     pub const ROW_SELECTED_HAIRLINE: f32 = 0.5;
     pub const GROUP_INDENT: f32 = 16.0;
     pub const GROUP_BORDER: f32 = 0.5;
@@ -744,6 +750,8 @@ mod tests {
         assert_eq!(radius(12.0, 16.0), 4.0);
         assert_eq!(radius(9.0, 26.0), 17.0);
         assert_eq!(radius(9.0, 0.0), 0.0);
+        assert_eq!(radius(6.0, 8.0), 8.0);
+        assert_eq!(radius(0.0, 8.0), 0.0);
         assert_eq!(radius(20.0, 16.0), 0.0);
         for frame in PAGE_FRAME_MIN..=PAGE_FRAME_MAX {
             let inset = f32::from(frame);
@@ -784,11 +792,11 @@ mod tests {
         use super::sidebar::RowMetrics;
         let themed = Some(crate::theme_look::LookMetrics {
             row_height: 30.0,
-            row_gap: 3.0,
-            pinned_height: 41.0,
+            row_gap: 2.0,
+            pinned_height: 36.0,
         });
         let plain = RowMetrics::of_with(themed, false, SidebarTextSize::DEFAULT);
-        assert_eq!((plain.row_height, plain.row_gap), (30.0, 3.0));
+        assert_eq!((plain.row_height, plain.row_gap), (30.0, 2.0));
         let minimal = RowMetrics::of_with(themed, true, SidebarTextSize::DEFAULT);
         assert_eq!(
             (minimal.row_height, minimal.row_gap, minimal.pinned_height),
@@ -806,9 +814,9 @@ mod tests {
             let r = RowMetrics::of(min, size);
             (r.row_height, r.row_gap, r.pinned_height)
         };
-        assert_eq!(m(false, SidebarTextSize::DEFAULT), (34.0, 3.0, 41.0));
-        assert_eq!(m(false, SidebarTextSize::LARGE), (39.0, 3.0, 47.0));
-        assert_eq!(m(false, SidebarTextSize::LARGER), (44.0, 4.0, 54.0));
+        assert_eq!(m(false, SidebarTextSize::DEFAULT), (32.0, 2.0, 36.0));
+        assert_eq!(m(false, SidebarTextSize::LARGE), (37.0, 2.0, 42.0));
+        assert_eq!(m(false, SidebarTextSize::LARGER), (42.0, 3.0, 47.0));
         assert_eq!(m(true, SidebarTextSize::DEFAULT), (28.0, 2.0, 34.0));
         assert_eq!(m(true, SidebarTextSize::LARGE), (32.0, 2.0, 39.0));
         assert_eq!(m(true, SidebarTextSize::LARGER), (37.0, 3.0, 44.0));
@@ -955,18 +963,18 @@ mod tests {
                 size.icon_points(16.0),
             )
         };
-        assert_eq!(m(SidebarTextSize::nearest(11.0)), (29.0, 3.0, 35.0, 14.0));
-        assert_eq!(m(SidebarTextSize::DEFAULT), (34.0, 3.0, 41.0, 16.0));
-        assert_eq!(m(SidebarTextSize::nearest(14.0)), (37.0, 3.0, 44.0, 18.0));
-        assert_eq!(m(SidebarTextSize::nearest(20.0)), (52.0, 5.0, 63.0, 24.0));
+        assert_eq!(m(SidebarTextSize::nearest(11.0)), (27.0, 2.0, 30.0, 14.0));
+        assert_eq!(m(SidebarTextSize::DEFAULT), (32.0, 2.0, 36.0, 16.0));
+        assert_eq!(m(SidebarTextSize::nearest(14.0)), (34.0, 2.0, 39.0, 18.0));
+        assert_eq!(m(SidebarTextSize::nearest(20.0)), (49.0, 3.0, 55.0, 24.0));
         assert_eq!(SidebarTextSize::nearest(11.0).clear_divider_height(), 19.0);
         assert_eq!(SidebarTextSize::nearest(20.0).clear_divider_height(), 28.0);
     }
 
     #[test]
     fn sidebar_metrics_follow_the_dia_measurements() {
-        assert_eq!(sidebar::ROW_PITCH, 37.0);
-        assert_eq!(sidebar::row_radius(34.0), 10.0);
+        assert_eq!(sidebar::ROW_PITCH, 34.0);
+        assert_eq!(sidebar::row_radius(32.0), 8.0);
         assert_eq!(sidebar::row_radius(24.0), 8.0);
         assert_eq!(lights::CENTER, [25.0, 30.0]);
         assert_eq!(lights::center(9.0, false), [25.0, 30.0]);

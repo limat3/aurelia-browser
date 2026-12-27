@@ -2220,9 +2220,9 @@ mod tests {
         assert!(!tiles_fit_dock(40, 222.0, 400.0, 8.0, false));
         assert!(tiles_fit_dock(5, 300.0, 160.0, 0.0, false));
         assert!(!tiles_fit_dock(5, 300.0, 160.0, 0.0, true));
-        assert_eq!(grid_height(5, 222.0, false), 2.0 * 41.0 + 6.0);
-        assert_eq!(grid_height(5, 300.0, false), 41.0);
-        assert_eq!(grid_height(5, 300.0, true), 2.0 * 41.0 + 6.0);
+        assert_eq!(grid_height(5, 222.0, false), 2.0 * 36.0 + 6.0);
+        assert_eq!(grid_height(5, 300.0, false), 36.0);
+        assert_eq!(grid_height(5, 300.0, true), 2.0 * 36.0 + 6.0);
         assert_eq!(list_glow_room(false, 3.0), GLOW_ROOM);
         assert_eq!(list_glow_room(true, 3.0), 3.0);
         assert_eq!(list_glow_room(true, -2.0), 0.0);

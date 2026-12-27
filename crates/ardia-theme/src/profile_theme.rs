@@ -979,8 +979,6 @@ fn ink_chroma(c: RgbaColor) -> f64 {
     r.max(g).max(b) - r.min(g).min(b)
 }
 
-const STOCK_GO_PRESET: ProfileColor = ProfileColor::Plum;
-
 fn look_go_button(roles: &mut ColorRoles, inks: &[RgbaColor]) {
     let stock = tokens::roles(roles.dark);
     let go = |r: &ColorRoles| [r.go_button, r.go_button_hover, r.go_button_pressed];
@@ -1175,7 +1173,7 @@ pub fn profile_name_color(look: ProfileLook<'_>, dark: bool) -> RgbaColor {
 
 impl Theme {
     pub fn preset(family: ThemeFamily, dark: bool) -> Self {
-        let mut roles = crate::theme_file::base_roles(family == ThemeFamily::Incognito || dark);
+        let roles = crate::theme_file::base_roles(family == ThemeFamily::Incognito || dark);
         let spec = family.preset().map(ProfileColor::spec);
         let neutral = spec.is_none_or(|s| s.is_neutral());
         let tint_color = spec.map_or(INCOGNITO_TINT, |s| {
@@ -1184,11 +1182,6 @@ impl Theme {
         });
         let tint = BackdropTint::new(tint_color, neutral);
         let power_up_color = spec.map(|s| s.power_up_color());
-        if let Some(accent) =
-            power_up_color.filter(|_| family != ThemeFamily::Preset(STOCK_GO_PRESET))
-        {
-            look_go_button(&mut roles, &[accent]);
-        }
         Theme {
             row_selected_text: roles.tab_selected_text,
             pinned_divider: roles.divider,
@@ -1833,26 +1826,11 @@ mod tests {
     }
 
     #[test]
-    fn every_preset_but_plum_tints_the_go_button_with_its_own_hue() {
+    fn every_preset_keeps_the_brand_go_button() {
         for dark in [true, false] {
-            let stock = tokens::roles(dark).go_button;
             for color in ProfileColor::ALL {
                 let preset = Theme::preset(ThemeFamily::Preset(color), dark);
-                let go = preset.roles.go_button;
-                if color == ProfileColor::Plum {
-                    assert_eq!(go, stock, "Plum keeps the stock Go button");
-                    continue;
-                }
-                assert_ne!(go, stock, "{color:?} dark={dark} tints the Go button");
-                let accent = color.spec().power_up_color();
-                if ink_chroma(accent) >= NEUTRAL_LOOK_CHROMA {
-                    assert!(
-                        hue_gap(hue_of(go), hue_of(accent)) < 2.0 / 360.0,
-                        "{color:?} dark={dark} Go hue {} follows its accent {}",
-                        hue_of(go),
-                        hue_of(accent)
-                    );
-                }
+                assert_eq!(preset.roles.go_button, tokens::roles(dark).go_button);
             }
         }
     }
@@ -2006,9 +1984,9 @@ mod tests {
                 for window in [window.clone(), window.high_contrast()] {
                     let sidebar = window.sidebar_ink();
                     assert!(!sidebar.dark(), "{rgb:x} {mode:?}");
-                    assert_eq!(sidebar.roles.text_primary, RgbaColor::BLACK);
-                    assert_eq!(sidebar.roles.mark, RgbaColor::BLACK);
-                    assert_eq!(sidebar.pinned_divider.to_u8()[..3], [0, 0, 0]);
+                    assert_eq!(sidebar.roles.text_primary, tokens::roles(false).text_primary);
+                    assert_eq!(sidebar.roles.mark, tokens::roles(false).mark);
+                    assert!(sidebar.pinned_divider.luminance() < 0.02);
                     assert_eq!(sidebar.row_selected_text, RgbaColor::BLACK);
                     let fill = sidebar.roles.pinned_resting;
                     let row = fill.with_alpha(fill.a * NEW_TAB_FILL_OPACITY).over(tint);
@@ -2146,7 +2124,7 @@ mod tests {
                 color: ProfileColor::Red,
                 theme: None
             }),
-            RgbaColor::hex(0xC1575C)
+            RgbaColor::hex(0xC4596B)
         );
     }
 

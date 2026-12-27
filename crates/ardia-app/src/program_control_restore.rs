@@ -123,7 +123,7 @@ impl AppCoordinator {
         if self.program_control_on() {
             self.sync_control_server();
         } else {
-            log::info!("Command Line: control is off. Turn on Command Line in Settings › Plugins.");
+            log::info!("Command Line: control is off. Turn on Command Line in Settings › Extensions.");
         }
         Ok(())
     }

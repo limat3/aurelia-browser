@@ -567,8 +567,8 @@ fn settings_sections_arrive_and_default_keybindings_build_cleanly(cx: &mut TestA
     cx.run_until_parked();
 
     for (section, expected_pane, expected_detail) in [
-        ("filterlists", Pane::General, Some(Detail::FilterLists)),
-        ("crashdetails", Pane::General, Some(Detail::CrashDetails)),
+        ("filterlists", Pane::Privacy, Some(Detail::FilterLists)),
+        ("crashdetails", Pane::Privacy, Some(Detail::CrashDetails)),
         ("otherengines", Pane::General, Some(Detail::OtherEngines)),
     ] {
         let dest = SettingsDestination::from_section(section, None)

@@ -69,7 +69,7 @@ impl Colors {
     pub fn control_palette(&self, p: &crate::look::Palette) -> crate::look::Palette {
         crate::look::Palette {
             form_accent: p.ring_radio_on,
-            on_accent: self.primary_text,
+            on_accent: backdrop_wash(!p.dark, 1.0),
             control: p.ring_radio_fill,
             control_border: p.ring_radio_border,
             ..*p
@@ -78,10 +78,12 @@ impl Colors {
 
     pub fn over_backdrop(dark: bool, glass: bool) -> Self {
         let wash = |alpha| backdrop_wash(dark, alpha);
+        let roles = ardia_theme::tokens::roles(dark);
+        let brand = crate::primitives::theme_bridge::hsla;
         Self {
-            primary: wash(0.85),
-            primary_hover: wash(0.9),
-            primary_text: backdrop_wash(!dark, 1.0),
+            primary: brand(roles.go_button),
+            primary_hover: brand(roles.go_button_hover),
+            primary_text: brand(roles.on_primary),
             button: wash(0.08),
             button_hover: wash(0.1),
             button_text: wash(1.0),

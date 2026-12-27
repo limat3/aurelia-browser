@@ -380,7 +380,7 @@ fn a_reload_tells_settings_once_the_plugin_is_back() {
     assert!(world.manager.is_running("keeper"));
     assert!(
         world.env.changed.load(Ordering::Acquire) > before,
-        "Settings › Plugins redraws after a reload, so a relink never stays on Installing…"
+        "Settings › Extensions redraws after a reload, so a relink never stays on Installing…"
     );
 }
 

@@ -341,12 +341,12 @@ Sizes and corner radii, in points.
 
 | Key | Values | Default | Affects |
 | --- | --- | --- | --- |
-| `rowHeight` | 24–56 | 34 | every sidebar row: tabs, folders, groups, live folders, New Tab, the sidebar address field. Drag targeting, list motion and scrolling to a tab follow it |
-| `rowGap` | 0–12 | 3 | the space between sidebar rows, with the same followers |
-| `pinnedHeight` | 28–72 | 41 | pinned tiles in the sidebar's top apps grid, and the grid's drop slots |
+| `rowHeight` | 24–56 | 32 | every sidebar row: tabs, folders, groups, live folders, New Tab, the sidebar address field. Drag targeting, list motion and scrolling to a tab follow it |
+| `rowGap` | 0–12 | 2 | the space between sidebar rows, with the same followers |
+| `pinnedHeight` | 28–72 | 36 | pinned tiles in the sidebar's top apps grid, and the grid's drop slots |
 | `sidebarWidth` | 160–400 | none: the width is yours | the sidebar takes this width when you switch to the theme or change the value, and a double-click on the sidebar edge returns to it |
-| `radius.row` | 0–24 | 10 | sidebar rows, the sidebar address field, top-strip tabs |
-| `radius.pinned` | 0–24 | 10 | pinned tiles |
+| `radius.row` | 0–24 | 8 | sidebar rows, the sidebar address field, top-strip tabs |
+| `radius.pinned` | 0–24 | 8 | pinned tiles |
 | `radius.tile` | 0–24 | 8 | list and menu rows, fields, cards, icon tiles |
 | `radius.control` | 0–12 | 4 | small controls: steppers, chips, keys |
 | `radius.toolbar` | 0–24 | 8 | toolbar button plates |

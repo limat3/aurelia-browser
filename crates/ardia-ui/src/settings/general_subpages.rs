@@ -1237,11 +1237,9 @@ pub fn crash_details_page(view: &SettingsWindowView) -> AnyElement {
                     index,
                     text,
                     first,
-                    last,
                 } => group_piece(
                     &p,
                     first,
-                    last,
                     row(format!("sent:{title}:{index}"), &p)
                         .title_element(
                             TextRole::Supporting
@@ -1271,7 +1269,6 @@ pub(crate) enum SentPiece {
         index: usize,
         text: &'static String,
         first: bool,
-        last: bool,
     },
 }
 
@@ -1292,7 +1289,6 @@ fn whats_sent_pieces() -> Listed<SentPiece> {
                 index,
                 text,
                 first: index == 0,
-                last: index + 1 == texts.len(),
             });
             items.push(VirtualItem::new(
                 format!("sent:{title}:{index}"),

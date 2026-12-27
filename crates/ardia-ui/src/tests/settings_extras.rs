@@ -507,7 +507,7 @@ fn the_plugins_pane_lists_official_plugins_apart_from_yours(cx: &mut TestAppCont
     );
     host.set_plugin_details(details());
     let handle = settings(cx, host.clone());
-    click(cx, handle.into(), "settings-pane:Plugins");
+    click(cx, handle.into(), "settings-pane:Extensions");
     assert!(shown(cx, handle.into(), "official:cli"));
     assert!(shown(cx, handle.into(), "plugin:demo"));
     assert!(!shown(cx, handle.into(), "plugin:cli"));
@@ -551,7 +551,7 @@ fn your_plugin_keeps_its_switch_while_the_official_one_of_the_same_name_is_not_i
             ..PluginDetail::default()
         }]);
         let handle = settings(cx, host);
-        click(cx, handle.into(), "settings-pane:Plugins");
+        click(cx, handle.into(), "settings-pane:Extensions");
         assert!(shown(cx, handle.into(), "official:cli"), "{state:?}");
         assert!(shown(cx, handle.into(), "plugin:cli"), "{state:?}");
         assert!(shown(cx, handle.into(), "toggle:plugin:cli"), "{state:?}");
@@ -587,7 +587,7 @@ fn plugins_pane(cx: &mut TestAppContext) -> (Arc<MockUiHost>, WindowHandle<Setti
         ..Default::default()
     }]);
     let handle = settings(cx, host.clone());
-    click(cx, handle.into(), "settings-pane:Plugins");
+    click(cx, handle.into(), "settings-pane:Extensions");
     (host, handle)
 }
 
@@ -689,7 +689,7 @@ fn why_control_stopped_shows_on_the_command_line_plugin(cx: &mut TestAppContext)
     host.set_official_plugins(Some(vec![installed_cli(None)]), None);
     host.set_plugin_details(details());
     let handle = settings(cx, host);
-    click(cx, handle.into(), "settings-pane:Plugins");
+    click(cx, handle.into(), "settings-pane:Extensions");
     assert!(shown(cx, handle.into(), "official:cli"));
     let notes = handle.read_view(cx, |view, _| {
         [
@@ -723,7 +723,7 @@ fn a_plugin_that_failed_to_start_reads_on_can_be_turned_off_and_says_why(cx: &mu
         ..PluginDetail::default()
     }]);
     let handle = settings(cx, host.clone());
-    click(cx, handle.into(), "settings-pane:Plugins");
+    click(cx, handle.into(), "settings-pane:Extensions");
     let line = handle.read_view(cx, |view, _| {
         view.host
             .plugin_detail("demo")
@@ -937,7 +937,7 @@ fn every_settings_text_field_hands_tab_on() {
 fn no_plugins_shows_how_to_add_one(cx: &mut TestAppContext) {
     let host = MockUiHost::fresh();
     let handle = settings(cx, host);
-    click(cx, handle.into(), "settings-pane:Plugins");
+    click(cx, handle.into(), "settings-pane:Extensions");
     assert!(shown(cx, handle.into(), "plugins-none"));
     send(cx, handle, "settings:extras:howToAdd");
     let how = handle.read_view(cx, |view, _| view.extras.how_to_add);

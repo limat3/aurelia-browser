@@ -79,14 +79,14 @@ impl SettingsDestination {
     pub fn whats_sent() -> Self {
         SettingsDestination {
             reveal: Some(WHATS_SENT_ROW),
-            ..Self::pane(Pane::General)
+            ..Self::pane(Pane::Privacy)
         }
     }
 
     pub fn content_blocking() -> Self {
         SettingsDestination {
             reveal: Some(CONTENT_BLOCKING_ROW),
-            ..Self::pane(Pane::General)
+            ..Self::pane(Pane::Privacy)
         }
     }
 
@@ -113,6 +113,7 @@ impl SettingsDestination {
 
     pub fn extensions(profile: ProfileId) -> Self {
         SettingsDestination {
+            pane: Pane::Plugins,
             reveal: Some(EXTENSIONS_ROW),
             ..Self::profile(profile)
         }
@@ -120,6 +121,7 @@ impl SettingsDestination {
 
     pub fn extension(profile: ProfileId, extension: impl Into<String>) -> Self {
         SettingsDestination {
+            pane: Pane::Plugins,
             detail: Some(Detail::Extension(extension.into())),
             ..Self::profile(profile)
         }
@@ -165,7 +167,7 @@ impl SettingsDestination {
     pub fn filter_lists() -> Self {
         SettingsDestination {
             detail: Some(Detail::FilterLists),
-            ..Self::pane(Pane::General)
+            ..Self::pane(Pane::Privacy)
         }
     }
 
@@ -211,7 +213,7 @@ impl SettingsDestination {
                 ..Self::profiles_with(profile)
             },
             "extensions" => SettingsDestination {
-                reveal: Some(EXTENSIONS_ROW),
+                pane: Pane::Plugins,
                 ..Self::profiles_with(profile)
             },
             "sites" | "sitesettings" => SettingsDestination {
@@ -231,11 +233,7 @@ impl SettingsDestination {
             "filterlists" => Self::filter_lists(),
             "crashdetails" => SettingsDestination {
                 detail: Some(Detail::CrashDetails),
-                ..Self::pane(Pane::General)
-            },
-            "privacy" => SettingsDestination {
-                reveal: Some(WHATS_SENT_ROW),
-                ..Self::pane(Pane::General)
+                ..Self::pane(Pane::Privacy)
             },
             "engines" => SettingsDestination {
                 detail: Some(Detail::Preferences(
@@ -264,6 +262,7 @@ impl SettingsDestination {
             Command::ManagePlugins => Some(Self::pane(Pane::Plugins)),
             Command::KeyboardShortcuts => Some(Self::pane(Pane::Shortcuts)),
             Command::ManageExtensions => Some(SettingsDestination {
+                pane: Pane::Plugins,
                 reveal: Some(EXTENSIONS_ROW),
                 ..Self::profiles_with(profile)
             }),
@@ -321,6 +320,8 @@ impl SettingsDestination {
                 Pane::Appearance => "settings_opens_to_appearance",
                 Pane::Automations => "settings_opens_to_automations",
                 Pane::Plugins => "settings_opens_to_plugins",
+                Pane::Privacy => "settings_opens_to_privacy",
+                Pane::Performance => "settings_opens_to_performance",
                 Pane::Shortcuts => "settings_opens_to_shortcuts",
                 Pane::Advanced => "settings_opens_to_advanced",
             },
@@ -382,7 +383,10 @@ mod tests {
         );
         assert_eq!(
             SettingsDestination::from_section("extensions", work.clone()),
-            Some(SettingsDestination::extensions(ProfileId::new("work")))
+            Some(SettingsDestination {
+                pane: Pane::Plugins,
+                ..SettingsDestination::profile(ProfileId::new("work"))
+            })
         );
         assert_eq!(
             SettingsDestination::from_section("searchengines", work.clone()),
@@ -434,9 +438,7 @@ mod tests {
             SettingsDestination::whats_sent(),
             SettingsDestination::content_blocking(),
             SettingsDestination::engine_mode(),
-            SettingsDestination::extensions(profile.clone()),
-            SettingsDestination::from_section("privacy", None).expect("privacy"),
-            SettingsDestination::from_section("extensions", Some(profile)).expect("extensions"),
+            SettingsDestination::extensions(profile),
         ];
         for destination in revealing {
             let id = destination.reveal.expect("names a row");

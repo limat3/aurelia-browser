@@ -27,13 +27,11 @@ const SECTION_ALIASES: [(&str, Pane); 19] = [
     ("manageprofile", Pane::Profiles),
     ("syncsetup", Pane::General),
     ("sync", Pane::General),
-    ("privacy", Pane::General),
     ("addresses", Pane::Profiles),
     ("payments", Pane::Profiles),
     ("cards", Pane::Profiles),
     ("autofill", Pane::Profiles),
     ("passwords", Pane::Profiles),
-    ("extensions", Pane::Profiles),
     ("sites", Pane::Profiles),
     ("sitesettings", Pane::Profiles),
     ("search", Pane::General),
@@ -42,6 +40,8 @@ const SECTION_ALIASES: [(&str, Pane); 19] = [
     ("livefolders", Pane::Automations),
     ("calendar", Pane::Automations),
     ("engines", Pane::Advanced),
+    ("advanced", Pane::Advanced),
+    ("plugins", Pane::Plugins),
 ];
 
 impl Pane {
@@ -58,14 +58,16 @@ impl Pane {
             })
     }
 
-    pub const ALL: [Pane; 8] = [
+    pub const ALL: [Pane; 10] = [
         Pane::General,
-        Pane::Profiles,
-        Pane::Tabs,
         Pane::Appearance,
-        Pane::Automations,
+        Pane::Tabs,
+        Pane::Profiles,
+        Pane::Privacy,
+        Pane::Performance,
         Pane::Plugins,
         Pane::Shortcuts,
+        Pane::Automations,
         Pane::Advanced,
     ];
 
@@ -76,27 +78,16 @@ impl Pane {
             Pane::Tabs => "Tabs",
             Pane::Appearance => "Appearance",
             Pane::Automations => "Automations",
-            Pane::Plugins => "Plugins",
+            Pane::Privacy => "Privacy",
+            Pane::Performance => "Performance",
+            Pane::Plugins => "Extensions",
             Pane::Shortcuts => "Shortcuts",
-            Pane::Advanced => "Advanced",
+            Pane::Advanced => "Developer",
         }
     }
 
     pub fn label(self) -> &'static str {
         crate::i18n::t(self.title())
-    }
-
-    pub const fn symbol(self) -> &'static str {
-        match self {
-            Pane::General => "gearshape.fill",
-            Pane::Profiles => "person.2.fill",
-            Pane::Tabs => "square.on.square.fill",
-            Pane::Appearance => "circle.lefthalf.filled",
-            Pane::Automations => "wand.and.rays",
-            Pane::Plugins => "puzzlepiece.fill",
-            Pane::Shortcuts => "keyboard.fill",
-            Pane::Advanced => "slider.horizontal.3",
-        }
     }
 
     pub const fn icon(self) -> Icon {
@@ -106,9 +97,11 @@ impl Pane {
             Pane::Tabs => Icon::Tabs,
             Pane::Appearance => Icon::HalfCircle,
             Pane::Automations => Icon::Wand,
+            Pane::Privacy => Icon::Shield,
+            Pane::Performance => Icon::Bolt,
             Pane::Plugins => Icon::Puzzle,
             Pane::Shortcuts => Icon::Keyboard,
-            Pane::Advanced => Icon::Sliders,
+            Pane::Advanced => Icon::DevTools,
         }
     }
 
@@ -706,13 +699,13 @@ pub const ROWS: &[Row] = &[
         .keys("all profiles global download location use these settings for every profile per profile"),
     row("general.askWhereToSave", General, "Downloads", "Ask where to save each file", Control::Custom(C::AskWhereToSave))
         .keys("download location save as prompt choose folder"),
-    row("general.blockAds", General, "Content blocking", "Block ads", Control::Custom(C::BlockCategory))
+    row("general.blockAds", Privacy, "Content blocking", "Block ads", Control::Custom(C::BlockCategory))
         .keys("ad blocker adblock ublock origin easylist"),
-    row("general.blockTrackers", General, "Content blocking", "Block trackers", Control::Custom(C::BlockCategory))
+    row("general.blockTrackers", Privacy, "Content blocking", "Block trackers", Control::Custom(C::BlockCategory))
         .keys("tracking easyprivacy fingerprinting"),
-    row("general.blockCookieBanners", General, "Content blocking", "Block cookie banners", Control::Custom(C::BlockCategory))
+    row("general.blockCookieBanners", Privacy, "Content blocking", "Block cookie banners", Control::Custom(C::BlockCategory))
         .keys("cookies consent gdpr popups"),
-    row("general.filterLists", General, "Content blocking", "Filters and exceptions", Link(Act::Command(crate::settings::general_subpages::OPEN_FILTER_LISTS)))
+    row("general.filterLists", Privacy, "Content blocking", "Filters and exceptions", Link(Act::Command(crate::settings::general_subpages::OPEN_FILTER_LISTS)))
         .says("Extra filter lists for the blocker.")
         .keys("filter lists annoyances malware regional ad block settings custom filter list allowlist exceptions hidden elements"),
     row("general.sync", General, "Sync", "Sync", Control::Custom(C::SyncSection))
@@ -739,7 +732,7 @@ pub const ROWS: &[Row] = &[
         .when(When::Updater, ""),
     row("general.version", General, "Updates", "Version", Control::Custom(C::Version))
         .keys("version update about check for updates now engine chromium license"),
-    row("general.crashDetails", General, "Privacy", "No tracking", Link(Act::Command("settings:openUrl:https://github.com/limat3/aurelia-browser/blob/aurelia/PRIVACY.md")))
+    row("general.crashDetails", Privacy, "Privacy", "No tracking", Link(Act::Command("settings:openUrl:https://github.com/limat3/aurelia-browser/blob/aurelia/PRIVACY.md")))
         .says("Aurelia has no usage stats, no crash reports and no ID for you.")
         .keys("telemetry data collection analytics usage data what's sent tracking privacy diagnostics"),
     row("general.importBrowser", General, "Import", "Import from another browser", Button("Import…", Act::Utility(UtilityWindowKind::Import)))
@@ -796,10 +789,10 @@ pub const ROWS: &[Row] = &[
         .keys("payment debit card forms save and fill credit cards credit cards"),
     row("profiles.savedCards", Profiles, "Passwords and autofill", "Saved cards", Link(Act::Command(crate::settings::subpages::OPEN_CARDS)))
         .keys("edit card add card payment credit card debit card autofill"),
-    row("profiles.extensions", Profiles, "Extensions", "Installed extensions", Control::Custom(C::InstalledExtensions))
+    row("profiles.extensions", Plugins, "Extensions", "Installed extensions", Control::Custom(C::InstalledExtensions))
         .says("From the Chrome Web Store. Each profile has its own.")
         .keys("add ons plugins installed extensions install extension url add from a link developer mode load unpacked extension"),
-    row("profiles.webStore", Profiles, "Extensions", "Get extensions", Button("Open Web Store", Act::ProfileUrl("https://chromewebstore.google.com")))
+    row("profiles.webStore", Plugins, "Extensions", "Get extensions", Button("Open Web Store", Act::ProfileUrl("https://chromewebstore.google.com")))
         .says("Add to Aurelia installs into this profile.")
         .keys("install extension chrome web store"),
     row("profiles.exportBookmarks", Profiles, "Data", "Export bookmarks", Control::Custom(C::ExportBookmarks))
@@ -1179,20 +1172,20 @@ pub const ROWS: &[Row] = &[
     row("advanced.chromeSettings", Advanced, "Browsing", "Chromium settings", Button("Open Chromium Settings", Act::Url("chrome://settings")))
         .says("Chrome's own settings, for fonts, languages and more.")
         .keys("chrome://settings font font size fonts accessibility languages chrome settings"),
-    row("advanced.memorySaver", Advanced, "Performance", "Memory Saver", Control::Custom(C::MemorySaver))
+    row("advanced.memorySaver", Performance, "Performance", "Memory Saver", Control::Custom(C::MemorySaver))
         .explains("How hard Aurelia works to free memory.")
         .keys("sleep sleeping tabs tab sleeping discard hibernate memory ram inactive tabs unload suspend performance moderate balanced maximum memory savings profiles launch extensions lazy defer load profiles when opened idle inactive timeout unload inactive profiles"),
-    row("advanced.sleepUnusedTabsAfter", Advanced, "Performance", "Sleep tabs unused for", Popup("sleepUnusedTabsAfter", SLEEP_UNUSED))
+    row("advanced.sleepUnusedTabsAfter", Performance, "Performance", "Sleep tabs unused for", Popup("sleepUnusedTabsAfter", SLEEP_UNUSED))
         .explains("Includes pinned tabs. A sleeping tab sends no notifications until you open it.")
         .keys("sleep unload unused tabs inactive tabs pinned tabs idle tabs discard free memory ram timeout after hours suspend hibernate memory saver")
         .when(When::MemorySaver, "Turn on Memory Saver to use this"),
-    row("advanced.keepActiveSites", Advanced, "Performance", "Keep these sites awake", Control::Custom(C::KeptSites))
+    row("advanced.keepActiveSites", Performance, "Performance", "Keep these sites awake", Control::Custom(C::KeptSites))
         .says("These sites stay awake and don’t trigger busy tab warnings.")
         .keys("sleep never sleep keep awake exceptions discard hibernate memory saver memory always keep these sites active")
         .when(When::KeptSites, "Turn on Memory Saver or busy tab warnings to use this"),
-    row("advanced.batterySaver", Advanced, "Performance", "Battery Saver", Control::Custom(C::BatterySaver))
+    row("advanced.batterySaver", Performance, "Performance", "Battery Saver", Control::Custom(C::BatterySaver))
         .keys("energy energy saver low power mode performance power"),
-    row("advanced.busyTabWarnings", Advanced, "Performance", "Warn about busy background tabs", Toggle("busyTabWarnings"))
+    row("advanced.busyTabWarnings", Performance, "Performance", "Warn about busy background tabs", Toggle("busyTabWarnings"))
         .says("When a hidden tab keeps the processor busy for 2 minutes.")
         .keys("cpu processor energy power battery busy background tabs high cpu fan hot sleep tab keep running"),
     row("advanced.pageEngine", Advanced, "Web engine", "Default engine in Automatic mode", Control::Custom(C::PageEngine))
@@ -1590,13 +1583,15 @@ mod tests {
             titles,
             [
                 "General",
-                "Profiles",
-                "Tabs",
                 "Appearance",
-                "Automations",
-                "Plugins",
+                "Tabs",
+                "Profiles",
+                "Privacy",
+                "Performance",
+                "Extensions",
                 "Shortcuts",
-                "Advanced"
+                "Automations",
+                "Developer"
             ]
         );
         let settings = Settings::default();
@@ -1614,7 +1609,18 @@ mod tests {
         for row in ROWS {
             assert!(ids.insert(row.id), "{} twice", row.id);
             assert!(
-                row.id.starts_with(&row.pane.title().to_lowercase()),
+                [
+                    "general.",
+                    "profiles.",
+                    "tabs.",
+                    "appearance.",
+                    "automations.",
+                    "plugins.",
+                    "shortcuts.",
+                    "advanced."
+                ]
+                .iter()
+                .any(|page| row.id.starts_with(page)),
                 "{}",
                 row.id
             );
@@ -1645,8 +1651,8 @@ mod tests {
             pos(Pane::Tabs, "tabs.closedTopAppTiles")
         );
         assert_eq!(
-            pos(Pane::Advanced, "advanced.memorySaver") + 1,
-            pos(Pane::Advanced, "advanced.sleepUnusedTabsAfter")
+            pos(Pane::Performance, "advanced.memorySaver") + 1,
+            pos(Pane::Performance, "advanced.sleepUnusedTabsAfter")
         );
 
         let sleep = row("advanced.sleepUnusedTabsAfter");
@@ -2358,13 +2364,15 @@ mod tests {
             english,
             [
                 "General",
-                "Profiles",
-                "Tabs",
                 "Appearance",
-                "Automations",
-                "Plugins",
+                "Tabs",
+                "Profiles",
+                "Privacy",
+                "Performance",
+                "Extensions",
                 "Shortcuts",
-                "Advanced"
+                "Automations",
+                "Developer"
             ]
         );
         let chinese: Vec<&str> =
@@ -2375,13 +2383,15 @@ mod tests {
             chinese,
             [
                 "通用",
-                "个人资料",
-                "标签页",
                 "外观",
-                "自动化",
-                "插件",
+                "标签页",
+                "个人资料",
+                "隐私",
+                "性能",
+                "扩展程序",
                 "快捷键",
-                "高级"
+                "自动化",
+                "开发者"
             ]
         );
         assert_eq!(

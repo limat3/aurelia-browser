@@ -34,7 +34,7 @@ fn extension(host: &MockUiHost, site_access: &str, sites: &[&str]) {
 #[gpui::test]
 fn the_extensions_more_menu_offers_link_and_unpacked(cx: &mut TestAppContext) {
     let (host, handle) = settings(cx);
-    click(cx, handle.into(), "settings-pane:Profiles");
+    click(cx, handle.into(), "settings-pane:Extensions");
     handle.with_view(cx, |view, _, cx| view.reveal("profiles.extensions", cx));
     cx.run_until_parked();
     assert!(shown(cx, handle.into(), "extensions-more"));
@@ -71,7 +71,7 @@ fn a_bad_store_link_shows_the_old_error_dialog(cx: &mut TestAppContext) {
     );
     host.set_prompt_answer(Some(Some("https://example.com".into())));
     host.set_menu_pick(Some(Some("link".into())));
-    click(cx, handle.into(), "settings-pane:Profiles");
+    click(cx, handle.into(), "settings-pane:Extensions");
     send(cx, handle, "settings:sub:ext:more");
     assert!(shown(cx, handle.into(), "extension-install-error"));
     send(cx, handle, "settings:sub:sheetSave");
@@ -86,7 +86,7 @@ fn loading_unpacked_asks_then_installs_into_the_profile(cx: &mut TestAppContext)
         json!({"name": "Tidy", "path": "/tmp/tidy", "warnings": ["Read your browsing history"]}),
     );
     host.set_menu_pick(Some(Some("unpacked".into())));
-    click(cx, handle.into(), "settings-pane:Profiles");
+    click(cx, handle.into(), "settings-pane:Extensions");
     send(cx, handle, "settings:sub:ext:more");
     assert!(shown(cx, handle.into(), "extension-install-path"));
     assert!(matches!(
@@ -109,7 +109,7 @@ fn loading_unpacked_asks_then_installs_into_the_profile(cx: &mut TestAppContext)
 fn add_site_validates_then_grants_the_site(cx: &mut TestAppContext) {
     let (host, handle) = settings(cx);
     extension(&host, "ON_SPECIFIC_SITES", &["*://a.com/*"]);
-    click(cx, handle.into(), "settings-pane:Profiles");
+    click(cx, handle.into(), "settings-pane:Extensions");
     send(cx, handle, "settings:sub:open:extension:abc");
     assert_eq!(
         handle
@@ -152,7 +152,7 @@ fn a_site_the_extension_asks_for_only_under_subdomains_is_offered_with_them(
     let sharing = super::usage_sharing::sharing_on("site-subdomain-offer");
     let (host, handle) = settings(cx);
     extension(&host, "ON_SPECIFIC_SITES", &[]);
-    click(cx, handle.into(), "settings-pane:Profiles");
+    click(cx, handle.into(), "settings-pane:Extensions");
     send(cx, handle, "settings:sub:open:extension:abc");
     let _ = sharing.taken();
     host.refuse_settings(
@@ -187,7 +187,7 @@ fn a_site_the_extension_asks_for_only_under_subdomains_is_offered_with_them(
 fn editing_the_site_takes_the_subdomain_offer_away(cx: &mut TestAppContext) {
     let (host, handle) = settings(cx);
     extension(&host, "ON_SPECIFIC_SITES", &[]);
-    click(cx, handle.into(), "settings-pane:Profiles");
+    click(cx, handle.into(), "settings-pane:Extensions");
     send(cx, handle, "settings:sub:open:extension:abc");
     host.refuse_settings(
         "ConfigureExtension",
@@ -221,7 +221,7 @@ fn cancelling_the_add_site_sheet_counts_a_picker_cancel(cx: &mut TestAppContext)
     let sharing = super::usage_sharing::sharing_on("site-picker-cancel");
     let (host, handle) = settings(cx);
     extension(&host, "ON_SPECIFIC_SITES", &["*://a.com/*"]);
-    click(cx, handle.into(), "settings-pane:Profiles");
+    click(cx, handle.into(), "settings-pane:Extensions");
     send(cx, handle, "settings:sub:open:extension:abc");
     let _ = sharing.taken();
     send(cx, handle, "settings:sub:ext:addSite");
@@ -240,7 +240,7 @@ fn cancelling_the_add_site_sheet_counts_a_picker_cancel(cx: &mut TestAppContext)
 fn removing_a_site_revokes_it_like_the_engine_expects(cx: &mut TestAppContext) {
     let (host, handle) = settings(cx);
     extension(&host, "ON_SPECIFIC_SITES", &["*://a.com/*"]);
-    click(cx, handle.into(), "settings-pane:Profiles");
+    click(cx, handle.into(), "settings-pane:Extensions");
     send(cx, handle, "settings:sub:open:extension:abc");
     send(cx, handle, "settings:sub:ext:removeSite:*://a.com/*");
     assert!(
@@ -735,7 +735,7 @@ fn save_passwords_has_no_note_without_a_privacy_extension(cx: &mut TestAppContex
 fn fitted_popup_extensions_more_supports_keyboard_selection(cx: &mut TestAppContext) {
     let (host, handle) = settings(cx);
     assert!(!host.native_menus());
-    click(cx, handle.into(), "settings-pane:Profiles");
+    click(cx, handle.into(), "settings-pane:Extensions");
     handle.with_view(cx, |view, _, cx| view.reveal("profiles.extensions", cx));
     cx.run_until_parked();
     click(cx, handle.into(), "extensions-more");

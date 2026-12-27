@@ -10,7 +10,7 @@ use super::{PluginCtx, STOPPED, text_arg};
 pub const MODULE: &str = "ardia/theme";
 pub const CHANGED: &str = "changed";
 pub const UI_OVERRIDES_OFF: &str =
-    "turn on UI Overrides for this plugin in Settings › Plugins to change Aurelia's theme";
+    "turn on UI Overrides for this plugin in Settings › Extensions to change Aurelia's theme";
 
 const OVERRIDE_TS: &str = "string | null | { mode?: \"light\" | \"dark\" | \"any\"; tokens?: Record<string, string | number>; type?: { family?: string; mono?: string; scale?: number; sizes?: Record<string, number>; weights?: Record<string, number | string> }; metrics?: { rowHeight?: number; rowGap?: number; pinnedHeight?: number; sidebarWidth?: number; radius?: Record<string, number> }; layout?: { hide?: string[]; addressField?: 'top' | 'bottom'; newTab?: 'top' | 'bottom' }; icons?: Record<string, string>; spacingScale?: number; motion?: { durationScale?: number; responseScale?: number; dampingScale?: number }; glass?: { intensity?: number; tint?: string }; backdrop?: { tint?: string; grain?: number; shadow?: number } }";
 

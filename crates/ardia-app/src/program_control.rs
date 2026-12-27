@@ -576,7 +576,7 @@ impl AppCoordinator {
             .is_some_and(|detail| detail.enabled);
         if !plugin_on {
             log::warn!(
-                "Command Line is installed but inactive. Check Settings › Plugins for approval or Safe Mode."
+                "Command Line is installed but inactive. Check Settings › Extensions for approval or Safe Mode."
             );
             return;
         }

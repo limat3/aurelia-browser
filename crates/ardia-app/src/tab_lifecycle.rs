@@ -1319,7 +1319,7 @@ impl AppCoordinator {
             (
                 "Battery Saver Mode Activated\nBusy background tabs are paused.",
                 "battery.25",
-                Some(ardia_ui::popovers::toast::open_settings_action("advanced")),
+                Some(ardia_ui::popovers::toast::open_settings_action("performance")),
             )
         } else {
             ("Battery Saver Mode Deactivated", "battery.100.bolt", None)

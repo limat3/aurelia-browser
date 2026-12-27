@@ -25,7 +25,7 @@ pub const MAX_RECEIPTS_BYTES: u64 = 64 * 1024;
 pub const NOT_IN_CATALOG: &str = "Aurelia's catalog has no official plugin by that name";
 pub const NOT_FOR_PLATFORM: &str = "Aurelia's catalog has no download of it for this computer";
 pub const FOLDER_TAKEN: &str = "a plugin folder by that name is already there and isn't Aurelia's official copy, so it was left alone";
-pub const TAMPERED_OFFICIAL: &str = "its official copy changed after Aurelia installed it, so it won't run; reinstall it from Settings › Plugins";
+pub const TAMPERED_OFFICIAL: &str = "its official copy changed after Aurelia installed it, so it won't run; reinstall it from Settings › Extensions";
 pub const NOT_OURS: &str = "isn't an official plugin Aurelia installed";
 
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]

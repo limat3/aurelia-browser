@@ -10,6 +10,8 @@ fn pane_key(pane: Pane) -> Option<&'static str> {
         Pane::Appearance => "appearance",
         Pane::Automations => "automations",
         Pane::Shortcuts => "shortcuts",
+        Pane::Privacy => "privacy",
+        Pane::Performance => "performance",
         Pane::Advanced => "advanced",
         Pane::Plugins => return None,
     })

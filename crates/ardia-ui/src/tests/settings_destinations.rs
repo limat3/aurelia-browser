@@ -215,7 +215,7 @@ fn clicking_manage_extensions_in_site_controls_reveals_that_profiles_extensions(
     let settings = open_settings_for(&browser.host, cx);
     assert_eq!(
         settings.read_with(cx, |v, _| v.pane()).expect("open"),
-        Pane::Profiles
+        Pane::Plugins
     );
     assert_eq!(shown_profile(cx, settings), Some(work));
     assert_eq!(
@@ -381,7 +381,7 @@ fn clicking_whats_sent_in_the_new_tab_ask_reveals_the_whats_sent_row(cx: &mut Te
     let browser = telemetry_ask(cx);
     click_whats_sent(&browser, cx);
     let settings = open_settings_for(&browser.host, cx);
-    assert_shows_row_in_view(settings, WHATS_SENT_ROW, Pane::General, cx);
+    assert_shows_row_in_view(settings, WHATS_SENT_ROW, Pane::Privacy, cx);
 }
 
 #[gpui::test]
@@ -396,7 +396,7 @@ fn pressing_whats_sent_with_assistive_tech_reveals_the_whats_sent_row(cx: &mut T
     ));
     assert!(settings_opened(&browser));
     let settings = open_settings_for(&browser.host, cx);
-    assert_shows_row_in_view(settings, WHATS_SENT_ROW, Pane::General, cx);
+    assert_shows_row_in_view(settings, WHATS_SENT_ROW, Pane::Privacy, cx);
 }
 
 #[gpui::test]
@@ -416,7 +416,7 @@ fn blocking_turned_off_in_settings_opens_to_the_content_blocking_rows(cx: &mut T
     let settings = open_settings_for(&browser.host, cx);
     send(&browser, cx, item.msgs[0].clone());
     cx.run_until_parked();
-    assert_shows_row_in_view(settings, CONTENT_BLOCKING_ROW, Pane::General, cx);
+    assert_shows_row_in_view(settings, CONTENT_BLOCKING_ROW, Pane::Privacy, cx);
 }
 
 #[gpui::test]
@@ -427,7 +427,7 @@ fn the_whats_sent_destination_reveals_its_general_settings_row(cx: &mut TestAppC
     cx.run_until_parked();
     assert_eq!(
         settings.read_with(cx, |v, _| v.pane()).expect("open"),
-        Pane::General
+        Pane::Privacy
     );
     assert_eq!(
         settings.read_with(cx, |v, _| v.flashed()).expect("open"),
@@ -438,7 +438,7 @@ fn the_whats_sent_destination_reveals_its_general_settings_row(cx: &mut TestAppC
             .read_with(cx, |v, _| crate::settings::panes::block_index(
                 &v.state.settings,
                 &v.system,
-                Pane::General,
+                Pane::Privacy,
                 WHATS_SENT_ROW,
             ))
             .expect("open")
@@ -504,7 +504,7 @@ fn extension_menus_open_the_extension_detail_and_profile_extensions_section(
     cx.run_until_parked();
     assert_eq!(
         settings.read_with(cx, |v, _| v.pane()).expect("open"),
-        Pane::Profiles
+        Pane::Plugins
     );
     assert_eq!(shown_profile(cx, settings), Some(work.clone()));
     assert_eq!(
@@ -519,7 +519,7 @@ fn extension_menus_open_the_extension_detail_and_profile_extensions_section(
     cx.run_until_parked();
     assert_eq!(
         settings.read_with(cx, |v, _| v.pane()).expect("open"),
-        Pane::Profiles
+        Pane::Plugins
     );
     assert_eq!(shown_profile(cx, settings), Some(work));
     assert_eq!(
@@ -646,7 +646,7 @@ fn clicking_settings_toasts_routes_to_their_panes(cx: &mut TestAppContext) {
         id: 101,
         kind: ToastKind::Info,
         message: "Battery Saver Mode Activated\nBusy background tabs are paused.".into(),
-        action: Some(open_settings_action("advanced")),
+        action: Some(open_settings_action("performance")),
         icon: Some("battery.25".into()),
         created_at: now,
         expires_at: Some(now + 6_000),
@@ -663,7 +663,7 @@ fn clicking_settings_toasts_routes_to_their_panes(cx: &mut TestAppContext) {
     cx.run_until_parked();
     assert_eq!(
         settings.read_with(cx, |v, _| v.pane()).expect("open"),
-        Pane::Advanced
+        Pane::Performance
     );
 
     let telemetry = Toast {

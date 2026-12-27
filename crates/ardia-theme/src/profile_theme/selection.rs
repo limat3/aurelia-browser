@@ -86,7 +86,7 @@ mod tests {
             for window in [window.clone(), window.high_contrast()] {
                 let sidebar = window.sidebar_ink();
                 assert!(sidebar.dark(), "{rgb:x}");
-                assert_eq!(sidebar.roles.text_primary, RgbaColor::WHITE, "{rgb:x}");
+                assert_eq!(sidebar.roles.text_primary, tokens::roles(true).text_primary, "{rgb:x}");
                 assert_eq!(sidebar.row_selected_text, RgbaColor::WHITE, "{rgb:x}");
                 let fill = sidebar.roles.tab_selected;
                 let shown = backdrop_over(fill, tint);
@@ -111,7 +111,10 @@ mod tests {
             let tints = stops.map(RgbaColor::hex);
             let sidebar = adaptive_dark_window(&tints).sidebar_ink();
             assert_eq!(sidebar.window_tint, [tints[1], tints[0]]);
-            assert_eq!(sidebar.roles.text_primary, ink);
+            assert_eq!(
+                sidebar.roles.text_primary,
+                tokens::roles(ink == RgbaColor::WHITE).text_primary
+            );
             assert_eq!(sidebar.row_selected_text, ink);
             let fill = sidebar.roles.tab_selected;
             for tint in tints {

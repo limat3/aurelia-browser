@@ -555,8 +555,16 @@ pub(crate) fn group_frame(p: &Palette, first: bool, last: bool) -> gpui::Div {
         })
 }
 
+pub(crate) fn flat_group() -> gpui::Div {
+    div()
+        .flex_none()
+        .flex()
+        .flex_col()
+        .px(px(THICK_HAIRLINE))
+}
+
 pub fn group(p: &Palette, rows: impl IntoIterator<Item = AnyElement>) -> gpui::Div {
-    group_frame(p, true, true).children(rows.into_iter().enumerate().map(|(index, row)| {
+    flat_group().children(rows.into_iter().enumerate().map(|(index, row)| {
         div()
             .when(index > 0, |this| this.child(divider(p, true, row_inset())))
             .child(row)

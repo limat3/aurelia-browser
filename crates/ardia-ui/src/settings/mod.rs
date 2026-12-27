@@ -51,21 +51,25 @@ use crate::host_data::{HostLink, HostTopics, SyncStatus};
 use crate::keybindings::{self, Dismiss, RunCommand, RunReservedCommand};
 use crate::look::{Look, ui_font};
 use crate::msg::{Emit, Msg};
-use crate::primitives::icons::Icon;
+use crate::primitives::icons::{Icon, icon};
 use crate::primitives::reveal_highlight;
 use crate::primitives::text_input::{InputEvent, InputStyle, TextInput};
 use crate::primitives::tokens::typography::TextRole;
-use crate::primitives::tokens::{Curve, Tween, duration, line_height, radius, space, type_size};
+use crate::primitives::tokens::{
+    Curve, THICK_HAIRLINE, Tween, duration, line_height, radius, space, type_size,
+};
 use crate::primitives::{controls::NavigationCapsule, list::ListRow};
 use crate::settings::rows::Pane;
 use crate::store_link::StoreLink;
 use crate::window::backdrop::BackdropDriver;
 
 pub const TITLEBAR: f32 = 52.0;
-pub const NAV_WIDTH: f32 = 208.;
+pub const NAV_WIDTH: f32 = 200.;
 pub const PANE_ROW_HEIGHT: f32 = 32.;
-pub const PANE_TILE: f32 = 20.0;
-pub const PANE_SYMBOL: f32 = 11.0;
+pub const PANE_ICON: f32 = 16.0;
+const SIGNATURE_MARK: f32 = 20.0;
+const COMPANY_COMMAND: &str =
+    "settings:openUrl:https://limat3.github.io/aurelia-business-solutions/";
 pub use ardia_theme::motion::SETTINGS_PREVIEW_DELAY_MS as PREVIEW_DELAY_MS;
 const PROFILE_COMMAND: &str = "settings:profile:";
 pub const SETTINGS_PEOPLE_WINDOW: &str = "settings";
@@ -2305,46 +2309,65 @@ impl SettingsWindowView {
                     .top(px(highlight_top))
                     .h(px(PANE_ROW_HEIGHT))
                     .rounded(px(radius::control()))
-                    .bg(p.row_selected),
+                    .border(px(THICK_HAIRLINE))
+                    .border_color(p.divider)
+                    .bg(p.canvas()),
             )
             .children(Pane::ALL.iter().enumerate().map(|(index, pane)| {
+                let selected = *pane == self.pane;
                 let row = ListRow::new(("settings-pane", index), &p)
                     .label(pane.label())
-                    .selected(*pane == self.pane)
+                    .selected(selected)
                     .selection_painted_by_list()
                     .height(PANE_ROW_HEIGHT)
                     .on_press_in(self.emit.on(Msg::SettingsPane(index)))
-                    .child(
-                        div()
-                            .flex_none()
-                            .size(px(PANE_TILE))
-                            .rounded(px(radius::badge()))
-                            .bg(crate::primitives::theme_bridge::hsla(
-                                pane.tint().spec().swatch,
-                            ))
-                            .flex()
-                            .items_center()
-                            .justify_center()
-                            .child(crate::icon_picker::symbols::symbol(
-                                &*self.host,
-                                pane.symbol(),
-                                PANE_SYMBOL,
-                                PANE_TILE,
-                                crate::icon_picker::symbols::SymbolWeight::Semibold,
-                                crate::primitives::theme_bridge::hsla(
-                                    ardia_theme::RgbaColor::WHITE,
-                                ),
-                            )),
-                    )
+                    .child(icon(
+                        pane.icon(),
+                        PANE_ICON,
+                        if selected { p.brand } else { p.text_secondary },
+                    ))
                     .child(pane.label());
                 div()
                     .debug_selector(move || format!("settings-pane:{}", pane.title()))
                     .block_mouse_except_scroll()
                     .flex_none()
                     .text_size(px(type_size::body()))
-                    .text_color(p.text)
+                    .text_color(if selected { p.text } else { p.text_secondary })
+                    .when(selected, |this| {
+                        this.font_weight(gpui::FontWeight::SEMIBOLD)
+                    })
                     .child(row)
             }))
+    }
+
+    fn signature(&self) -> impl IntoElement + use<> {
+        let p = self.look.p;
+        div()
+            .debug_selector(|| "settings-signature".into())
+            .block_mouse_except_scroll()
+            .flex_none()
+            .p(px(space::M))
+            .child(
+                ListRow::new("settings-company", &p)
+                    .label("Aurelia Business Solutions")
+                    .height(PANE_ROW_HEIGHT)
+                    .on_click(self.emit.click(Msg::Command(SharedString::new_static(
+                        COMPANY_COMMAND,
+                    ))))
+                    .child(
+                        gpui::img(crate::onboarding::source::app_icon())
+                            .flex_none()
+                            .size(px(SIGNATURE_MARK)),
+                    )
+                    .child(
+                        TextRole::Caption
+                            .apply(div())
+                            .min_w_0()
+                            .truncate()
+                            .text_color(p.text_secondary)
+                            .child("Aurelia Business Solutions"),
+                    ),
+            )
     }
 
     fn move_pane_highlight(&mut self, window: &mut Window) {
@@ -2608,7 +2631,7 @@ impl SettingsWindowView {
         let searching = !self.query.trim().is_empty();
         crate::sidebar::header::window_drag(div())
             .id("settings-nav")
-            .bg(self.look.p.canvas().blend(self.look.p.group_fill))
+            .bg(self.look.p.column())
             .flex_none()
             .w(px(NAV_WIDTH))
             .h_full()
@@ -2628,6 +2651,7 @@ impl SettingsWindowView {
                     .set_offset(gpui::point(px(0.), px(0.)));
                 self.pane_list()
             })
+            .when(!searching, |nav| nav.child(self.signature()))
             .into_any_element()
     }
 

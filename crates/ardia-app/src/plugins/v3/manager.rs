@@ -276,7 +276,7 @@ impl Manager {
             {
                 let reason = self
                     .start_problem(&id)
-                    .unwrap_or("Turned off in Settings › Plugins.");
+                    .unwrap_or("Turned off in Settings › Extensions.");
                 log::info!(target: "ardia_app::plugins::v3", "{id} skipped: {reason}");
             } else if let Err(problem) = self.enable(&id) {
                 log::warn!(target: "ardia_app::plugins::v3", "{id} didn't start: {problem}");
@@ -425,7 +425,7 @@ impl Manager {
         for name in fresh {
             self.env.toast(
                 &format!("{name} wants access"),
-                "Review what it can do in Settings › Plugins, then turn it on.",
+                "Review what it can do in Settings › Extensions, then turn it on.",
             );
         }
     }
@@ -455,7 +455,7 @@ impl Manager {
             return Some(super::safe_mode::SAFE_MODE_ON);
         }
         if self.manifest(id).is_none() {
-            return Some("Couldn't load plugin.json. Check Settings › Plugins for details.");
+            return Some("Couldn't load plugin.json. Check Settings › Extensions for details.");
         }
         let approved = self
             .book
@@ -463,7 +463,7 @@ impl Manager {
             .get(id)
             .is_some_and(|grants| !grants.approved.is_empty());
         (!approved).then_some(
-            "Not approved. In Settings › Plugins, review What it gets and turn the plugin on.",
+            "Not approved. In Settings › Extensions, review What it gets and turn the plugin on.",
         )
     }
 
@@ -532,7 +532,7 @@ impl Manager {
             let book = self.book.lock();
             let grants = book
                 .get(id)
-                .ok_or("it hasn't been approved in Settings › Plugins")?;
+                .ok_or("it hasn't been approved in Settings › Extensions")?;
             grants::effective(&manifest, grants)
         };
         if !effective.enabled {

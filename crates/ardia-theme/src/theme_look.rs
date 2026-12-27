@@ -51,9 +51,9 @@ pub const CHROME_PARTS: [&str; 7] = [
     "profile",
 ];
 const PLACES: [&str; 2] = ["top", "bottom"];
-pub const ROW_HEIGHT: f32 = 34.0;
-pub const ROW_GAP: f32 = 3.0;
-pub const PINNED_HEIGHT: f32 = 41.0;
+pub const ROW_HEIGHT: f32 = 32.0;
+pub const ROW_GAP: f32 = 2.0;
+pub const PINNED_HEIGHT: f32 = 36.0;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct LookMetrics {

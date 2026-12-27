@@ -120,7 +120,7 @@ fn action_title(toast: &Toast, action: &str) -> &'static str {
         || action == ENGINE_VIDEO_SETTINGS_ACTION
         || action.starts_with("openSettings:")
     {
-        if action == "openSettings:advanced" {
+        if action == "openSettings:performance" {
             "Settings"
         } else {
             "Open Settings"

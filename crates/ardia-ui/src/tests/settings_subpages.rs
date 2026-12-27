@@ -31,7 +31,7 @@ fn settings_advanced_keeps_program_grants_accessible_without_the_cli(cx: &mut Te
             "doorbell":true
         }),
     );
-    click(cx, handle.into(), "settings-pane:Advanced");
+    click(cx, handle.into(), "settings-pane:Developer");
     assert!(shown(cx, handle.into(), "approval:k1"));
     send(cx, handle, "settings:sub:approval:revoke:k1");
     assert!(
@@ -1093,7 +1093,7 @@ fn extensions_list_in_profiles_and_open_their_page(cx: &mut TestAppContext) {
         json!({"extensions": [{"id": "abc", "name": "Dark Reader", "version": "4.9", "enabled": true,
             "fromWebStore": true, "mayModify": true, "permissions": ["storage"]}]}),
     );
-    click(cx, handle.into(), "settings-pane:Profiles");
+    click(cx, handle.into(), "settings-pane:Extensions");
     handle.with_view(cx, |view, _, cx| view.reveal("profiles.extensions", cx));
     cx.run_until_parked();
     assert!(shown(cx, handle.into(), "extension:abc"));
@@ -1316,17 +1316,18 @@ fn settings_opened_on_an_unanswering_blocker_asks_it_again_once(cx: &mut TestApp
 }
 
 #[gpui::test]
-fn general_content_blocking_updates_when_initial_blocker_load_answers(cx: &mut TestAppContext) {
+fn privacy_content_blocking_updates_when_initial_blocker_load_answers(cx: &mut TestAppContext) {
     use crate::host_data::HostTopics;
     use crate::site::model::{
         BlockerList, BlockerStats, ContentBlockerCommand, ContentBlockerView,
     };
 
     let (host, handle) = settings(cx);
+    click(cx, handle.into(), "settings-pane:Privacy");
     assert!(shown(cx, handle.into(), "toggle:general.blockAds"));
     assert!(
         blocker_calls(&host).contains(&ContentBlockerCommand::Refresh),
-        "opening General asks for blocker state"
+        "opening Privacy asks for blocker state"
     );
     let calls_before = blocker_calls(&host).len();
     click(cx, handle.into(), "toggle:general.blockAds");
@@ -1517,7 +1518,7 @@ fn allowing_subdomains_after_a_focus_change_grants_only_the_opening_profile(
     }
     focus(&host, cx, &first_window);
     assert_eq!(shown_profile(cx, handle), Some(opener.clone()));
-    click(cx, handle.into(), "settings-pane:Profiles");
+    click(cx, handle.into(), "settings-pane:Extensions");
     send(cx, handle, "settings:sub:open:extension:abc");
     host.refuse_settings(
         "ConfigureExtension",
@@ -1681,7 +1682,7 @@ fn bundled_content_blocker_detail_options_open_filter_lists(cx: &mut TestAppCont
             "mayModify": true
         }]}),
     );
-    click(cx, handle.into(), "settings-pane:Profiles");
+    click(cx, handle.into(), "settings-pane:Extensions");
     send(cx, handle, &format!("settings:profile:{first}"));
     send(
         cx,
@@ -1729,7 +1730,7 @@ fn extension_links_open_in_settings_profile_and_create_window_when_missing(
     );
 
     focus(&host, cx, &work_window);
-    click(cx, handle.into(), "settings-pane:Profiles");
+    click(cx, handle.into(), "settings-pane:Extensions");
     send(cx, handle, &format!("settings:profile:{first}"));
     assert_eq!(shown_profile(cx, handle), Some(first.clone()));
     send(cx, handle, &format!("settings:sub:open:extension:{ext_id}"));
@@ -1896,8 +1897,8 @@ fn the_settings_highlight_moves_to_the_clicked_section(cx: &mut TestAppContext) 
     };
     let start = top_of(cx, "settings-pane:General");
     assert_eq!(top_of(cx, "settings-pane-highlight"), start);
-    click(cx, handle.into(), "settings-pane:Advanced");
-    let end = top_of(cx, "settings-pane:Advanced");
+    click(cx, handle.into(), "settings-pane:Developer");
+    let end = top_of(cx, "settings-pane:Developer");
     crate::sidebar::motion_clock::advance(std::time::Duration::from_millis(30));
     let moving = top_of(cx, "settings-pane-highlight");
     assert!(moving > start && moving < end, "{start:?} {moving:?} {end:?}");

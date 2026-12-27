@@ -12,7 +12,7 @@ pub mod space {
     pub const HUGE: f32 = 32.0;
 }
 
-pub const FORM_ACCENT_LIGHT: RgbaColor = RgbaColor::hex(0x007AFF);
-pub const FORM_ACCENT_DARK: RgbaColor = RgbaColor::hex(0x0A84FF);
+pub const FORM_ACCENT_LIGHT: RgbaColor = RgbaColor::hex(0x0D1B3A);
+pub const FORM_ACCENT_DARK: RgbaColor = RgbaColor::hex(0xD9B24A);
 pub const DESTRUCTIVE_LIGHT: RgbaColor = RgbaColor::hex(0xFF3B30);
 pub const DESTRUCTIVE_DARK: RgbaColor = RgbaColor::hex(0xFF453A);

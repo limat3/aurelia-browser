@@ -150,18 +150,18 @@ pub const DARK: ColorRoles = ColorRoles {
     card: rgba(18, 18, 18, 0.5),
     card_edge: black(0.35),
     divider: white(0.09),
-    text_primary: DARK_BASE.text,
+    text_primary: hex(0xECECEF),
     text_tab: hexa(0xFFFFFFC7),
-    text_secondary: hexa(0xFFFFFF80),
-    text_tertiary: hexa(0xFFFFFF59),
+    text_secondary: hexa(0xFFFFFF99),
+    text_tertiary: hexa(0xFFFFFF7A),
     icon: hexa(0xF7F5FFC6),
     icon_disabled: hexa(0xF7F5FF4D),
-    mark: DARK_BASE.text,
+    mark: hex(0xECECEF),
     tab_hover: white(0.16),
     tab_pressed: white(0.31),
-    tab_selected: rgba(18, 18, 18, 0.5),
+    tab_selected: white(0.11),
     tab_selected_text: DARK_BASE.text,
-    tab_selected_border: [white(0.15), white(0.15)],
+    tab_selected_border: [white(0.0), white(0.0)],
     tab_selected_shadow: white(0.15),
     tab_selected_shadow_radius: 15.0,
     pinned_resting: DARK_BASE.fill,
@@ -172,7 +172,7 @@ pub const DARK: ColorRoles = ColorRoles {
     toolbar_hover: DARK_BASE.fill,
     toolbar_pressed: DARK_BASE.pressed,
     url_pill: DARK_BASE.subtle,
-    panel: hex(0x2A2A2A),
+    panel: hex(0x26272B),
     panel_border: DARK_BASE.fill,
     panel_shadow_opacity: 0.5,
     scrim: black(0.35),
@@ -184,13 +184,13 @@ pub const DARK: ColorRoles = ColorRoles {
     placeholder: hexa(0xFFFFFF87),
     chip_border: DARK_BASE.border,
     chip_text: hexa(0xFFFFFF99),
-    go_button: hex(0xDCCBD8),
-    go_button_hover: hex(0xE6D8E2),
-    go_button_pressed: hex(0xC9B8C5),
+    go_button: hex(0xD9B24A),
+    go_button_hover: hex(0xE2C06A),
+    go_button_pressed: hex(0xC49C35),
     go_button_idle: DARK_BASE.fill,
-    ntp_bar_solid: hex(0x2D2D2D),
+    ntp_bar_solid: hex(0x26272B),
     ntp_bar_border: rgba(120, 125, 134, 0.32),
-    accent: hex(0x4A77D4),
+    accent: hex(0xD9B24A),
     favicon_tile: rgba(247, 245, 255, 0.2),
     drop_zone_fill: DARK_BASE.subtle,
     popover_fill: rgba(38, 38, 38, 0.94),
@@ -223,13 +223,13 @@ pub const DARK: ColorRoles = ColorRoles {
     switch_off: DARK_BASE.hover,
     knob_border: black(0.12),
     form_accent: shared::FORM_ACCENT_DARK,
-    form_accent_pressed: hex(0x0060D0),
-    on_accent: DARK_BASE.text,
+    form_accent_pressed: hex(0xC49C35),
+    on_accent: hex(0x0D1B3A),
     destructive: shared::DESTRUCTIVE_DARK,
     warning: hex(0xFF9F0A),
     success: hex(0x30D158),
     done: hex(0xA371F7),
-    search_flash: rgba(10, 132, 255, 0.22),
+    search_flash: rgba(217, 178, 74, 0.22),
     badge_fill: DARK_BASE.hover,
     chip_fill: DARK_BASE.fill,
     progress_track: hex(0x717782),
@@ -242,18 +242,18 @@ pub const LIGHT: ColorRoles = ColorRoles {
     card: white(0.7),
     card_edge: black(0.08),
     divider: black(0.09),
-    text_primary: LIGHT_BASE.text,
+    text_primary: hex(0x17181C),
     text_tab: hexa(0x000000AD),
-    text_secondary: hexa(0x00000080),
-    text_tertiary: hexa(0x00000059),
+    text_secondary: hexa(0x17181CA6),
+    text_tertiary: hexa(0x17181C7D),
     icon: hexa(0x000000C6),
     icon_disabled: hexa(0x0000004D),
-    mark: LIGHT_BASE.text,
+    mark: hex(0x17181C),
     tab_hover: white(0.55),
     tab_pressed: white(0.7),
-    tab_selected: white(0.7),
+    tab_selected: white(0.8),
     tab_selected_text: LIGHT_BASE.text,
-    tab_selected_border: [white(0.98), black(0.06)],
+    tab_selected_border: [white(0.0), black(0.0)],
     tab_selected_shadow: black(0.12),
     tab_selected_shadow_radius: 12.5,
     pinned_resting: LIGHT_BASE.fill,
@@ -276,13 +276,13 @@ pub const LIGHT: ColorRoles = ColorRoles {
     placeholder: hexa(0x00000073),
     chip_border: LIGHT_BASE.border,
     chip_text: hexa(0x00000099),
-    go_button: hex(0x0F182C),
-    go_button_hover: hex(0x1B2640),
-    go_button_pressed: hex(0x26314A),
+    go_button: hex(0x0D1B3A),
+    go_button_hover: hex(0x1A2B52),
+    go_button_pressed: hex(0x26386A),
     go_button_idle: LIGHT_BASE.fill,
     ntp_bar_solid: hex(0xFEFFFF),
     ntp_bar_border: black(0.07),
-    accent: hex(0x6395FC),
+    accent: hex(0x1F4391),
     favicon_tile: black(0.13),
     drop_zone_fill: LIGHT_BASE.subtle,
     popover_fill: white(0.96),
@@ -315,13 +315,13 @@ pub const LIGHT: ColorRoles = ColorRoles {
     switch_off: black(0.1),
     knob_border: black(0.12),
     form_accent: shared::FORM_ACCENT_LIGHT,
-    form_accent_pressed: hex(0x0060D0),
+    form_accent_pressed: hex(0x26386A),
     on_accent: RgbaColor::WHITE,
     destructive: shared::DESTRUCTIVE_LIGHT,
     warning: hex(0xFF9500),
     success: hex(0x34C759),
     done: hex(0x8250DF),
-    search_flash: rgba(0, 122, 255, 0.16),
+    search_flash: rgba(185, 143, 34, 0.16),
     badge_fill: black(0.15),
     chip_fill: LIGHT_BASE.fill,
     progress_track: hex(0xCED7E7),
@@ -471,7 +471,7 @@ pub const DRAG_SILHOUETTE_DARK: RgbaColor = hex(0x0F0F14);
 pub const ICON_PLATE_DARK: RgbaColor = hex(0x2C2C2E);
 pub const PREVIEW_HAZE_LIGHT: RgbaColor = hex(0xDCE3F0);
 
-pub const DESIGN_CANVAS_SHADE: RgbaColor = black(0.57);
+pub const DESIGN_CANVAS_SHADE: RgbaColor = black(0.28);
 
 pub const fn selected_pill(dark: bool) -> (RgbaColor, RgbaColor) {
     if dark {
@@ -479,6 +479,10 @@ pub const fn selected_pill(dark: bool) -> (RgbaColor, RgbaColor) {
     } else {
         (RgbaColor::WHITE, black(0.1))
     }
+}
+
+pub const fn brand_gold(dark: bool) -> RgbaColor {
+    if dark { hex(0xD9B24A) } else { hex(0xB0871F) }
 }
 
 pub const NEUTRAL_GREY: RgbaColor = hexa(0x808080A6);
@@ -690,13 +694,13 @@ const PLUM: ProfileColorSpec = ProfileColorSpec {
 const BLUE: ProfileColorSpec = spec(
     ProfileColor::Blue,
     "Blue",
-    0x4691C3,
+    0x4A8FC7,
     Some(AreaLightPalette::Blue),
 );
 const PURPLE: ProfileColorSpec = spec(
     ProfileColor::Purple,
     "Purple",
-    0x7873AF,
+    0x6B74EB,
     Some(AreaLightPalette::Purple),
 );
 const PINK: ProfileColorSpec = spec(
@@ -708,7 +712,7 @@ const PINK: ProfileColorSpec = spec(
 const RED: ProfileColorSpec = spec(
     ProfileColor::Red,
     "Red",
-    0xC1575C,
+    0xC4596B,
     Some(AreaLightPalette::Red),
 );
 const ORANGE: ProfileColorSpec = spec(
@@ -720,16 +724,16 @@ const ORANGE: ProfileColorSpec = spec(
 const YELLOW: ProfileColorSpec = spec(
     ProfileColor::Yellow,
     "Yellow",
-    0xE3AC38,
+    0xCFA12E,
     Some(AreaLightPalette::Yellow),
 );
 const GREEN: ProfileColorSpec = spec(
     ProfileColor::Green,
     "Green",
-    0x3EB489,
+    0x3F9A78,
     Some(AreaLightPalette::Green),
 );
-const NEUTRAL: ProfileColorSpec = spec(ProfileColor::Neutral, "Neutral", 0x8E8E93, None);
+const NEUTRAL: ProfileColorSpec = spec(ProfileColor::Neutral, "Neutral", 0x7D7F88, None);
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct SiteToolbarRoles {
@@ -1042,7 +1046,7 @@ mod tests {
         assert_eq!(LIGHT.text_tab.to_hex(), "#000000AD");
         assert_eq!(DARK.card.to_hex(), "#12121280");
         assert_eq!(LIGHT.card.to_u8()[3], 178);
-        assert_eq!(DARK.panel.to_hex(), "#2A2A2A");
+        assert_eq!(DARK.panel.to_hex(), "#26272B");
         assert_eq!(LIGHT.ntp_bar_solid.to_hex(), "#FEFFFF");
         const { assert!(DARK.dark && !LIGHT.dark) };
         assert_eq!(roles(true), &DARK);
@@ -1093,7 +1097,7 @@ mod tests {
         );
         assert_eq!(
             ProfileColor::Blue.spec().power_up_color().to_hex(),
-            "#4691C3"
+            "#4A8FC7"
         );
     }
 
