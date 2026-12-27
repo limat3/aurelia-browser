@@ -39,8 +39,8 @@ foreach ($second in 1..60) {
   Start-Sleep -Seconds 1
   if ($started.HasExited) { break }
   if ($second -in 3, 8, 20) { Save-Screen "after-$second-seconds" }
-  $speedcraft = @(Get-ChildItem "$own\Chromium\*\Aurelia Built-in Extensions" -ErrorAction SilentlyContinue).Count -gt 0
-  if ($second -ge 20 -and $speedcraft -and (Test-Path "$own\Chromium\Local State")) { break }
+  $speedcraft = @(Get-ChildItem "$own\User Data\*\Aurelia Built-in Extensions" -ErrorAction SilentlyContinue).Count -gt 0
+  if ($second -ge 20 -and $speedcraft -and (Test-Path "$own\User Data\Local State")) { break }
 }
 $processes = Get-Running
 $memory = [Math]::Round(($processes | Measure-Object WorkingSet64 -Sum).Sum / 1MB)
@@ -51,6 +51,7 @@ Copy-Item "$own\*.log", "$own\Logs\*" $out -ErrorAction SilentlyContinue
 $problems = @()
 if ($started.HasExited) { $problems += "Aurelia closed by itself with code $($started.ExitCode)" }
 if ($processes.Count -lt 2) { $problems += "Aurelia started without its engine processes" }
+foreach ($trace in "Telemetry", "telemetry-daily.json") { if (Test-Path "$own\$trace") { $problems += "Aurelia wrote usage data at $own\$trace" } }
 if (-not $speedcraft) { $problems += "SpeedCraft didn't install on the first start" }
 if (-not (Test-Path $own)) { $problems += "Aurelia made no data folder at $own" }
 foreach ($folder in $ardias) { if (Test-Path $folder) { $problems += "Aurelia made or touched Ardia's folder $folder" } }
