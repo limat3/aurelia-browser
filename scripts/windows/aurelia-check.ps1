@@ -34,6 +34,7 @@ function Get-Running { @(Get-Process | Where-Object { $_.Path -and $_.Path.Start
 foreach ($folder in $ardias + $own) { if (Test-Path $folder) { throw "$folder is there before the check" } }
 Invoke-Quietly $Setup
 
+Get-Process WWAHost, UserOOBEBroker, CloudExperienceHost* -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 $started = Start-Process "$app\Aurelia.exe" -PassThru
 foreach ($second in 1..60) {
   Start-Sleep -Seconds 1
@@ -43,6 +44,7 @@ foreach ($second in 1..60) {
   if ($second -ge 20 -and $speedcraft -and (Test-Path "$own\User Data\Local State")) { break }
 }
 $processes = Get-Running
+Get-Process | Where-Object MainWindowTitle | ForEach-Object { "$($_.Name): $($_.MainWindowTitle)" } | Set-Content "$out\windows.txt"
 $memory = [Math]::Round(($processes | Measure-Object WorkingSet64 -Sum).Sum / 1MB)
 Write-Host "aurelia-check: $($processes.Count) processes, $memory MB working set"
 Get-ChildItem $own -Recurse -Depth 1 -ErrorAction SilentlyContinue | ForEach-Object FullName | Set-Content "$out\data-folder.txt"
