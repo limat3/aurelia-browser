@@ -145,6 +145,7 @@ if ($uboSource) {
     if ($LASTEXITCODE -ne 0) { throw "precompiling uBlock Origin failed ($LASTEXITCODE); see scripts/ubo/seed.mjs above" }
   }
   Write-UboFingerprint $ublockDest (Join-Path $extensionsDir "ublock.fingerprint")
+  Copy-TreeFast (Join-Path $repository "assets\extensions\speedcraft") (Join-Path $extensionsDir "speedcraft")
   $uboSettings = Join-Path $repository "crates\ardia-app\resources\extensions\ublock-lite-settings"
   if (Test-Path -LiteralPath $uboSettings -PathType Container) {
     Copy-TreeFast $uboSettings (Join-Path $extensionsDir "ublock-lite-settings")

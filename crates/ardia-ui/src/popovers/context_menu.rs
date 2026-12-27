@@ -431,7 +431,15 @@ pub fn menu_entries(c: &Chrome, target: &MenuTarget) -> Option<Vec<MenuEntry>> {
         }
         MenuTarget::Profile => menu_items::profile_menu(state, window),
         MenuTarget::LittleProfile => menu_items::profile_switch_items(state, window, false),
-        MenuTarget::App => crate::sidebar::app_menu::app_menu(state, window),
+        MenuTarget::App => crate::sidebar::app_menu::app_menu(
+            state,
+            window,
+            crate::popovers::extension_menus::overflow_entries_at(
+                c,
+                c.active.map(|tab| &tab.id),
+                c.ui.menu.as_ref().map(|(_, at)| *at),
+            ),
+        ),
         MenuTarget::TileFolder(folder) => tile_folder_menu(c, folder),
         MenuTarget::StripFolder(group) => strip_folder_menu(state, window.id.as_str(), group),
         MenuTarget::TileFolderActions(folder) => tile_folder_actions(c, folder),
@@ -2733,6 +2741,19 @@ mod menu_window_tests {
         browser.host.take_calls();
         browser.keys(cx, "enter");
         assert_eq!(quit_and_settings(&browser), (0, 1));
+    }
+
+    #[gpui::test]
+    fn the_app_menu_lists_extensions_in_their_own_submenu(cx: &mut TestAppContext) {
+        let browser = Browser::open(cx);
+        open_app_menu(&browser, cx);
+        assert!(browser.bounds(cx, "menu-manage").is_none());
+        for key in ["down", "down", "down", "down", "down", "down", "right"] {
+            browser.keys(cx, key);
+        }
+        for row in ["menu-manage", "menu-add"] {
+            assert!(browser.bounds(cx, row).is_some(), "{row}");
+        }
     }
 
     #[gpui::test]

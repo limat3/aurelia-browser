@@ -2149,6 +2149,7 @@ impl AppCoordinator {
                 }
                 self.note_recovered_stale_profile(&canonical);
                 self.content_blocker_profile_loaded(profile, id);
+                self.install_built_in_extensions(profile);
                 self.sync_profile_scripts(profile);
                 self.wake_lifecycle();
                 if !profile.is_incognito() {

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SpeedCraft</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="dot" id="statusDot"></span>
+        <span>SpeedCraft</span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="siteToggleBtn" title="Enable/Disable on this site">Site ON</button>
+        <button class="icon-btn" id="optionsBtn" title="Open Settings">⚙</button>
+      </div>
+    </header>
+
+    <section class="speed-card">
+      <div class="speed-display">
+        <span id="speedValue">1.75x</span>
+        <span class="remaining" id="remainingValue">—</span>
+      </div>
+      <div class="stepper">
+        <button id="decBtn" title="Decrease speed">-</button>
+        <button id="toggle1xBtn" title="Toggle 1x / last speed">1x</button>
+        <button id="incBtn" title="Increase speed">+</button>
+      </div>
+    </section>
+
+    <section class="presets" id="presetsBar"></section>
+
+    <section class="toggles">
+      <button class="toggle-btn" id="cinemaBtn">Cinema</button>
+      <button class="toggle-btn" id="pipBtn">PiP</button>
+      <button class="toggle-btn" id="autoPipBtn">Auto-PiP</button>
+      <button class="toggle-btn" id="muteBtn">Mute</button>
+    </section>
+
+    <section class="extras">
+      <button class="extra-btn" id="skipBtn">Skip +85s</button>
+      <button class="extra-btn" id="shotBtn">Screenshot</button>
+    </section>
+
+    <footer class="footer" id="footerNote">Ready</footer>
+  </div>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

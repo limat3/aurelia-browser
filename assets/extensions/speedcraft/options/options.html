@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SpeedCraft — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>SpeedCraft</h1>
+        <p class="subtitle">Minimal video speed controller settings</p>
+      </div>
+      <div class="header-btns">
+        <button id="exportBtn">Export JSON</button>
+        <button id="importBtn">Import JSON</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden />
+        <button id="resetBtn" class="danger">Reset</button>
+        <button id="saveBtn" class="primary">Save Settings</button>
+      </div>
+    </header>
+
+    <div class="toast" id="toast"></div>
+
+    <section class="card">
+      <h2>Playback & Steps</h2>
+      <div class="grid">
+        <label class="row-toggle span-2">
+          <input type="checkbox" id="enabled" />
+          <span>Enable extension globally</span>
+        </label>
+
+        <label class="field">
+          <span>Default speed (x)</span>
+          <input type="number" id="defaultSpeed" min="0.1" max="16" step="0.05" />
+        </label>
+
+        <label class="field">
+          <span>Keyboard speed step (x)</span>
+          <input type="number" id="speedSmallStep" min="0.05" max="4" step="0.05" />
+        </label>
+
+        <label class="field">
+          <span>Seek step (seconds)</span>
+          <input type="number" id="seekStep" min="1" max="120" step="1" />
+        </label>
+
+        <label class="field">
+          <span>Volume step (0.05–1.0)</span>
+          <input type="number" id="volumeStep" min="0.05" max="1" step="0.05" />
+        </label>
+
+        <label class="field">
+          <span>Skip intro jump (seconds)</span>
+          <input type="number" id="skipIntroSeconds" min="5" max="600" step="1" />
+        </label>
+
+        <label class="field">
+          <span>Cinema darkness (0.1–0.98)</span>
+          <input type="number" id="cinemaOpacity" min="0.1" max="0.98" step="0.05" />
+        </label>
+
+        <label class="field span-2">
+          <span>Speed presets (comma-separated)</span>
+          <input type="text" id="speedPresets" placeholder="1, 1.25, 1.5, 1.75, 2, 2.5, 3" />
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>YouTube</h2>
+      <div class="grid">
+        <label class="row-toggle span-2">
+          <input type="checkbox" id="hideShorts" />
+          <span>Hide Shorts (home, search, sidebar and channel pages)</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Mouse Speed Control</h2>
+      <div class="grid">
+        <label class="row-toggle">
+          <input type="checkbox" id="scrollSpeedEnabled" />
+          <span>Hold right-click and scroll over a video to change speed; middle-click to toggle 1x</span>
+        </label>
+
+        <label class="field">
+          <span>Scroll speed step (x)</span>
+          <input type="number" id="mouseScrollStep" min="0.05" max="1" step="0.05" />
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Fullscreen Transition & Auto-PiP</h2>
+      <div class="grid">
+        <label class="row-toggle span-2">
+          <input type="checkbox" id="fsTransitionEnabled" />
+          <span>Zoom the video smoothly in and out of fullscreen</span>
+        </label>
+
+        <label class="field">
+          <span>Transition speed</span>
+          <select id="fsTransitionSpeed">
+            <option value="auto">Auto</option>
+            <option value="fast">Fast (~350ms)</option>
+            <option value="medium">Medium (~550ms)</option>
+            <option value="slow">Slow (~750ms)</option>
+          </select>
+        </label>
+
+        <label class="row-toggle span-2">
+          <input type="checkbox" id="autoPip" />
+          <span>Auto Picture-in-Picture when switching tabs (uses browser autoPictureInPicture / MediaSession where supported)</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Bottom-Left OSD Indicator</h2>
+      <div class="grid">
+        <label class="row-toggle">
+          <input type="checkbox" id="osdEnabled" />
+          <span>Show OSD indicator</span>
+        </label>
+
+        <label class="row-toggle">
+          <input type="checkbox" id="osdShowRemaining" />
+          <span>Show remaining watch time at current speed</span>
+        </label>
+
+        <label class="field">
+          <span>Scale</span>
+          <input type="number" id="osdScale" min="0.4" max="2" step="0.02" />
+        </label>
+
+        <label class="field">
+          <span>Offset (px)</span>
+          <input type="number" id="osdOffset" min="0" max="100" step="1" />
+        </label>
+
+        <label class="field">
+          <span>Corner rounding (px)</span>
+          <input type="number" id="osdRounding" min="0" max="24" step="1" />
+        </label>
+
+        <label class="field">
+          <span>Visible duration (ms)</span>
+          <input type="number" id="osdDuration" min="300" max="5000" step="100" />
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Site Allowlist</h2>
+      <p class="hint">One URL prefix per line. Leave empty to run on all websites.</p>
+      <textarea id="allowlist" rows="8" spellcheck="false"></textarea>
+    </section>
+
+    <section class="card">
+      <h2>Keyboard Shortcuts</h2>
+      <p class="hint">Click a shortcut button and press any key combo (Esc cancels, Backspace clears).</p>
+      <div class="keybinds" id="keybindsList"></div>
+    </section>
+  </div>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

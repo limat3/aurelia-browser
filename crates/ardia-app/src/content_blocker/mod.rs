@@ -142,16 +142,24 @@ impl BlockerBook {
     }
 }
 
-pub fn bundled_extension_in(resources: &Path) -> Option<PathBuf> {
-    let path = resources.join("Extensions").join("ublock");
+fn bundled_in(resources: &Path, name: &str) -> Option<PathBuf> {
+    let path = resources.join("Extensions").join(name);
     path.join("manifest.json").is_file().then_some(path)
 }
 
-pub fn bundled_extension() -> Option<PathBuf> {
+pub(crate) fn bundled(name: &str) -> Option<PathBuf> {
     let exe = std::env::current_exe().ok()?;
     let dir = exe.parent()?;
-    bundled_extension_in(&dir.join("Resources"))
-        .or_else(|| bundled_extension_in(&dir.parent()?.join("Resources")))
+    bundled_in(&dir.join("Resources"), name)
+        .or_else(|| bundled_in(&dir.parent()?.join("Resources"), name))
+}
+
+pub fn bundled_extension_in(resources: &Path) -> Option<PathBuf> {
+    bundled_in(resources, "ublock")
+}
+
+pub fn bundled_extension() -> Option<PathBuf> {
+    bundled("ublock")
 }
 
 fn count(value: Option<&Value>) -> u64 {

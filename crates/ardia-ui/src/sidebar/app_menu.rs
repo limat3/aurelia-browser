@@ -46,7 +46,11 @@ fn item(state: &BrowserState, command: Command, symbol: &'static str) -> MenuEnt
         .entry()
 }
 
-pub fn app_menu(state: &BrowserState, window: &BrowserWindow) -> Vec<MenuEntry> {
+pub fn app_menu(
+    state: &BrowserState,
+    window: &BrowserWindow,
+    extensions: Vec<MenuEntry>,
+) -> Vec<MenuEntry> {
     vec![
         item(state, Command::NewTab, "plus.app"),
         item(state, Command::NewWindow, "macwindow.badge.plus"),
@@ -54,7 +58,12 @@ pub fn app_menu(state: &BrowserState, window: &BrowserWindow) -> Vec<MenuEntry> 
         MenuEntry::Separator,
         item(state, Command::ShowHistory, "clock"),
         item(state, Command::Downloads, "arrow.down.circle"),
-        item(state, Command::ManageExtensions, "puzzlepiece.extension"),
+        MenuEntry::submenu(
+            "extensions",
+            "Extensions",
+            Some(Icon::PuzzleExtension),
+            extensions,
+        ),
         MenuEntry::Separator,
         MenuEntry::submenu(
             "browserLayout",

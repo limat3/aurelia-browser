@@ -94,7 +94,7 @@ fn the_windows_and_linux_app_menu_offers_browser_layout_with_the_toggle_hint(
         .window(browser.window.as_str())
         .map(|window| window.as_ref().clone())
         .expect("window");
-    let menu = app_menu(&state, &window);
+    let menu = app_menu(&state, &window, Vec::new());
     let listed = commands(&menu);
     for command in [
         Command::NewTab,
@@ -103,7 +103,6 @@ fn the_windows_and_linux_app_menu_offers_browser_layout_with_the_toggle_hint(
         Command::OpenSettings,
         Command::ShowHistory,
         Command::Downloads,
-        Command::ManageExtensions,
         Command::Quit,
     ] {
         assert!(

@@ -62,3 +62,5 @@ Ardia builds on and ships third-party software under its own licenses, including
   Ardia › Open Source Licenses › Talk to Me's Engine. The Android app carries ptts' C library,
   libptts_ffi.so, built from source by scripts/phonon/build-phonon-android; the licence of each Rust crate linked
   into it is in the APK at assets/phonon/THIRD_PARTY_NOTICES.txt, written by scripts/phonon/phonon-notices.py
+- SpeedCraft by Aurelia Business Solutions (https://limat3.github.io/aurelia-business-solutions/), the video speed
+  extension that new profiles start with, copied from its own repository into assets/extensions/speedcraft
