@@ -99,7 +99,7 @@ macro_rules! pattern {
 
 pattern!(
     our_images,
-    r"^(Ardia|ArdiaCore|ArdiaShell|Chromium Framework|Expo|ExpoModulesCore|React|hermes|RCT|Sparkle|ardia$|chrome$|chrome_crashpad_handler$|chrome(?:[_ ]elf)?\.dll$|libardia[_ ]app\.so$|lib(?:EGL|GLESv2|vk_swiftshader|vulkan|qt5_shim|qt6_shim)\.so)"
+    r"^(Aurelia|ArdiaCore|ArdiaShell|Chromium Framework|Expo|ExpoModulesCore|React|hermes|RCT|Sparkle|ardia$|chrome$|chrome_crashpad_handler$|chrome(?:[_ ]elf)?\.dll$|libardia[_ ]app\.so$|lib(?:EGL|GLESv2|vk_swiftshader|vulkan|qt5_shim|qt6_shim)\.so)"
 );
 pattern!(
     system_path,
@@ -1148,7 +1148,7 @@ mod tests {
                 {"imageIndex": 1, "symbol": "objc_msgSend", "imageOffset": 12}
             ]}],
             "usedImages": [
-                {"name": "Ardia", "path": "/Applications/Ardia.app/Contents/MacOS/Ardia", "uuid": "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"},
+                {"name": "Aurelia", "path": "/Applications/Ardia.app/Contents/MacOS/Ardia", "uuid": "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"},
                 {"name": "libobjc.A.dylib", "path": "/usr/lib/libobjc.A.dylib", "uuid": "11111111-2222-3333-4444-555555555555"}
             ],
             "vmSummary": "Writable regions: Total=1.5G written=10M"
@@ -1198,11 +1198,11 @@ mod tests {
                 posted_frames: vec![frame("Chromium Framework", 0x10)],
             }
         );
-        let names = "ardia-fatal check.cc:7\nardia-posted-from f a.cc:1 Ardia%20Core+0x10\nardia-task-trace libfoo_bar.dylib+0x20 100%25%20sure+0x30\n";
+        let names = "ardia-fatal check.cc:7\nardia-posted-from f a.cc:1 Aurelia%20Core+0x10\nardia-task-trace libfoo_bar.dylib+0x20 100%25%20sure+0x30\n";
         assert_eq!(
-            note_of(json!({ "Ardia Core": [names] })).posted_frames,
+            note_of(json!({ "Aurelia Core": [names] })).posted_frames,
             vec![
-                frame("Ardia Core", 0x10),
+                frame("Aurelia Core", 0x10),
                 frame("libfoo_bar.dylib", 0x20),
                 frame("100% sure", 0x30),
             ]
@@ -1343,7 +1343,7 @@ mod tests {
     }
 
     fn layout_note_of(lines: &[&str]) -> LayoutWrites {
-        layout_writes_note(&json!({ "asi": {"Ardia": [lines.join("\n")]} }))
+        layout_writes_note(&json!({ "asi": {"Aurelia": [lines.join("\n")]} }))
     }
 
     fn browser_crash_with_note(note: &str) -> Report {
@@ -1354,7 +1354,7 @@ mod tests {
             "exception": {"type": "EXC_CRASH", "signal": "SIGABRT"},
             "faultingThread": 0,
             "threads": [{"queue": "com.apple.main-thread", "name": "CrBrowserMain", "frames": []}],
-            "asi": {"Ardia": [note], "CoreFoundation": ["*** Terminating app due to uncaught exception 'NSGenericException'"]}
+            "asi": {"Aurelia": [note], "CoreFoundation": ["*** Terminating app due to uncaught exception 'NSGenericException'"]}
         });
         parse(format!("{header}\n{body}").as_bytes(), &owner(), 1.0).expect("a report")
     }
@@ -1552,7 +1552,7 @@ mod tests {
         );
         assert_eq!(layout_writes_note(&json!({})), LayoutWrites::default());
         assert_eq!(
-            layout_writes_note(&json!({"asi": {"Ardia": "ardia-layout-writes traffic=1"}})),
+            layout_writes_note(&json!({"asi": {"Aurelia": "ardia-layout-writes traffic=1"}})),
             LayoutWrites::default()
         );
     }
@@ -1565,7 +1565,7 @@ mod tests {
             "exception": {"type": "EXC_BAD_ACCESS", "signal": "SIGSEGV"},
             "faultingThread": 0,
             "threads": [{"queue": "com.apple.main-thread", "name": "CrRendererMain", "frames": []}],
-            "asi": {"Ardia": ["ardia-layout-writes traffic=3 glass=40 effect=0 page=1"]}
+            "asi": {"Aurelia": ["ardia-layout-writes traffic=3 glass=40 effect=0 page=1"]}
         });
         let report =
             parse(format!("{header}\n{body}").as_bytes(), &owner(), 1.0).expect("a report");
@@ -1678,7 +1678,7 @@ mod tests {
             "usedImages": [
                 {"name": "SecretKeyboard", "path": "/Library/Input Methods/SecretKeyboard.app/Contents/MacOS/SecretKeyboard", "uuid": "22222222-2222-3333-4444-555555555555"},
                 {"name": "libobjc.A.dylib", "path": "/usr/lib/libobjc.A.dylib", "uuid": "11111111-2222-3333-4444-555555555555"},
-                {"name": "Ardia", "path": "/Applications/Ardia.app/Contents/MacOS/Ardia", "uuid": "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"},
+                {"name": "Aurelia", "path": "/Applications/Ardia.app/Contents/MacOS/Ardia", "uuid": "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"},
                 {"name": "InjectedHelper.dylib", "uuid": "33333333-2222-3333-4444-555555555555"}
             ]
         });
@@ -1715,7 +1715,7 @@ mod tests {
             ]}],
             "usedImages": [
                 {"name": "ReactiveKeyboard", "path": "/Library/Input Methods/ReactiveKeyboard.app/Contents/MacOS/ReactiveKeyboard", "uuid": "22222222-2222-3333-4444-555555555555"},
-                {"name": "Ardia", "path": "/Applications/Ardia.app/Contents/MacOS/Ardia", "uuid": "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"},
+                {"name": "Aurelia", "path": "/Applications/Ardia.app/Contents/MacOS/Ardia", "uuid": "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"},
                 {"name": "ArdiaCore", "path": "/Applications/Ardia.app/Contents/../../tmp/ArdiaCore", "uuid": "33333333-2222-3333-4444-555555555555"}
             ]
         });
@@ -1759,7 +1759,7 @@ mod tests {
             ]}],
             "usedImages": [
                 {"name": "DataVolumeKeys", "path": "/System/Volumes/Data/Library/Input Methods/DataVolumeKeys.app/Contents/MacOS/DataVolumeKeys", "uuid": "22222222-2222-3333-4444-555555555555"},
-                {"name": "Ardia", "path": "/Applications/Ardia.app/Contents/MacOS/Ardia", "uuid": "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"},
+                {"name": "Aurelia", "path": "/Applications/Ardia.app/Contents/MacOS/Ardia", "uuid": "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"},
                 {"name": "ArdiaCore", "path": "/Applications/Ardia.app/Contents/../../tmp/ArdiaCore", "uuid": "33333333-2222-3333-4444-555555555555"},
                 {"name": "ArdiaShell", "path": "/Users/me/Downloads/Ardia.app/Contents/Frameworks/ArdiaShell", "uuid": "44444444-2222-3333-4444-555555555555"}
             ]
@@ -1781,13 +1781,13 @@ mod tests {
     #[test]
     fn stripped_in_app_symbols_fall_back_to_image_offsets() {
         let frames = native_frames(&[NativeFrame {
-            image: "Ardia".into(),
+            image: "Aurelia".into(),
             symbol: Some("ChromeMain".into()),
             symbol_offset: Some(0x5000),
             offset: Some(255),
             third_party: false,
         }]);
-        assert_eq!(frames[0]["function"], "Ardia + 0xff");
+        assert_eq!(frames[0]["function"], "Aurelia + 0xff");
         assert_eq!(frames[0]["resolved"], false);
         assert_eq!(frames[0]["in_app"], true);
     }

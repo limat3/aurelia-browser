@@ -30,12 +30,12 @@ impl SafeModeReason {
 
     pub fn banner(self) -> &'static str {
         match self {
-            SafeModeReason::Flag => "Ardia started with --safe-mode, so every plugin is paused.",
+            SafeModeReason::Flag => "Aurelia started with --safe-mode, so every plugin is paused.",
             SafeModeReason::ShiftAtLaunch => {
-                "Shift was held while Ardia started, so every plugin is paused."
+                "Shift was held while Aurelia started, so every plugin is paused."
             }
             SafeModeReason::CrashGuard => {
-                "Ardia closed unexpectedly twice in a row while plugins were on, so every plugin is paused."
+                "Aurelia closed unexpectedly twice in a row while plugins were on, so every plugin is paused."
             }
             SafeModeReason::Chord => {
                 "Safe Mode restored the stock browser and paused every plugin."

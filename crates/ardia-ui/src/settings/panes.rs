@@ -542,9 +542,9 @@ pub fn description(view: &SettingsWindowView, row: &Row) -> Option<SharedString>
         }
         "tabs.openLinksInLittleArdia" if view.state.air_traffic.fallback.is_some() => Some("Link routing in Automations overrides this setting.".to_owned()),
         "tabs.openLinksInLittleArdia" => Some(if settings.open_links_in_little_ardia {
-            "A link from Discord, Slack or Mail opens in Little Ardia, a small window of its own. ⌘O moves it into Ardia; closing it throws it away.".to_owned()
+            "A link from Discord, Slack or Mail opens in Little Aurelia, a small window of its own. ⌘O moves it into Aurelia; closing it throws it away.".to_owned()
         } else {
-            "A link from Discord, Slack or Mail opens as a new tab in the Ardia window you used last.".to_owned()
+            "A link from Discord, Slack or Mail opens as a new tab in the Aurelia window you used last.".to_owned()
         }),
         "tabs.autoHideTabs" => {
             if let Some(warning) = auto_hide_conflicts(view) {
@@ -2001,7 +2001,7 @@ fn build_menu_paths() -> MenuLayout {
         path.pop();
     }
     let bar = dia_menu_bar(&MenuContext {
-        app_name: "Ardia".to_owned(),
+        app_name: "Aurelia".to_owned(),
         ..MenuContext::default()
     });
     let mut out = HashMap::new();
@@ -4420,7 +4420,7 @@ mod tests {
     #[test]
     fn shortcut_labels_keep_names_acronyms_and_profile_spelling() {
         for (title, expected) in [
-            ("New Little Ardia Window", "New Little Ardia window"),
+            ("New Little Aurelia Window", "New Little Aurelia window"),
             ("Back to Pinned URL", "Back to pinned URL"),
             ("Open Page in WebKit", "Open page in WebKit"),
             (

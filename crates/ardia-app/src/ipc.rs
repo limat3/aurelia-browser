@@ -22,7 +22,7 @@ impl ControlError {
 
 pub use crate::control_protocol::CONTROL_OFF;
 
-pub const LEFT_BEFORE_ANSWER: &str = "The connection closed before Ardia answered.";
+pub const LEFT_BEFORE_ANSWER: &str = "The connection closed before Aurelia answered.";
 
 pub const COMMANDS_BESIDE_PRIVATE_WINDOWS: &[&str] = &[
     "quit",
@@ -167,7 +167,7 @@ impl AppCoordinator {
                 if !crate::synthetic_input::enabled() {
                     return Err(ControlError::new(
                         "refused",
-                        "input is only available when Ardia starts with ARDIA_TEST_INPUT=1",
+                        "input is only available when Aurelia starts with ARDIA_TEST_INPUT=1",
                     ));
                 }
                 let steps = crate::synthetic_input::parse(params)
@@ -525,7 +525,7 @@ pub(crate) fn claim_first_instance<T>(
                 if exists() {
                     return Err(std::io::Error::new(
                         std::io::ErrorKind::AddrInUse,
-                        "another Ardia is serving this control pipe",
+                        "another Aurelia is serving this control pipe",
                     ));
                 }
                 refused = Some(problem);

@@ -129,7 +129,7 @@ impl Machine {
     }
 
     fn run(&self) -> &Run {
-        self.run.as_ref().expect("Ardia is running")
+        self.run.as_ref().expect("Aurelia is running")
     }
 
     fn launch_without_plugins(&mut self) {
@@ -214,11 +214,11 @@ impl Machine {
     }
 
     fn quit(&mut self) {
-        Self::close(self.run.take().expect("Ardia is running"));
+        Self::close(self.run.take().expect("Aurelia is running"));
     }
 
     fn crash(&mut self) {
-        let run = self.run.take().expect("Ardia is running");
+        let run = self.run.take().expect("Aurelia is running");
         assert!(run.app.store().flush(Duration::from_secs(10)));
         let as_killed = self.bench.scratch.root.join("as-killed");
         copy_folder(&self.bench.data, &as_killed);

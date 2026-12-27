@@ -34,7 +34,7 @@ use crate::sidebar::motion_clock;
 
 pub const COMMAND: &str = "settings:extras:";
 pub const SETUP_CODE_HINT: &str = "Paste the code from the demo on ardia.dev to bring over the layout, look and pinned apps you picked there.";
-pub const FULL_CONTROL_SUMMARY: &str = "Can fully control Ardia";
+pub const FULL_CONTROL_SUMMARY: &str = "Can fully control Aurelia";
 pub const CONTROL_PLUGIN: &str = "cli";
 pub const NO_ACCESS_SYMBOL: &str = "checkmark.shield";
 pub const NO_ACCESS_LINE: &str = "No special access: it only keeps its own data";
@@ -869,7 +869,7 @@ pub fn how_to_add_text(folder: Option<&str>) -> String {
             &[("folder", folder)],
         ),
         None => {
-            crate::i18n::t("Put a plugin's folder in Ardia's plugins folder, then turn it on here.")
+            crate::i18n::t("Put a plugin's folder in Aurelia's plugins folder, then turn it on here.")
                 .to_owned()
         }
     }
@@ -1292,14 +1292,14 @@ pub fn handed_over_note(effective: &str, plugins: &[ManagerPlugin]) -> Option<St
         return None;
     }
     if effective == "none" {
-        return Some("Your password manager extension handles logins in this profile, so Ardia doesn't offer to save them.".to_owned());
+        return Some("Your password manager extension handles logins in this profile, so Aurelia doesn't offer to save them.".to_owned());
     }
     let title = plugins
         .iter()
         .find(|p| format!("plugin:{}", p.name) == effective)
         .map_or("Another password manager", |p| p.title.as_str());
     Some(format!(
-        "{title} handles logins in this profile, so Ardia doesn't offer to save them. Logins already saved in Ardia still fill."
+        "{title} handles logins in this profile, so Aurelia doesn't offer to save them. Logins already saved in Aurelia still fill."
     ))
 }
 
@@ -1334,12 +1334,12 @@ pub fn unavailable_note(
     let plugin = plugin?;
     Some(if plugin.installed {
         format!(
-            "{} is off, so this profile uses Ardia until you turn it back on in Plugins or pick another password manager.",
+            "{} is off, so this profile uses Aurelia until you turn it back on in Plugins or pick another password manager.",
             plugin.title
         )
     } else {
         format!(
-            "{} isn't installed, so this profile uses Ardia. Pick another password manager, or install it again.",
+            "{} isn't installed, so this profile uses Aurelia. Pick another password manager, or install it again.",
             plugin.title
         )
     })
@@ -1354,7 +1354,7 @@ pub fn manager_options(
     let off_plugin = stored
         .filter(|stored| *stored != effective && choice_plugin(stored).is_some())
         .map(str::to_owned);
-    let mut options = vec![("ardia".to_owned(), "Ardia".to_owned(), false)];
+    let mut options = vec![("ardia".to_owned(), "Aurelia".to_owned(), false)];
     options.extend(
         plugins
             .iter()
@@ -1583,16 +1583,16 @@ pub const LINUX_ALLOWED_BROWSERS: &str = "/etc/1password/custom_allowed_browsers
 pub const LINUX_BROWSER_NAME: &str = "ardia";
 pub const ALLOWED_BROWSERS_LIMIT: u64 = 64 * 1024;
 pub const PAIRING_TITLE: &str = "Connect to the 1Password app";
-const PAIRING_TRUST: &str = "The 1Password app unlocks its extension only in browsers it trusts. Until it trusts Ardia, the extension locks itself on its own timer.";
+const PAIRING_TRUST: &str = "The 1Password app unlocks its extension only in browsers it trusts. Until it trusts Aurelia, the extension locks itself on its own timer.";
 
 pub fn pairing_steps(in_applications: bool) -> String {
     if in_applications {
         format!(
-            "{PAIRING_TRUST} In the 1Password app, open Settings › Browser › Add Browser and choose Ardia."
+            "{PAIRING_TRUST} In the 1Password app, open Settings › Browser › Add Browser and choose Aurelia."
         )
     } else {
         format!(
-            "{PAIRING_TRUST} Move Ardia to your Applications folder and reopen it (1Password only connects to browsers there), then in the 1Password app open Settings › Browser › Add Browser and choose Ardia."
+            "{PAIRING_TRUST} Move Aurelia to your Applications folder and reopen it (1Password only connects to browsers there), then in the 1Password app open Settings › Browser › Add Browser and choose Aurelia."
         )
     }
 }
@@ -2128,7 +2128,7 @@ mod tests {
         OfficialPlugin {
             name: "cli".into(),
             title: "Command Line".into(),
-            blurb: "Drive Ardia".into(),
+            blurb: "Drive Aurelia".into(),
             icon: "terminal.fill".into(),
             state,
             version: Some("0.6.0".into()),
@@ -2425,7 +2425,7 @@ mod tests {
         assert_eq!(
             titles,
             vec![
-                "Ardia",
+                "Aurelia",
                 "Vault",
                 "Gone (not installed)",
                 "None (an extension handles logins)"
@@ -2443,7 +2443,7 @@ mod tests {
             )
             .as_deref(),
             Some(
-                "Gone is off, so this profile uses Ardia until you turn it back on in Plugins or pick another password manager."
+                "Gone is off, so this profile uses Aurelia until you turn it back on in Plugins or pick another password manager."
             )
         );
         assert_eq!(handed_over_note("ardia", &plugins), None);
@@ -2524,7 +2524,7 @@ mod tests {
         };
         assert_eq!(
             plugin_row_line(&detail),
-            "Official · Can fully control Ardia · Does things · Running"
+            "Official · Can fully control Aurelia · Does things · Running"
         );
         assert_eq!(status_of(&detail, false), "Running");
         let broken = PluginDetail {

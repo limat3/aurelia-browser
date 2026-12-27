@@ -76,7 +76,7 @@ pub(crate) fn held_for_quit(
     match held {
         Ok(held) => {
             log::info!(
-                "[updater] build {} is verified and held; it installs once Ardia has quit",
+                "[updater] build {} is verified and held; it installs once Aurelia has quit",
                 held.ready().offer.build
             );
             let kept = attached_coordinator().upgrade().is_some_and(|coordinator| {
@@ -201,7 +201,7 @@ impl DesktopUpdateDriver for WindowsDriver {
             updates::blocked_notice(code)
         } else if let Some(build) = failed {
             log::info!(
-                "[updater] the update to build {build} chosen when Ardia last quit didn't happen"
+                "[updater] the update to build {build} chosen when Aurelia last quit didn't happen"
             );
             updates::install_failure_notice()
         } else {

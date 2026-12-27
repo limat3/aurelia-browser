@@ -297,7 +297,7 @@ mod tests {
         let data_a = tempfile::tempdir().unwrap();
         let data_b = tempfile::tempdir().unwrap();
         let sync_dir = tempfile::tempdir().unwrap();
-        let folder = sync_dir.path().join("Ardia Sync");
+        let folder = sync_dir.path().join("Aurelia Sync");
         let folder_str = folder.to_string_lossy().into_owned();
         let (store_a, engine_a) = test_engine(data_a.path(), "Sender");
         let (store_b, engine_b) = test_engine(data_b.path(), "Receiver");

@@ -269,7 +269,7 @@ fn modes(emit: &Emit, target: &ThemeTarget, p: &Palette) -> Option<AnyElement> {
     let base = target.look();
     let app_dark = target.app_dark;
     let choices = [
-        (ThemeMode::Auto, Icon::Sparkles, "Match Ardia"),
+        (ThemeMode::Auto, Icon::Sparkles, "Match Aurelia"),
         (ThemeMode::Light, Icon::Sun, "Light"),
         (ThemeMode::Dark, Icon::Moon, "Dark"),
     ];

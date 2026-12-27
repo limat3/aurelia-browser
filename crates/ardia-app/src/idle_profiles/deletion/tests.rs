@@ -66,7 +66,7 @@ impl Computer {
             shared,
             containers: Vec::new(),
         };
-        std::fs::create_dir_all(computer.path("Ardia")).unwrap();
+        std::fs::create_dir_all(computer.path("Aurelia")).unwrap();
         let store = computer.open();
         for id in ["work", "side"] {
             store
@@ -142,7 +142,7 @@ impl Computer {
     }
 
     fn open(&self) -> Arc<BrowserStore> {
-        let dir = DataDir::new(self.path("Ardia"));
+        let dir = DataDir::new(self.path("Aurelia"));
         Arc::new(BrowserStore::open(dir, LoadOptions::default()).unwrap().0)
     }
 
@@ -675,7 +675,7 @@ fn a_note_kept_for_a_newer_builds_part_asks_nothing_and_says_nothing_at_the_next
 #[test]
 fn a_failed_save_deletes_nothing_says_so_once_and_tries_again() {
     let _scope = ControlScope::isolated();
-    let told = "Ardia couldn't save that “side” was deleted. It keeps trying, and “side” comes back if you quit before that works";
+    let told = "Aurelia couldn't save that “side” was deleted. It keeps trying, and “side” comes back if you quit before that works";
     for shared in shared_or_not() {
         for works_later in [false, true] {
             let computer = Computer::new(shared);
@@ -684,7 +684,7 @@ fn a_failed_save_deletes_nothing_says_so_once_and_tries_again() {
             run.live(&computer, &life);
             let loaded = run.app.resolve_profile(&side()).unwrap();
             run.live(&computer, &life);
-            let session = computer.path("Ardia").join(SESSION);
+            let session = computer.path("Aurelia").join(SESSION);
             let before = std::fs::read(&session).unwrap();
             std::fs::remove_file(&session).unwrap();
             std::fs::create_dir_all(session.join("in the way")).unwrap();

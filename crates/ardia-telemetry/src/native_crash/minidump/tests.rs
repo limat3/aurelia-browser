@@ -329,7 +329,7 @@ fn nothing_from_memory_folders_or_annotations_leaves_with_a_crash() {
             "private",
             "hook",
             "overlay",
-            "Ardia Files",
+            "Aurelia Files",
         ] {
             assert!(!sent.contains(private), "{private}: {sent}");
         }

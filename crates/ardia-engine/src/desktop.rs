@@ -2753,7 +2753,7 @@ impl<T: DesktopTransport> BrowserEngine for DesktopEngine<T> {
             0,
             Box::new(move |result| {
                 if let Err(error) = result {
-                    log::warn!("desktop host app.quit failed, so Ardia stays open: {error}");
+                    log::warn!("desktop host app.quit failed, so Aurelia stays open: {error}");
                     bus.publish(EngineEvent::QuitCancelled);
                 }
             }),
@@ -4317,7 +4317,7 @@ mod tests {
                 },
                 ExtensionWindowRequest::Unresolvable {
                     request: "u2".into(),
-                    error: "that window state isn't one Ardia knows".into(),
+                    error: "that window state isn't one Aurelia knows".into(),
                 },
                 ExtensionWindowRequest::Unresolvable {
                     request: "r1".into(),

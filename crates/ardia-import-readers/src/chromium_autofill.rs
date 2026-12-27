@@ -375,7 +375,7 @@ mod tests {
             vec![
                 ImportedAddress {
                     name: text("Alex Example"),
-                    organization: text("Ardia Ltd"),
+                    organization: text("Aurelia Ltd"),
                     street: text("1 Example Way\nSuite 2"),
                     city: text("Cupertino"),
                     state: text("CA"),

@@ -405,7 +405,7 @@ fn the_last_window_quits_only_when_no_window_opened_before_the_check_ran(
     assert_eq!(run_out_checks(&mut shell, cx), 1);
     assert!(
         !app.take_effects().contains(&ShellEffect::Quit),
-        "Settings opened after the browser window closed, so Ardia stays"
+        "Settings opened after the browser window closed, so Aurelia stays"
     );
 
     cx.update(|cx| settings.update(cx, |_, window, _| window.remove_window()))
@@ -483,7 +483,7 @@ fn a_relaunch_in_the_same_pump_as_the_last_window_closing_opens_a_window(
 
     assert!(
         !app.is_shutting_down(),
-        "the relaunch the engine already answered keeps Ardia running"
+        "the relaunch the engine already answered keeps Aurelia running"
     );
     assert!(!app.take_effects().contains(&ShellEffect::Quit));
     assert_eq!(app.store().snapshot().windows.len(), 1);
@@ -655,7 +655,7 @@ fn the_intro_handoff_never_activates_ardia_even_once_the_intro_has_closed(
     assert_eq!(
         cx.app_activations(),
         Vec::<bool>::new(),
-        "the automatic handoff from Intro never pulls Ardia in front of the app in use"
+        "the automatic handoff from Intro never pulls Aurelia in front of the app in use"
     );
     cx.update(|cx| {
         shell.apply(
@@ -748,7 +748,7 @@ fn closing_a_little_ardia_placeholder_stops_counting_it_as_floating(cx: &mut gpu
     let app = crate::AppCoordinator::new(store, engine, crate::CoordinatorConfig::default());
     let little = ardia_state::WindowId::new("little-placeholder");
     let handle = cx
-        .update(|cx| super::open_placeholder(cx, &app, Some(little.clone()), "Little Ardia", None))
+        .update(|cx| super::open_placeholder(cx, &app, Some(little.clone()), "Little Aurelia", None))
         .expect("a placeholder window");
     note_window_floating(&little, true);
     assert!(window_floating(&little));
@@ -781,7 +781,7 @@ fn the_downloads_question_names_what_cancels_them() {
     assert_eq!(quitting.keep, "Cancel");
     assert_eq!(
         quitting.title,
-        format!("Are you sure you want to {verb} Ardia?")
+        format!("Are you sure you want to {verb} Aurelia?")
     );
     assert_eq!(
         quitting.detail,

@@ -474,7 +474,7 @@ impl<D: DesktopUpdateDriver> DesktopSparkle<D> {
 
     fn begin(&self, fetch_package: bool, install_after: bool) -> Option<u64> {
         if D::installed_awaiting_relaunch() {
-            log::info!("[updater] an installed update waits for Ardia to relaunch");
+            log::info!("[updater] an installed update waits for Aurelia to relaunch");
             note_later(SwitchEvent::finished(false, None));
             return None;
         }
@@ -1499,7 +1499,7 @@ mod tests {
         assert_eq!(
             with_prefs(|prefs| prefs.flush()),
             Some(Flushed::Saved),
-            "nothing is owed any more: the next Ardia may own the file by now"
+            "nothing is owed any more: the next Aurelia may own the file by now"
         );
         assert_eq!(std::fs::read(&path).unwrap(), br#"{"kept":"yes"}"#);
         set_attached_for_test(None);

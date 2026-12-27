@@ -157,7 +157,7 @@ fn reserved_names_official_and_claims_are_not_self_asserted() {
     assert!(
         reserved
             .join(";")
-            .contains("kept for Ardia's official cli plugin")
+            .contains("kept for Aurelia's official cli plugin")
     );
     let spoof = parse(&programs_manifest(
         "tool",
@@ -169,7 +169,7 @@ fn reserved_names_official_and_claims_are_not_self_asserted() {
     assert!(
         spoof
             .join(";")
-            .contains("official is only for plugins Ardia's catalog lists")
+            .contains("official is only for plugins Aurelia's catalog lists")
     );
     let always = parse(&programs_manifest(
         "tool",
@@ -186,7 +186,7 @@ fn reserved_names_official_and_claims_are_not_self_asserted() {
     assert!(
         unflagged
             .join(";")
-            .contains("kept for Ardia's official cli plugin")
+            .contains("kept for Aurelia's official cli plugin")
     );
     let cli = parse(&programs_manifest(
         "cli",

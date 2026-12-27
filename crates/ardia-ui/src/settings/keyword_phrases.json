@@ -171,5 +171,8 @@
   "advanced.ardiaCommand": ["cli", "command line", "terminal", "shell", "install", "the ardia command", "devtools", "automation", "remote debugging", "let the ardia command control ardia"],
   "advanced.cliPrivateWindows": ["private", "incognito", "window", "cli", "ardia command", "agent", "private browsing", "session", "open private windows", "programs"],
   "advanced.showCliPill": ["cli", "control pill", "is controlling", "agent", "claude code", "codex", "hide", "dismiss", "turn off", "banner", "indicator", "stop"],
+  "advanced.company": ["aurelia", "company", "website", "about", "developer", "business solutions"],
+  "advanced.ardia": ["ardia", "credits", "thanks", "original browser", "mantra patel", "open source"],
+  "advanced.licences": ["license", "licence", "gpl", "notice", "chromium", "helium", "ublock origin", "credits", "legal", "source code"],
   "advanced.automationRules": ["hooks", "hooks.json", "approve", "launchActions", "address bar providers", "rules"]
 }

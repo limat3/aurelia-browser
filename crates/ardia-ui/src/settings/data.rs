@@ -853,7 +853,7 @@ pub const KEPT_ON_THIS_MAC: &str =
     crate::platform_copy::kept_on_this_computer(crate::platform_copy::PLATFORM);
 pub const DAILY_COUNT_SHORT: &str = daily_count_short(crate::platform_copy::PLATFORM);
 pub const SHARING_FOOTNOTE: &str = sharing_footnote(crate::platform_copy::PLATFORM);
-pub const LOCAL_SUMMARY: &str = "Ardia keeps the last 7 days of what it records here (at most 8 MB), whether sharing is on or off, so a problem report can include what led up to it.";
+pub const LOCAL_SUMMARY: &str = "Aurelia keeps the last 7 days of what it records here (at most 8 MB), whether sharing is on or off, so a problem report can include what led up to it.";
 pub const VIEW_DATA: &str = "View My Data";
 pub const VIEW_DATA_DETAIL: &str = view_data_detail(crate::platform_copy::PLATFORM);
 pub const EXPORT_FAILED: &str = "Couldn't save your data";
@@ -866,13 +866,13 @@ pub const RESET_BODY: &str = reset_body(crate::platform_copy::PLATFORM);
 pub const fn daily_count_short(platform: Platform) -> &'static str {
     match platform {
         Platform::Mac => {
-            "Either way, Ardia sends one anonymous “opened today” count a day, with its version and macOS version and no persistent ID."
+            "Either way, Aurelia sends one anonymous “opened today” count a day, with its version and macOS version and no persistent ID."
         }
         Platform::Windows => {
-            "Either way, Ardia sends one anonymous “opened today” count a day, with its version, that it runs on Windows, and no OS version or persistent ID."
+            "Either way, Aurelia sends one anonymous “opened today” count a day, with its version, that it runs on Windows, and no OS version or persistent ID."
         }
         Platform::Linux => {
-            "Either way, Ardia sends one anonymous “opened today” count a day, with its version, that it runs on Linux, and no OS version or persistent ID."
+            "Either way, Aurelia sends one anonymous “opened today” count a day, with its version, that it runs on Linux, and no OS version or persistent ID."
         }
     }
 }
@@ -904,13 +904,13 @@ pub const fn view_data_detail(platform: Platform) -> &'static str {
 pub const fn reset_body(platform: Platform) -> &'static str {
     match platform {
         Platform::Mac => {
-            "Ardia makes a new random ID. Anything sent from now on can't be tied to what was sent before, and the copy kept on this Mac is deleted."
+            "Aurelia makes a new random ID. Anything sent from now on can't be tied to what was sent before, and the copy kept on this Mac is deleted."
         }
         Platform::Windows => {
-            "Ardia makes a new random ID. Anything sent from now on can't be tied to what was sent before, and the copy kept on this PC is deleted."
+            "Aurelia makes a new random ID. Anything sent from now on can't be tied to what was sent before, and the copy kept on this PC is deleted."
         }
         Platform::Linux => {
-            "Ardia makes a new random ID. Anything sent from now on can't be tied to what was sent before, and the copy kept on this computer is deleted."
+            "Aurelia makes a new random ID. Anything sent from now on can't be tied to what was sent before, and the copy kept on this computer is deleted."
         }
     }
 }
@@ -1027,7 +1027,7 @@ pub struct ControlApprovals {
     pub doorbell: bool,
 }
 
-pub const ALLOWED_PROGRAMS_BASE: &str = "A program that isn't part of Ardia asks before it can control Ardia. The ones you allowed for 30 minutes or always are listed here.";
+pub const ALLOWED_PROGRAMS_BASE: &str = "A program that isn't part of Aurelia asks before it can control Aurelia. The ones you allowed for 30 minutes or always are listed here.";
 
 pub fn control_approvals_of(value: &Value) -> ControlApprovals {
     ControlApprovals {
@@ -1401,8 +1401,8 @@ mod tests {
             .flat_map(|(_, items)| items.iter())
             .find(|item| item.contains("ardia command hook to decide"))
             .expect("the hook decisions line");
-        assert!(line.contains("how many answers Ardia used, how many answers it refused"));
-        assert!(!line.contains("of those Ardia refused"));
+        assert!(line.contains("how many answers Aurelia used, how many answers it refused"));
+        assert!(!line.contains("of those Aurelia refused"));
     }
 
     #[test]

@@ -1,0 +1,61 @@
+param([Parameter(Mandatory = $true)][string]$Setup)
+
+$ErrorActionPreference = "Stop"
+if (-not $env:CI) { throw "this check installs and removes Aurelia, so it only runs on a build machine" }
+
+$out = New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\check"
+$app = "$env:LOCALAPPDATA\Programs\Aurelia"
+$own = "$env:LOCALAPPDATA\Aurel"
+$ardias = @("$env:LOCALAPPDATA\Ardia", "$env:APPDATA\Ardia", "$env:LOCALAPPDATA\Programs\Ardia", "$env:USERPROFILE\.config\ardia")
+
+function Invoke-Quietly([string]$program) {
+  $run = Start-Process $program -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART" -Wait -PassThru
+  if ($run.ExitCode) { throw "$program exited with $($run.ExitCode)" }
+}
+
+function Save-Screen([string]$name) {
+  Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+  $size = [System.Windows.Forms.SystemInformation]::VirtualScreen
+  $picture = New-Object System.Drawing.Bitmap $size.Width, $size.Height
+  $canvas = [System.Drawing.Graphics]::FromImage($picture)
+  try {
+    $canvas.CopyFromScreen($size.Location, [System.Drawing.Point]::Empty, $size.Size)
+    $picture.Save("$out\$name.png")
+  } catch {
+    Write-Warning "no screenshot: $_"
+  } finally {
+    $canvas.Dispose()
+    $picture.Dispose()
+  }
+}
+
+function Get-Running { @(Get-Process | Where-Object { $_.Path -and $_.Path.StartsWith("$app\") }) }
+
+foreach ($folder in $ardias + $own) { if (Test-Path $folder) { throw "$folder is there before the check" } }
+Invoke-Quietly $Setup
+
+$started = Start-Process "$app\Aurelia.exe" -PassThru
+foreach ($second in 1..60) {
+  Start-Sleep -Seconds 1
+  if ($started.HasExited) { break }
+  if ($second -in 3, 8, 20) { Save-Screen "after-$second-seconds" }
+  if ($second -ge 20 -and (Test-Path "$own\Chromium\Local State")) { break }
+}
+$processes = Get-Running
+$memory = [Math]::Round(($processes | Measure-Object WorkingSet64 -Sum).Sum / 1MB)
+Write-Host "aurelia-check: $($processes.Count) processes, $memory MB working set"
+Get-ChildItem $own -Recurse -Depth 1 -ErrorAction SilentlyContinue | ForEach-Object FullName | Set-Content "$out\data-folder.txt"
+Copy-Item "$own\*.log", "$own\Logs\*" $out -ErrorAction SilentlyContinue
+
+$problems = @()
+if ($started.HasExited) { $problems += "Aurelia closed by itself with code $($started.ExitCode)" }
+if ($processes.Count -lt 2) { $problems += "Aurelia started without its engine processes" }
+if (-not (Test-Path $own)) { $problems += "Aurelia made no data folder at $own" }
+foreach ($folder in $ardias) { if (Test-Path $folder) { $problems += "Aurelia made or touched Ardia's folder $folder" } }
+
+Get-Running | Stop-Process -Force -ErrorAction SilentlyContinue
+Start-Sleep -Seconds 2
+Invoke-Quietly "$app\unins000.exe"
+if (Test-Path "$app\Aurelia.exe") { $problems += "uninstalling left Aurelia.exe behind" }
+if ($problems) { throw ($problems -join "; ") }
+Write-Host "aurelia-check: installs, opens, keeps its own data folder and uninstalls"

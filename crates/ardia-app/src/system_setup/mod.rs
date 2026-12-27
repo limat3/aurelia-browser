@@ -129,8 +129,8 @@ pub fn says_yes(output: &[u8]) -> bool {
     String::from_utf8_lossy(output).trim() == "yes"
 }
 
-pub const WINDOWS_PROG_ID: &str = "ArdiaHTM";
-pub const WINDOWS_DEFAULT_APPS: &str = "ms-settings:defaultapps?registeredAppUser=Ardia";
+pub const WINDOWS_PROG_ID: &str = "AurelHTM";
+pub const WINDOWS_DEFAULT_APPS: &str = "ms-settings:defaultapps?registeredAppUser=Aurelia";
 
 pub fn is_windows_default(http: Option<&str>, https: Option<&str>) -> bool {
     [http, https]
@@ -204,9 +204,9 @@ mod tests {
         assert!(says_yes(b"yes\n"));
         assert!(!says_yes(b"no\n"));
         assert!(!says_yes(b"yes please"));
-        assert!(is_windows_default(Some("ArdiaHTM"), Some("ardiahtm")));
-        assert!(!is_windows_default(Some("ArdiaHTM"), Some("ChromeHTML")));
-        assert!(!is_windows_default(None, Some("ArdiaHTM")));
+        assert!(is_windows_default(Some("AurelHTM"), Some("aurelhtm")));
+        assert!(!is_windows_default(Some("AurelHTM"), Some("ChromeHTML")));
+        assert!(!is_windows_default(None, Some("AurelHTM")));
     }
 
     #[test]

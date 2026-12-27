@@ -1,7 +1,7 @@
 use super::{control::Status, *};
 use serde_json::json;
 
-const READY: &str = r#"{"id":1,"result":{"app":"Ardia","protocol":4,"minClientProtocol":4}}"#;
+const READY: &str = r#"{"id":1,"result":{"app":"Aurelia","protocol":4,"minClientProtocol":4}}"#;
 
 fn exchange(line: &str, buffer: &mut [u8]) -> io::Result<usize> {
     let bytes = format!("{line}\n");
@@ -20,19 +20,19 @@ fn socket_protocol_and_framing() {
             Status::UpdateClient,
         ),
         (
-            r#"{"id":1,"result":{"app":"Ardia","protocol":5,"minClientProtocol":5}}"#,
+            r#"{"id":1,"result":{"app":"Aurelia","protocol":5,"minClientProtocol":5}}"#,
             Status::UpdateClient,
         ),
         (
-            r#"{"id":1,"result":{"app":"Ardia","protocol":3,"minClientProtocol":1}}"#,
+            r#"{"id":1,"result":{"app":"Aurelia","protocol":3,"minClientProtocol":1}}"#,
             Status::UpdateApp,
         ),
         (
-            r#"{"id":1,"result":{"app":"Ardia","protocol":7,"minClientProtocol":4}}"#,
+            r#"{"id":1,"result":{"app":"Aurelia","protocol":7,"minClientProtocol":4}}"#,
             Status::Ready,
         ),
         (
-            r#"{"id":1,"result":{"app":"Ardia","protocol":4,"minClientProtocol":5}}"#,
+            r#"{"id":1,"result":{"app":"Aurelia","protocol":4,"minClientProtocol":5}}"#,
             Status::InvalidReply,
         ),
         (r#"{"id":2,"error":{"code":"busy"}}"#, Status::InvalidReply),
@@ -115,7 +115,7 @@ fn report_never_copies_untrusted_text() -> Result<(), Box<dyn std::error::Error>
                 secret.as_bytes(),
                 |_, _, buf| {
                     assert!(config.cli_control);
-                    exchange(&json!({"id":1,"result":{"app":"Ardia","version":secret,"protocol":4,"minClientProtocol":4}}).to_string(),buf)
+                    exchange(&json!({"id":1,"result":{"app":"Aurelia","version":secret,"protocol":4,"minClientProtocol":4}}).to_string(),buf)
                 },
             );
             let report = snapshot.to_json()?;

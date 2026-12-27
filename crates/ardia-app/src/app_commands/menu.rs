@@ -66,7 +66,6 @@ pub fn leaves_webkit_full_screen(command: Command) -> bool {
             | ManageExtensions
             | ManagePlugins
             | Autofill
-            | ReportProblem
             | SwitchProfile
             | NextProfile
             | PreviousProfile

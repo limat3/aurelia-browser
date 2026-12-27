@@ -358,7 +358,7 @@ fn bookmark_lists(bookmarks: &MenuBookmarks) -> Vec<MenuItem> {
 
 pub fn dia_menu_bar(context: &MenuContext) -> MenuBar {
     let app = if context.app_name.is_empty() {
-        "Ardia"
+        "Aurelia"
     } else {
         context.app_name.as_str()
     };
@@ -400,11 +400,11 @@ pub fn dia_menu_bar(context: &MenuContext) -> MenuBar {
             command("New Incognito Window", "newIncognitoWindow")
                 .key("n", SHIFT | CMD)
                 .item(),
-            command("New Little Ardia Window", "newLittleArdia")
+            command("New Little Aurelia Window", "newLittleArdia")
                 .key("n", OPT | CMD)
                 .item(),
             hidden_submenu(
-                "New Little Ardia Window in Profile",
+                "New Little Aurelia Window in Profile",
                 profiles::entries(&context.profiles, "newLittleArdia"),
                 !many_profiles,
             ),
@@ -1043,7 +1043,7 @@ mod tests {
 
     fn context() -> MenuContext {
         MenuContext {
-            app_name: "Ardia".into(),
+            app_name: "Aurelia".into(),
             profiles: vec![
                 ProfileEntry {
                     id: "p1".into(),
@@ -1090,7 +1090,7 @@ mod tests {
         assert_eq!(
             bar.titles(),
             [
-                "Ardia",
+                "Aurelia",
                 "File",
                 "Edit",
                 "View",
@@ -1301,10 +1301,10 @@ mod tests {
             serde_json::to_value(&item).unwrap(),
             json!({"kind": "command", "title": "New Tab", "command": "newTab", "key": "t", "modifiers": CMD.0, "hidden": false, "alternate": false, "enabled": true, "checked": false})
         );
-        let hide = standard("Hide Ardia", "hide:").app().key("h", CMD).item();
+        let hide = standard("Hide Aurelia", "hide:").app().key("h", CMD).item();
         assert_eq!(
             serde_json::to_value(&hide).unwrap(),
-            json!({"kind": "standard", "title": "Hide Ardia", "action": "hide:", "target": "app", "key": "h", "modifiers": CMD.0, "hidden": false, "alternate": false})
+            json!({"kind": "standard", "title": "Hide Aurelia", "action": "hide:", "target": "app", "key": "h", "modifiers": CMD.0, "hidden": false, "alternate": false})
         );
         assert_eq!(
             serde_json::to_value(sep()).unwrap(),

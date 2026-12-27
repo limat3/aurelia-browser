@@ -20,7 +20,7 @@ use ardia_state::sync_engine::{IndexMap, Listing, Transport, TransportError};
 
 pub const ICLOUD_SUFFIX: &str = ".icloud";
 pub const LEGACY_FOLDER_NAME: &str = "Netnyahoo Sync";
-pub const FOLDER_NAME: &str = "Ardia Sync";
+pub const FOLDER_NAME: &str = "Aurelia Sync";
 pub const MAX_SEALED_FILE_BYTES: usize = (1 << 30) + 4096;
 
 pub fn icloud_drive(home: &Path) -> PathBuf {

@@ -31,6 +31,9 @@ pub fn home_on(platform: ardia_state::platform::Platform, command: Command) -> C
         | CopyLastFreeze
         | VideoTour
         | ReleaseNotes
+        | ReportProblem
+        | AureliaWebsite
+        | ArdiaCredits
         | TaskManager
         | CaretBrowsing
         | EmailPageLocation
@@ -147,7 +150,6 @@ pub fn home_on(platform: ardia_state::platform::Platform, command: Command) -> C
         | ReturnToPinnedUrl
         | TabSwitcher
         | Share
-        | ReportProblem
         | KeyboardShortcuts
         | ShowOnboarding
         | ToolTour

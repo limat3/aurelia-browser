@@ -93,11 +93,11 @@ pub fn reopen_after_refused_install(
     {
         Ok(()) => {
             log::info!(
-                "[updater] Ardia reopens once it has quit, since the installer didn't start"
+                "[updater] Aurelia reopens once it has quit, since the installer didn't start"
             );
         }
         Err(problem) => {
-            log::warn!("[updater] Ardia won't reopen after the installer didn't start: {problem}");
+            log::warn!("[updater] Aurelia won't reopen after the installer didn't start: {problem}");
         }
     }
 }
@@ -107,7 +107,7 @@ pub fn blocked_notice(code: i32) -> String {
     let slots = [("code", shown.as_str())];
     match block_of(code) {
         Some(Block::Unsigned) => ardia_ui::i18n::tf(
-            "Windows blocked this update because Ardia isn't signed yet (error {code}). Your current version still works, and trying again won't help while the block is on. See ardia.dev/docs/windows-blocked",
+            "Windows blocked this update because Aurelia isn't signed yet (error {code}). Your current version still works, and trying again won't help while the block is on. See ardia.dev/docs/windows-blocked",
             &slots,
         ),
         Some(Block::Unchecked) => ardia_ui::i18n::tf(
@@ -123,14 +123,14 @@ pub fn blocked_notice(code: i32) -> String {
             &slots,
         ),
         None if code == UNPACK_FAILED => ardia_ui::i18n::t(
-            "Ardia couldn't unpack this update, so nothing was changed. Your current version still works. Free some disk space, then update again.",
+            "Aurelia couldn't unpack this update, so nothing was changed. Your current version still works. Free some disk space, then update again.",
         ).to_owned(),
         None => install_failure_notice(),
     }
 }
 
 pub fn install_failure_notice() -> String {
-    "Ardia wasn't updated. Choose Update to try again.".to_owned()
+    "Aurelia wasn't updated. Choose Update to try again.".to_owned()
 }
 
 #[cfg(test)]
@@ -195,7 +195,7 @@ mod tests {
         left.sort();
         let mut expected = odd.map(name);
         expected.sort();
-        assert_eq!(left, expected, "only Ardia's own notes are read or removed");
+        assert_eq!(left, expected, "only Aurelia's own notes are read or removed");
 
         write("7400", "-1");
         assert_eq!(take_blocked_note(folder.path(), 7300), Some((7400, -1)));

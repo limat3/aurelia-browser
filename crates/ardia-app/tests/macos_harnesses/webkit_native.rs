@@ -902,7 +902,7 @@ document.dispatchEvent(new MouseEvent("click", {{ bubbles: true, cancelable: tru
             alpha
         });
         run.check(
-            "a Peek's page shows before its first paint, over Ardia's backdrop color",
+            "a Peek's page shows before its first paint, over Aurelia's backdrop color",
             opened && alpha == Some(1.0) && backdrop_is(&tab, light, None),
         );
         let window = host_in_window(&tab);
@@ -1727,7 +1727,7 @@ document.dispatchEvent(new MouseEvent("click", {{ bubbles: true, cancelable: tru
             .then(|| main.lock().ok().and_then(|a| a.clone()).flatten())
             .flatten();
         run.check(
-            "a command for a frame Ardia let go of never runs in the main frame",
+            "a command for a frame Aurelia let go of never runs in the main frame",
             lost_answer == Some(None) && main_answer == Some(Value::String("undefined".into())),
         );
 

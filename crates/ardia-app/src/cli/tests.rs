@@ -419,7 +419,7 @@ fn the_version_is_the_release_stamp_or_the_crate_version() {
         panic!("--version ran the app");
     };
     assert_eq!(code, 0);
-    assert_eq!(message, format!("Ardia {expected}"));
+    assert_eq!(message, format!("Aurelia {expected}"));
 }
 
 #[test]
@@ -773,7 +773,7 @@ fn installed_and_scratch_chromium_dirs_match_the_platform_engine() {
         installed.data_dir.join("Chromium")
     );
     if OsKind::current().is_windows() {
-        assert_eq!(installed.data_dir, PathBuf::from(r"C:\Local").join("Ardia"));
+        assert_eq!(installed.data_dir, PathBuf::from(r"C:\Local").join("Aurelia"));
         assert_eq!(
             installed.chromium_data_dir(),
             installed.data_dir.join("User Data")

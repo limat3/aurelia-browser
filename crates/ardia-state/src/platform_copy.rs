@@ -64,7 +64,7 @@ pub const fn app_icon_places(platform: Platform) -> &'static str {
     match platform {
         Platform::Mac => "Shown in the Dock and the app switcher.",
         Platform::Windows | Platform::Linux => {
-            "Shown on Ardia's windows, in the taskbar and the app switcher."
+            "Shown on Aurelia's windows, in the taskbar and the app switcher."
         }
     }
 }
@@ -79,7 +79,7 @@ pub const fn auto_update_title(platform: Platform) -> &'static str {
 pub const fn auto_update_explains(platform: Platform) -> &'static str {
     match platform {
         Platform::Linux => {
-            "Downloads updates in the background where Ardia can install them itself."
+            "Downloads updates in the background where Aurelia can install them itself."
         }
         Platform::Mac | Platform::Windows => "Installs updates on the next restart.",
     }
@@ -292,7 +292,7 @@ mod tests {
         for platform in OTHERS {
             let copy = PlatformCopy::for_os(platform);
             let (unlock_lead, unlock_detail) =
-                copy.import_unlock_copy("Ardia", "Chrome Safe Storage", "Chrome", true);
+                copy.import_unlock_copy("Aurelia", "Chrome Safe Storage", "Chrome", true);
             for text in [
                 copy.computer,
                 copy.computer_title,

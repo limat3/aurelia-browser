@@ -254,7 +254,7 @@ fn user_config_dir(config_home: Option<&std::ffi::OsStr>, home: Option<&Path>) -
         .map(PathBuf::from)
         .filter(|dir| dir.is_absolute())
         .or_else(|| home.map(|home| home.join(".config")))
-        .map(|config| config.join("ardia"))
+        .map(|config| config.join("aurelia"))
 }
 
 pub fn command_line_config_dir(config_dir: &Path, data_dir: Option<&Path>) -> Option<PathBuf> {

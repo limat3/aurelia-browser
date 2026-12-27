@@ -1123,7 +1123,7 @@ fn export_bookmarks_reports_where_it_saved(cx: &mut TestAppContext) {
     let status = handle.read_view(cx, |view, _| view.sub.bookmarks_status.clone());
     assert_eq!(
         status.as_deref(),
-        Some("Saved “Ardia Bookmarks.html” to “Documents”.")
+        Some("Saved “Aurelia Bookmarks.html” to “Documents”.")
     );
 }
 

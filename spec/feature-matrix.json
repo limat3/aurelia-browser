@@ -2134,6 +2134,20 @@
       "iphone": "desktop-only:desktop-specific-command",
       "android": "desktop-only:desktop-specific-command"
     },
+    "aureliaWebsite": {
+      "macos": "implemented",
+      "windows": "implemented",
+      "linux": "implemented",
+      "iphone": "desktop-only:desktop-sidebar-and-desktop-tabs",
+      "android": "desktop-only:desktop-sidebar-and-desktop-tabs"
+    },
+    "ardiaCredits": {
+      "macos": "implemented",
+      "windows": "implemented",
+      "linux": "implemented",
+      "iphone": "desktop-only:desktop-sidebar-and-desktop-tabs",
+      "android": "desktop-only:desktop-sidebar-and-desktop-tabs"
+    },
     "releaseNotes": {
       "macos": "implemented",
       "windows": "implemented",

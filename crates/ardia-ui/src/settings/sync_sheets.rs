@@ -851,7 +851,7 @@ pub fn recreate_question(label: &str) -> Confirmation {
     Confirmation {
         title: "Recreate Sync Folder?".to_owned(),
         message: format!(
-            "Ardia will create a new sync folder at {label} and upload your synced data from this {COMPUTER}. If the folder is on a disconnected drive or still downloading from another device, reconnect it or wait instead."
+            "Aurelia will create a new sync folder at {label} and upload your synced data from this {COMPUTER}. If the folder is on a disconnected drive or still downloading from another device, reconnect it or wait instead."
         ),
         confirm: "Recreate Folder".to_owned(),
         destructive: false,
@@ -1444,10 +1444,10 @@ pub const QR_NOTE: &str = qr_note(PLATFORM);
 pub const fn qr_note(platform: Platform) -> &'static str {
     match platform {
         Platform::Mac => {
-            "Click Show Code. On your iPhone, open Ardia, tap Sync With Mac, and scan the code. For another Mac, you can also scan it with your iPhone’s camera and paste the words there with Universal Clipboard."
+            "Click Show Code. On your iPhone, open Aurelia, tap Sync With Mac, and scan the code. For another Mac, you can also scan it with your iPhone’s camera and paste the words there with Universal Clipboard."
         }
         Platform::Windows | Platform::Linux => {
-            "Click Show Code. On your phone, open Ardia and scan the code. For another computer, enter the 24 words there instead."
+            "Click Show Code. On your phone, open Aurelia and scan the code. For another computer, enter the 24 words there instead."
         }
     }
 }
@@ -1458,7 +1458,7 @@ pub fn connect_subtitle() -> String {
 
 pub fn connect_subtitle_on(platform: Platform) -> String {
     format!(
-        "On your other {}, open Ardia › Settings › General › Sync and choose the same sync folder. Then click Enter Recovery Phrase and enter the 24 words of your recovery phrase.",
+        "On your other {}, open Aurelia › Settings › General › Sync and choose the same sync folder. Then click Enter Recovery Phrase and enter the 24 words of your recovery phrase.",
         crate::platform_copy::computer(platform)
     )
 }
@@ -2312,7 +2312,7 @@ mod tests {
         assert!(delete_subtitle_on(Platform::Mac).ends_with("Your data on each Mac stays."));
         assert!(
             connect_subtitle_on(Platform::Mac)
-                .starts_with("On your other Mac, open Ardia › Settings")
+                .starts_with("On your other Mac, open Aurelia › Settings")
         );
         assert_eq!(
             remove_profile_question("Work").title,
@@ -2400,7 +2400,7 @@ mod tests {
         };
         assert_eq!(
             off_detail_on(Platform::Mac, Some(&info)),
-            "End-to-end encrypted through iCloud Drive › Ardia Sync."
+            "End-to-end encrypted through iCloud Drive › Aurelia Sync."
         );
         info.has_sync_data = true;
         for platform in [Platform::Mac, Platform::Windows, Platform::Linux] {
@@ -2425,7 +2425,7 @@ mod tests {
             ..FolderInfo::default()
         };
         assert!(!needs_folder(Some(&chosen)));
-        assert!(off_detail_on(Platform::Linux, Some(&chosen)).ends_with("Ardia Sync."));
+        assert!(off_detail_on(Platform::Linux, Some(&chosen)).ends_with("Aurelia Sync."));
     }
 
     fn windows_and_linux_sync_copy(platform: Platform) -> Vec<String> {

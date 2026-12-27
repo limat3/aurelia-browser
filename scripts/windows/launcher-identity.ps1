@@ -253,14 +253,14 @@ public static class ArdiaLauncherIdentity {
 "@
 
 $wanted = [ordered]@{
-  CompanyName = "Ardia"
-  CompanyShortName = "Ardia"
-  FileDescription = "Ardia"
-  ProductName = "Ardia"
-  ProductShortName = "Ardia"
-  InternalName = "Ardia"
-  OriginalFilename = "Ardia.exe"
-  LegalCopyright = "Ardia, built on Chromium. Copyright The Chromium Authors and Ardia's contributors."
+  CompanyName = "Aurelia Business Solutions"
+  CompanyShortName = "Aurelia"
+  FileDescription = "Aurelia"
+  ProductName = "Aurelia"
+  ProductShortName = "Aurelia"
+  InternalName = "Aurelia"
+  OriginalFilename = "Aurelia.exe"
+  LegalCopyright = "Aurelia, built on Chromium. Copyright The Chromium Authors and Aurelia's contributors."
 }
 
 function Get-Mismatches($reading, $images) {
@@ -268,7 +268,7 @@ function Get-Mismatches($reading, $images) {
   if (-not $reading.First) { $problems += "it has no icon group" }
   elseif (-not [ArdiaLauncherIdentity]::SameImages($reading.First.Images, $images)) {
     $label = if ($reading.First.Name) { $reading.First.Name } else { "#$($reading.First.Id)" }
-    $problems += "its first icon group ($label) is not Ardia.ico"
+    $problems += "its first icon group ($label) is not Aurelia.ico"
   }
   $strings = [ArdiaLauncherIdentity]::VersionStrings($reading.Version)
   if ($strings.Count -eq 0) { $problems += "it has no version strings" }
@@ -287,13 +287,13 @@ $reading = [ArdiaLauncherIdentity]::Read($target)
 $before = @(Get-Mismatches $reading $images)
 
 if ($Check) {
-  if ($before.Count) { Write-Host "launcher-identity: $target is not Ardia's: $($before -join '; ')"; exit 1 }
-  Write-Host "launcher-identity: $target carries Ardia's icon ($($images.Count) images) and name"
+  if ($before.Count) { Write-Host "launcher-identity: $target is not Aurelia's: $($before -join '; ')"; exit 1 }
+  Write-Host "launcher-identity: $target carries Aurelia's icon ($($images.Count) images) and name"
   exit 0
 }
 
 if ($before.Count -eq 0) {
-  Write-Host "launcher-identity: $target already carries Ardia's icon and name"
+  Write-Host "launcher-identity: $target already carries Aurelia's icon and name"
   exit 0
 }
 
@@ -307,5 +307,5 @@ $newVersion = if ($reading.Version) { [ArdiaLauncherIdentity]::WithStrings($read
 $after = @(Get-Mismatches ([ArdiaLauncherIdentity]::Read($target)) $images)
 if ($after.Count) { Write-Host "launcher-identity: wrote $target but it still differs: $($after -join '; ')"; exit 1 }
 $fixed = $before -join "; "
-Write-Host "launcher-identity: $target now carries Ardia's icon and name (was: $fixed)"
+Write-Host "launcher-identity: $target now carries Aurelia's icon and name (was: $fixed)"
 exit 0

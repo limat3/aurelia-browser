@@ -71,7 +71,7 @@ fn the_prompt_copy_matches_the_old_doorbell() {
     let mut bell = Doorbell::default();
     let p = peer("com.example.agent");
     let q = asked(bell.ring(1, &p, p.approval_key(), token(7), 0.0));
-    assert_eq!(TITLE, "A program wants to control Ardia");
+    assert_eq!(TITLE, "A program wants to control Aurelia");
     assert_eq!(
         q.message(),
         "“com.example.agent”: Signed by Dev (T1)\n/opt/com.example.agent\n\nIt could open, read and change your tabs and pages, with your logins, as the ardia command can."
@@ -181,21 +181,21 @@ fn denying_refuses_and_keeps_the_program_quiet_for_30_seconds() {
     ));
     assert_eq!(
         refusal(Outcome::Quiet),
-        "You chose Don't Allow when Ardia asked whether this program may control it."
+        "You chose Don't Allow when Aurelia asked whether this program may control it."
     );
     assert_eq!(doorbell_outcome_field(Outcome::Quiet), None);
 }
 
 const NOBODY_ANSWERED: &str =
-    "Ardia asked whether this program may control it, and nobody answered in time.";
-const QUESTION_CLOSED: &str = "Ardia's question about this program closed before anyone answered.";
+    "Aurelia asked whether this program may control it, and nobody answered in time.";
+const QUESTION_CLOSED: &str = "Aurelia's question about this program closed before anyone answered.";
 
 fn try_again_in(what: &str, wait: &str) -> String {
-    format!("{what} Try again in {wait}, and Ardia will ask again.")
+    format!("{what} Try again in {wait}, and Aurelia will ask again.")
 }
 
 fn window_closed_ask_again_in(wait: &str) -> String {
-    format!("Ardia's window closed before anyone answered. Ardia can ask again in {wait}.")
+    format!("Aurelia's window closed before anyone answered. Aurelia can ask again in {wait}.")
 }
 
 fn assert_hears(outcome: Outcome, message: &str) {
@@ -242,7 +242,7 @@ fn a_replaced_question_may_be_asked_again_once_and_then_waits() {
         let told = ends_without_a_yes(&mut bell, first.ask, Outcome::Replaced, 1.0);
         assert_hears(
             told,
-            &format!("{QUESTION_CLOSED} Try again, and Ardia will ask again."),
+            &format!("{QUESTION_CLOSED} Try again, and Aurelia will ask again."),
         );
         let second = asked(ring(&mut bell, 2, 1.0));
         let told = ends_without_a_yes(&mut bell, second.ask, Outcome::Replaced, 2.0);
@@ -356,7 +356,7 @@ fn assert_hears_about_its_tool(ring: Ring, peer: &ControlPeer, wait: &str) {
     assert_eq!(
         line["error"]["message"],
         format!(
-            "You chose Don't Allow for another program run by {}. Ardia can ask again in {wait}.",
+            "You chose Don't Allow for another program run by {}. Aurelia can ask again in {wait}.",
             peer.name()
         )
     );
@@ -482,7 +482,7 @@ fn a_question_nobody_answers_makes_only_its_own_script_wait() {
 
 #[test]
 fn a_program_hears_that_ardia_is_asking_something_else() {
-    const BUSY: &str = "Ardia is asking something else right now.";
+    const BUSY: &str = "Aurelia is asking something else right now.";
     for (p, key) in programs_with_and_without_a_key() {
         let mut bell = Doorbell::default();
         let ring = |bell: &mut Doorbell, connection, now| {
@@ -493,12 +493,12 @@ fn a_program_hears_that_ardia_is_asking_something_else() {
         let told = ends_without_a_yes(&mut bell, q.ask, Outcome::Busy, 0.0);
         assert_hears(
             told,
-            &format!("{BUSY} Try again, and Ardia will ask about this program."),
+            &format!("{BUSY} Try again, and Aurelia will ask about this program."),
         );
         let q = asked(ring(&mut bell, 2, 1.0));
         let told = ends_without_a_yes(&mut bell, q.ask, Outcome::Busy, 1.0);
         let wait =
-            |wait| format!("{BUSY} Try again in {wait}, and Ardia will ask about this program.");
+            |wait| format!("{BUSY} Try again in {wait}, and Aurelia will ask about this program.");
         assert_hears(told, &wait("30 seconds"));
         assert_refused_without_asking(ring(&mut bell, 3, 11.0), &wait("20 seconds"));
         asked(ring(&mut bell, 4, 31.0));
@@ -582,7 +582,7 @@ fn at_most_eight_programs_wait_and_stop_refuses_them_all() {
     assert!(ended.iter().all(|e| e.outcome == Outcome::Stopped));
     assert_eq!(
         refusal(Outcome::Unshown),
-        "Ardia has to ask before this program may control it, and nobody can see the question (no Ardia window is on screen, or Ardia runs in the background)."
+        "Aurelia has to ask before this program may control it, and nobody can see the question (no Aurelia window is on screen, or Aurelia runs in the background)."
     );
 }
 

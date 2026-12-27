@@ -1,0 +1,186 @@
+name: Aurelia for Windows ARM
+
+on:
+  push:
+    branches: [aurelia]
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+
+concurrency:
+  group: aurelia-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: pwsh
+
+env:
+  CARGO_TERM_COLOR: never
+  CARGO_INCREMENTAL: "0"
+  TARGET: aarch64-pc-windows-msvc
+  GIT_CONFIG_COUNT: 1
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: "false"
+
+jobs:
+  engine:
+    name: Engine and ad blocker
+    runs-on: windows-11-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Fetch the engine and give it its own data folder
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          scripts/windows/fetch-engine.ps1 -Cpu arm64 -Out "$env:RUNNER_TEMP\engine"
+          python -I scripts/windows/rename-engine.py "$env:RUNNER_TEMP\engine"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: ./.github/actions/ubo
+        with:
+          out_dir: ${{ runner.temp }}/ubo-parts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: engine
+          path: |
+            ${{ runner.temp }}/engine
+            ${{ runner.temp }}/ubo-parts/ubo/ext
+          include-hidden-files: true
+          compression-level: 1
+          retention-days: 1
+
+  app:
+    name: App
+    runs-on: windows-11-arm
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Rust
+        run: &rust |
+          if (-not (Get-Command rustup -ErrorAction SilentlyContinue)) {
+            Invoke-WebRequest https://win.rustup.rs/aarch64 -OutFile "$env:RUNNER_TEMP\rustup-init.exe"
+            & "$env:RUNNER_TEMP\rustup-init.exe" -y --profile minimal --default-toolchain none
+            "$env:USERPROFILE\.cargo\bin" >> $env:GITHUB_PATH
+            $env:PATH = "$env:USERPROFILE\.cargo\bin;$env:PATH"
+          }
+          rustup show active-toolchain
+          rustup toolchain install
+          rustup target add $env:TARGET
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        id: cache
+        with:
+          path: &cargo-paths |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: aurelia-arm64-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}-${{ github.sha }}
+          restore-keys: aurelia-arm64-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}-
+      - name: Build the app
+        env:
+          CARGO_PROFILE_RELEASE_DEBUG: "0"
+        run: |
+          . scripts/windows/project-version.ps1 | Tee-Object -Variable version
+          $env:ARDIA_RELEASE_VERSION = "$version".Trim()
+          cargo build --locked --release -p ardia-app-host --target $env:TARGET
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Build the update verifier
+        run: scripts/windows/update-verify.ps1 -Cpu arm64 -Out "$env:RUNNER_TEMP\verify"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: app
+          path: |
+            target/${{ env.TARGET }}/release/ardia_app_host.dll
+            ${{ runner.temp }}/verify/ardia-update-verify.exe
+          compression-level: 1
+          retention-days: 3
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        if: always() && steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: *cargo-paths
+          key: aurelia-arm64-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}-${{ github.sha }}
+
+  tests:
+    name: Tests (${{ matrix.name }})
+    runs-on: windows-11-arm
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: ui, crates: "-p ardia-ui" }
+          - { name: app, crates: "-p ardia-app" }
+          - { name: state, crates: "-p ardia-state -p ardia-telemetry -p ardia-theme" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Rust
+        run: *rust
+      - name: Test
+        env:
+          CARGO_PROFILE_DEV_DEBUG: "0"
+          CARGO_PROFILE_TEST_DEBUG: "0"
+        run: |
+          cargo test --locked --no-fail-fast --target $env:TARGET ${{ matrix.crates }}
+          exit $LASTEXITCODE
+
+  installer:
+    name: Installer
+    needs: [engine, app]
+    runs-on: windows-11-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          path: ${{ runner.temp }}/parts
+      - name: Put the app together
+        run: |
+          $parts = "$env:RUNNER_TEMP\parts"
+          function Find-Part([string]$name) { (Get-ChildItem $parts -Recurse -File -Filter $name | Select-Object -First 1).FullName }
+          $ubo = (Get-ChildItem $parts -Recurse -Directory -Filter ext | Where-Object { Test-Path "$($_.FullName)\manifest.json" } | Select-Object -First 1).FullName
+          $build = [int]((Get-Content version.env | Select-String '^ARDIA_BUILD=(\d+)').Matches[0].Groups[1].Value)
+          scripts/windows/assemble-gpui.ps1 -Engine (Split-Path (Find-Part chrome.dll)) -AppDll (Find-Part ardia_app_host.dll) -UpdateVerify (Find-Part ardia-update-verify.exe) -UboDir $ubo -Out "$env:RUNNER_TEMP\Aurelia" -Shippable -Build $build
+      - name: Check every DLL
+        run: scripts/windows/dependency-check.ps1 -App "$env:RUNNER_TEMP\Aurelia"
+      - name: Make the installer
+        run: scripts/windows/make-installer.ps1 -Source "$env:RUNNER_TEMP\Aurelia" -Out "$env:RUNNER_TEMP\setup" -Cpu arm64
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Aurelia-Setup-arm64
+          path: ${{ runner.temp }}/setup
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Install it, open it and check its data folder
+        run: scripts/windows/aurelia-check.ps1 -Setup (Get-ChildItem "$env:RUNNER_TEMP\setup" -Filter *.exe | Select-Object -First 1).FullName
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: check
+          path: ${{ runner.temp }}/check
+          if-no-files-found: ignore
+          retention-days: 7

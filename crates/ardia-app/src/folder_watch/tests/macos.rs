@@ -174,7 +174,7 @@ fn icloud_metadata_touches_never_wake_a_changed_paths_watcher() {
     const ITEM_MODIFIED: u32 = 0x0000_1000;
     const ITEM_IS_FILE: u32 = 0x0001_0000;
     const ITEM_IS_DIR: u32 = 0x0002_0000;
-    let (_dir, folder) = tmp_sub("Ardia Sync");
+    let (_dir, folder) = tmp_sub("Aurelia Sync");
     let real = fs::canonicalize(&folder).unwrap();
     let (tx, rx) = mpsc::channel();
     let tx = parking_lot::Mutex::new(tx);

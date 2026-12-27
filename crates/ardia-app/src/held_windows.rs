@@ -544,7 +544,7 @@ mod tests {
         launch.close_private();
         let little = link(&launch, LinkActivation::Normal);
         assert_eq!(little.kind, WindowKind::LittleArdia);
-        launch.assert_held("a link in Little Ardia");
+        launch.assert_held("a link in Little Aurelia");
 
         let launch = Launch::after(false, in_tabs);
         launch.close_private();

@@ -24,6 +24,7 @@ use crate::wire::{
 };
 
 pub const LOGS_URL: &str = "https://ardia.dev/otel/v1/logs";
+pub const REPORTS_LEAVE_THIS_COMPUTER: bool = false;
 pub const INGEST_KEY_HEADER: &str = "X-Ardia-Key";
 pub const APP_INGEST_KEY: &str = "ak_app_41b5d0762fd8ade6949ac2ac";
 pub const MAX_BODY_BYTES: usize = 500_000;
@@ -137,7 +138,7 @@ pub struct SendRule {
 impl SendRule {
     pub fn new(info: &AppInfo, url_override: Option<&str>) -> SendRule {
         let url_override = url_override.filter(|url| !url.is_empty());
-        let shipped = !info.dev && !info.isolated;
+        let shipped = REPORTS_LEAVE_THIS_COMPUTER && !info.dev && !info.isolated;
         SendRule {
             url: url_override.unwrap_or(LOGS_URL).to_owned(),
             events: url_override.is_some() || shipped,

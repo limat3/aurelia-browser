@@ -1776,10 +1776,10 @@ pub(crate) mod tests {
         let handled = app
             .0
             .handle_notification_response_with_activation(&stale, |_| raised.set(true));
-        assert!(handled, "a handoff notice is always Ardia's own");
+        assert!(handled, "a handoff notice is always Aurelia's own");
         assert!(
             !raised.get(),
-            "a notice whose handoff is gone doesn't bring Ardia forward"
+            "a notice whose handoff is gone doesn't bring Aurelia forward"
         );
 
         let app = NotesApp::new("close-visible-during-icon-fetch");

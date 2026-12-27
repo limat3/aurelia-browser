@@ -1,3 +1,13 @@
+Aurelia Browser
+Made by Aurelia Business Solutions, https://limat3.github.io/aurelia-business-solutions/
+
+Aurelia Browser is a changed version of Ardia (https://github.com/ardia-browser/ardia) by Mantra Patel, started from Ardia
+0.2.53 in December 2026, and is shared under the same licences. Thank you to Mantra Patel and everyone who builds Ardia.
+Aurelia isn't made or supported by the Ardia project. Its engine is Ardia's published build with its data folder and
+Windows names changed by scripts/windows/rename-engine.py. Ardia's own notice follows.
+
+---
+
 Ardia
 Copyright 2026 Mantra Patel
 

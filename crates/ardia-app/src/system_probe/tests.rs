@@ -190,7 +190,7 @@ fn linux_autostart_round_trips_atomically_and_honors_hidden_and_disable() {
 
     let root = tempfile::tempdir().expect("tempdir");
     let autostart = root.path().join("autostart");
-    let bin_dir = root.path().join("Ardia Browser");
+    let bin_dir = root.path().join("Aurelia Browser");
     std::fs::create_dir_all(&bin_dir).expect("mkdir bin_dir");
     let exe_path = bin_dir.join("ardia");
     std::fs::write(&exe_path, "#!/bin/sh\n").expect("write exe");

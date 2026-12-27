@@ -435,7 +435,7 @@ use Pane::{Advanced, Appearance, Automations, General, Plugins, Profiles, Shortc
 pub const CLI_PRIVATE_WINDOWS_LINE: &str = "A program can open a private window only it can see, which closes when it disconnects. It shares sign-ins with your other private windows.";
 
 pub const CONTROL_PILL_LINE: &str =
-    "While a program controls Ardia, a pill at the bottom of the page shows its icon and Stop.";
+    "While a program controls Aurelia, a pill at the bottom of the page shows its icon and Stop.";
 const NEEDS_SIDEBAR: &str = "Use vertical tabs to change this";
 const NEEDS_CALENDAR: &str = "Allow calendar access to use this";
 const NEEDS_AUTOMATIC: &str = "Set Engine to Automatic in General to use this";
@@ -657,21 +657,21 @@ const SUGGEST: Options = &[
 ];
 
 pub const ROWS: &[Row] = &[
-    row("general.defaultBrowser", General, "Default browser", "Default browser", Button("Set Ardia as Default", Act::Command("settings:makeDefaultBrowser")))
-        .says("Make Ardia your default browser.")
+    row("general.defaultBrowser", General, "Default browser", "Default browser", Button("Set Aurelia as Default", Act::Command("settings:makeDefaultBrowser")))
+        .says("Make Aurelia your default browser.")
         .keys("default set as default links")
         .when(When::NotDefaultBrowser, ""),
     row("general.language", General, "Language", "Language", Popup("language", LANGUAGES))
-        .says("Used for Ardia's menus, settings and sidebar.")
+        .says("Used for Aurelia's menus, settings and sidebar.")
         .keys("language locale interface translate translation chinese simplified english system 语言 中文 简体 英文"),
-    row("general.openAtLogin", General, "Startup and quitting", "Open Ardia at login", Control::Custom(C::OpenAtLogin))
+    row("general.openAtLogin", General, "Startup and quitting", "Open Aurelia at login", Control::Custom(C::OpenAtLogin))
         .keys("startup launch login items boot")
         .when(When::LoginItems, ""),
-    row("general.windowsAndTabs", General, "Startup and quitting", "When Ardia quits", Control::Custom(C::RestoreSession))
+    row("general.windowsAndTabs", General, "Startup and quitting", "When Aurelia quits", Control::Custom(C::RestoreSession))
         .says("What you see the next time you open it. Keep tabs unloaded opens a new tab and loads the others only when you click them. Closed windows stay in History › Recently Closed.")
         .keys("restore session reopen preserve tabs start fresh windows and tabs launch startup keep tabs unloaded asleep sleeping"),
     row("general.askBefore", General, "Startup and quitting", "Ask before", Checklist(ASK_BEFORE))
-        .says("Ardia asks before doing any of these.")
+        .says("Aurelia asks before doing any of these.")
         .keys("quit confirm cmd q last window exit warn before quitting close window warn before closing a window with multiple tabs close tab warn before closing last tab in a profile close group folder accidentally warn before closing a tab group warn before moving tabs between profiles warn last tab move tab"),
     row("general.engineMode", General, "Web engine", "Engine", Control::Custom(C::EngineMode))
         .keys("engine mode only just chromium only webkit only safari automatic always webkit limitations limitations not supported unsupported passkeys security keys picture in picture client hints midi casting chromecast chrome.debugger webrequest removeparam about engines how automatic works")
@@ -747,7 +747,7 @@ pub const ROWS: &[Row] = &[
     row("general.importBrowser", General, "Import", "Import from another browser", Button("Import…", Act::Utility(UtilityWindowKind::Import)))
         .says("From Chrome, Arc, Safari, Firefox and more.")
         .keys("migrate switch transfer import from another browser setup code demo preset arc layout"),
-    row("general.redoSetup", General, "Import", "Set up Ardia again", Button("Redo Setup…", Act::Utility(UtilityWindowKind::Onboarding)))
+    row("general.redoSetup", General, "Import", "Set up Aurelia again", Button("Redo Setup…", Act::Utility(UtilityWindowKind::Onboarding)))
         .says("Run setup again, starting from your current settings.")
         .keys("onboarding setup redo welcome start over walkthrough first run"),
     row("profiles.profiles", Profiles, "Profiles", "Profiles", Control::Custom(C::ProfileBar))
@@ -779,7 +779,7 @@ pub const ROWS: &[Row] = &[
         .says("How a tab shows which container it belongs to.")
         .keys("tab indicator container indicator tint lines glossy container color isolated site data"),
     row("profiles.passwordManager", Profiles, "Passwords and autofill", "Password manager", Control::Custom(C::PasswordManager))
-        .says("Ardia's own, a plugin, or none for an extension.")
+        .says("Aurelia's own, a plugin, or none for an extension.")
         .keys("password manager passwords app passkeys verification codes"),
     row("profiles.offerToSavePasswords", Profiles, "Passwords and autofill", "Save and fill passwords", Control::Custom(C::ProfileFlag(Flag::PasswordsOffered)))
         .says("Offers to save logins and fills saved ones.")
@@ -802,7 +802,7 @@ pub const ROWS: &[Row] = &[
         .says("From the Chrome Web Store. Each profile has its own.")
         .keys("add ons plugins installed extensions install extension url add from a link developer mode load unpacked extension"),
     row("profiles.webStore", Profiles, "Extensions", "Get extensions", Button("Open Web Store", Act::ProfileUrl("https://chromewebstore.google.com")))
-        .says("Add to Ardia installs into this profile.")
+        .says("Add to Aurelia installs into this profile.")
         .keys("install extension chrome web store"),
     row("profiles.exportBookmarks", Profiles, "Data", "Export bookmarks", Control::Custom(C::ExportBookmarks))
         .says("As an HTML file any browser can import.")
@@ -823,7 +823,7 @@ pub const ROWS: &[Row] = &[
         .keys("mouse mouse buttons side buttons back button forward button button 4 button 5 thumb buttons next profile previous profile spaces switch spaces arc logitech mx master"),
     row("profiles.shareTopApps", Profiles, "All profiles", "Share Top Apps", Note)
         .keys("pinned tabs favorites essentials spaces shared"),
-    row("profiles.spacesFollowAppearance", Profiles, "All profiles", "Use Ardia’s light or dark mode in every profile", Toggle("spacesFollowAppearance"))
+    row("profiles.spacesFollowAppearance", Profiles, "All profiles", "Use Aurelia’s light or dark mode in every profile", Toggle("spacesFollowAppearance"))
         .says("Every profile follows this, whatever its theme says.")
         .keys("space profile theme arc theme follow system profile themes follow this appearance"),
     row("tabs.layout", Tabs, "Layout", "Tab layout", Control::Custom(C::TabLayout))
@@ -954,7 +954,7 @@ pub const ROWS: &[Row] = &[
         .says("When you click a link that would open a new tab.")
         .keys("peek new tab target blank links preview open links open new-tab links in"),
     row("tabs.switchToExistingTab", Tabs, "Links", "Switch to existing tabs", Popup("switchToExistingTab", link_options::SWITCH_TO_EXISTING_TAB))
-        .explains("Reuse tabs in this profile when a link would open a new tab. Peek and Little Ardia take priority.")
+        .explains("Reuse tabs in this profile when a link would open a new tab. Peek and Little Aurelia take priority.")
         .keys("duplicate tabs duplicates dedupe reuse tab already open links from other apps same window all windows"),
     row("tabs.popupsOpenAsTabs", Tabs, "Links", "Open pop-ups as tabs", Toggle("popupsOpenAsTabs"))
         .says("Pop-up windows from pages open as tabs instead.")
@@ -977,7 +977,7 @@ pub const ROWS: &[Row] = &[
         .says("Incognito windows are always dark.")
         .keys("appearance dark mode light mode dark light automatic night system"),
     row("appearance.adaptiveDarkMode", Appearance, "Look", "Adaptive Dark Mode", Toggle("adaptiveDarkMode"))
-        .explains("Darkens light sites when Ardia is dark. Sites with their own color preferences stay unchanged.")
+        .explains("Darkens light sites when Aurelia is dark. Sites with their own color preferences stay unchanged.")
         .keys("adaptive dark mode dark websites dark pages force dark dark reader night mode invert darken web content safari color scheme"),
     row("appearance.interfaceStyle", Appearance, "Look", "Interface style", CardChoice("interfaceStyle", STYLES))
         .says("Glass uses Liquid Glass. Classic is flat, like Dia.")
@@ -1008,7 +1008,7 @@ pub const ROWS: &[Row] = &[
         .keys("dock icon app icon tint colour color profile theme winter neutral untinted space")
         .when(if ardia_state::platform::PlatformProfile::current().capabilities.app_icon_tint() { When::AppIcons } else { When::Unavailable }, ""),
     row("appearance.interfaceScale", Appearance, "Size and text", "Interface size", Control::Custom(C::InterfaceSize))
-        .says("Resizes Ardia, not web pages.")
+        .says("Resizes Aurelia, not web pages.")
         .keys("scale scaling ui scale ui size interface scale zoom zoom interface fractional scaling 1440p 4k high resolution retina bigger smaller larger display monitor density accessibility low vision"),
     row("appearance.defaultPageZoom", Appearance, "Size and text", "Default page zoom", Control::Custom(C::DefaultPageZoom))
         .says("Sites you zoom yourself keep their own zoom.")
@@ -1075,7 +1075,7 @@ pub const ROWS: &[Row] = &[
         .says("How round tab corners are. 10 pt is Dia's.")
         .keys("corner corners radius rounded round square tab shape tab corners rounded tabs pill"),
     row("appearance.windowButtons", Appearance, "Window buttons", "Window buttons", Popup("windowButtons", WINDOW_BUTTONS))
-        .says("Ardia's own minimize, maximize and close at the top right, traffic lights at the top left, or the desktop's own title bar and buttons where the desktop draws them.")
+        .says("Aurelia's own minimize, maximize and close at the top right, traffic lights at the top left, or the desktop's own title bar and buttons where the desktop draws them.")
         .keys("window controls title bar titlebar close button minimize maximize traffic lights gnome kde native decorations linux hidden none tiling i3 sway hyprland button layout desktop system frame client side server side")
         .when(When::WindowButtons, ""),
     row("automations.calendarAccess", Automations, "Calendar", "Calendar access", Note)
@@ -1136,7 +1136,7 @@ pub const ROWS: &[Row] = &[
         .keys("official plugins built in first party ardia plugins install")
         .when(When::OfficialPlugins, ""),
     row("plugins.cli", Plugins, "Official", "Command Line", Control::Custom(C::OfficialPlugins))
-        .says("Drive Ardia from your terminal or an agent.")
+        .says("Drive Aurelia from your terminal or an agent.")
         .keys("official plugin built in plugin command line commandline control let programs control ardia ardia command cli automation agent terminal control pill show the control pill stop programs you let in programs on your path allow always allow revoke 允许程序控制 显示控制胶囊")
         .when(When::OfficialCli, ""),
     row("plugins.ai", Plugins, "Official", "AI", Control::Custom(C::OfficialPlugins))
@@ -1172,7 +1172,7 @@ pub const ROWS: &[Row] = &[
         .explains("Hold the right button and draw on a page: ← Back, → Forward, ↑↓ Reload, ↓→ Close Tab, ←↑ Reopen Closed Tab, →↑ New Tab, ↑← and ↑→ switch tabs. A right-click without drawing still opens the menu.")
         .keys("mouse gesture gestures right click drag right drag draw edge vivaldi opera"),
     row("shortcuts.middleClickAutoscroll", Shortcuts, "Clicks", "Middle-click autoscroll", Toggle("middleClickAutoscroll"))
-        .explains("Press the middle button on a page, then move the pointer to scroll. Click to stop. Takes effect after you quit and reopen Ardia.")
+        .explains("Press the middle button on a page, then move the pointer to scroll. Click to stop. Takes effect after you quit and reopen Aurelia.")
         .keys("autoscroll auto scroll middle click middle button wheel click scroll pan panning windows linux firefox")
         .when(MAC_ONLY, ""),
     row("advanced.commandScrollZoom", Advanced, "Browsing", "Zoom pages with ⌘-scroll", Toggle("commandScrollZoom"))
@@ -1182,7 +1182,7 @@ pub const ROWS: &[Row] = &[
         .says("Chrome's own settings, for fonts, languages and more.")
         .keys("chrome://settings font font size fonts accessibility languages chrome settings"),
     row("advanced.memorySaver", Advanced, "Performance", "Memory Saver", Control::Custom(C::MemorySaver))
-        .explains("How hard Ardia works to free memory.")
+        .explains("How hard Aurelia works to free memory.")
         .keys("sleep sleeping tabs tab sleeping discard hibernate memory ram inactive tabs unload suspend performance moderate balanced maximum memory savings profiles launch extensions lazy defer load profiles when opened idle inactive timeout unload inactive profiles"),
     row("advanced.sleepUnusedTabsAfter", Advanced, "Performance", "Sleep tabs unused for", Popup("sleepUnusedTabsAfter", SLEEP_UNUSED))
         .explains("Includes pinned tabs. A sleeping tab sends no notifications until you open it.")
@@ -1206,7 +1206,7 @@ pub const ROWS: &[Row] = &[
         .keys("opens in site engine rule webkit chromium website rules drm netflix disney hbo max prime video hulu spotify apple tv apple music fairplay widevine streaming tencent video v.qq.com audible audiobooks canal+ canalplus mycanal youtube tv tv.youtube.com osn+ osnplus anghami u-next unext open streaming sites in webkit")
         .when(When::AutomaticEngine, NEEDS_AUTOMATIC),
     row("advanced.offerWebKitForProtectedVideo", Advanced, "Web engine", "Offer WebKit when a video won't play", Toggle("offerWebKitForProtectedVideo"))
-        .says("When a Chromium page can't play protected video, Ardia offers to open it in WebKit.")
+        .says("When a Chromium page can't play protected video, Aurelia offers to open it in WebKit.")
         .keys("drm protected video prompt open in webkit fairplay streaming stay on page drm prompt")
         .when(When::AutomaticEngine, NEEDS_AUTOMATIC),
     row("advanced.engineSwitchKeepsPage", Advanced, "Switching engines", "Keep the page on screen while it switches", Toggle("engineSwitchKeepsPage"))
@@ -1229,7 +1229,7 @@ pub const ROWS: &[Row] = &[
         .says("Sign-ins, passkeys, and what WebKit pages can't do.")
         .keys("cookies site data sign in logged out separate sign-ins extensions ad blocker ublock content blocker passkey webauthn icloud keychain passwords app security key passkeys widevine streaming webkit limitations limitations not supported unsupported passkeys security keys picture in picture client hints midi casting chromecast chrome.debugger webrequest removeparam about engines how automatic works")
         .when(When::WebKitInUse, NEEDS_WEBKIT),
-    row("advanced.programControl", Advanced, "Automation", "Let programs control Ardia", Toggle("cliControl"))
+    row("advanced.programControl", Advanced, "Automation", "Let programs control Aurelia", Toggle("cliControl"))
         .explains("Programs like the ardia command can act in your signed-in pages.")
         .keys("control cli automation agent stop turn control back on devtools remote debugging control pill let the ardia command control ardia programs you run open read logins ardia command")
         .when(When::NoOfficialCli, ""),
@@ -1244,6 +1244,15 @@ pub const ROWS: &[Row] = &[
     row("advanced.automationRules", Advanced, "Automation", "Automation rules", Note)
         .explains("Rules from hooks.json and config.json stay off until you approve them.")
         .keys("hooks hooks.json approve launchactions address bar providers rules"),
+    row("advanced.company", Advanced, "About Aurelia", "Aurelia Business Solutions", Link(Act::Command("settings:openUrl:https://limat3.github.io/aurelia-business-solutions/")))
+        .says("The company behind this browser.")
+        .keys("aurelia company website about developer business solutions"),
+    row("advanced.ardia", Advanced, "About Aurelia", "Thanks to Ardia", Link(Act::Command("settings:openUrl:https://github.com/ardia-browser/ardia")))
+        .says("Aurelia is built on Ardia, the open source browser by Mantra Patel.")
+        .keys("ardia credits thanks original browser mantra patel open source"),
+    row("advanced.licences", Advanced, "About Aurelia", "Licenses and other credits", Link(Act::Command("settings:openUrl:https://github.com/limat3/aurelia-browser/blob/aurelia/NOTICE")))
+        .says("Chromium, Helium, uBlock Origin and more. Free to share and change under GPL 3.")
+        .keys("license licence gpl notice chromium helium ublock origin credits legal source code"),
 ];
 
 mod addresses;
@@ -1767,7 +1776,7 @@ mod tests {
         );
         assert!(
             r.description
-                .ends_with("Takes effect after you quit and reopen Ardia.")
+                .ends_with("Takes effect after you quit and reopen Aurelia.")
         );
         let place = |id: &str| ROWS.iter().position(|row| row.id == id);
         assert_eq!(
@@ -2084,7 +2093,7 @@ mod tests {
             ..mac_system()
         };
         crate::i18n::with_locale(crate::i18n::Locale::SimplifiedChinese, || {
-            for query in ["允许程序控制 Ardia", "显示控制胶囊"] {
+            for query in ["允许程序控制 Aurelia", "显示控制胶囊"] {
                 assert!(
                     search_in(query, &settings, &installed)
                         .iter()
@@ -2377,8 +2386,8 @@ mod tests {
             ]
         );
         assert_eq!(
-            shown_keys("Open Ardia at login").as_ref(),
-            "Open Ardia at login"
+            shown_keys("Open Aurelia at login").as_ref(),
+            "Open Aurelia at login"
         );
     }
 

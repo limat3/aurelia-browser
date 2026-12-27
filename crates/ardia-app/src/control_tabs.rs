@@ -808,7 +808,7 @@ impl AppCoordinator {
                     input,
                 })
                 .map_err(|problem| {
-                    ControlError::new("failed", format!("Ardia didn't do that: {problem}."))
+                    ControlError::new("failed", format!("Aurelia didn't do that: {problem}."))
                 })?;
                 Ok(tab_row(&self.store().snapshot(), tab.as_str()))
             }
@@ -878,7 +878,7 @@ impl AppCoordinator {
                     .ok_or_else(|| {
                         ControlError::new(
                             "failed",
-                            "Ardia didn't do that: the tab wasn't duplicated.",
+                            "Aurelia didn't do that: the tab wasn't duplicated.",
                         )
                     })?;
                 Ok(tab_row(&self.store().snapshot(), copy.as_str()))
@@ -937,7 +937,7 @@ impl AppCoordinator {
                     return Err(ControlError::new(
                         "failed",
                         format!(
-                            "Ardia didn't do that: {left} recently closed item{} still there.",
+                            "Aurelia didn't do that: {left} recently closed item{} still there.",
                             if left == 1 { " is" } else { "s are" }
                         ),
                     ));
@@ -981,7 +981,7 @@ impl AppCoordinator {
             done(reply.await.map_err(|problem| {
                 ControlError::new(
                     "failed",
-                    format!("Ardia couldn't read the console: {problem}"),
+                    format!("Aurelia couldn't read the console: {problem}"),
                 )
             }));
         });

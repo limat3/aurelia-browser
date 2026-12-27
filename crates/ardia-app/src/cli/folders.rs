@@ -23,7 +23,7 @@ pub fn resolved_folder(path: &Path) -> PathBuf {
     }
 }
 
-pub const DEV_DATA_FOLDER: &str = "Ardia GPUI";
+pub const DEV_DATA_FOLDER: &str = "Aurelia GPUI";
 
 pub fn mac_data_folder(bundle_id: Option<&str>) -> String {
     let usable = |id: &&str| {

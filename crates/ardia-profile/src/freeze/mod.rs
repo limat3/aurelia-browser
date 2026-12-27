@@ -35,7 +35,7 @@ pub enum Image {
 impl Image {
     pub const fn name(self) -> &'static str {
         match self {
-            Image::Ardia => "Ardia",
+            Image::Ardia => "Aurelia",
             Image::Chromium => "Chromium Framework",
             Image::System => "system",
             Image::Other => "other",

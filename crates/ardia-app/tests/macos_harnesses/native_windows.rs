@@ -318,7 +318,7 @@ mod macos {
     }
 
     extern "C-unwind" fn always_ardia(_: *mut AnyObject, _: objc2::runtime::Sel) -> *mut AnyObject {
-        Retained::autorelease_ptr(NSString::from_str("Ardia")).cast()
+        Retained::autorelease_ptr(NSString::from_str("Aurelia")).cast()
     }
 
     fn chromium_titled_class() -> &'static objc2::runtime::AnyClass {
@@ -416,8 +416,8 @@ mod macos {
         name(little, "Little page");
         name(other, "DevTools");
         run.check(
-            "a Chromium window answers Ardia to window switchers whatever its title",
-            reads(first, "Ardia") && reads(second, "Ardia"),
+            "a Chromium window answers Aurelia to window switchers whatever its title",
+            reads(first, "Aurelia") && reads(second, "Aurelia"),
         );
         describe_browser_window(handle(first), WindowKind::Main);
         describe_browser_window(handle(second), WindowKind::Incognito);
@@ -427,7 +427,7 @@ mod macos {
             reads(first, "First page") && reads(second, "Second page"),
         );
         run.check(
-            "Little Ardia answers both its title and its floating subrole",
+            "Little Aurelia answers both its title and its floating subrole",
             reads(little, "Little page")
                 && subrole_of(handle(little)).as_deref() == Some("AXFloatingWindow"),
         );
@@ -439,11 +439,11 @@ mod macos {
         name(first, "");
         run.check(
             "a browser window with no title keeps Chromium's answer",
-            reads(first, "Ardia"),
+            reads(first, "Aurelia"),
         );
         run.check(
-            "a Chromium window Ardia didn't open keeps its own answer",
-            reads(other, "Ardia"),
+            "a Chromium window Aurelia didn't open keeps its own answer",
+            reads(other, "Aurelia"),
         );
         let plain = shown(window(0.0, 0.0, 700.0, 500.0, TITLED));
         name(plain, "Plain page");
@@ -487,7 +487,7 @@ mod macos {
             browser_role(WindowKind::LittleArdia).unwrap_or(WindowRole::Floating),
         );
         run.check(
-            "Little Ardia answers AXFloatingWindow even when its window class answers the subrole itself",
+            "Little Aurelia answers AXFloatingWindow even when its window class answers the subrole itself",
             subrole_of(handle(little)).as_deref() == Some("AXFloatingWindow"),
         );
         run.check(

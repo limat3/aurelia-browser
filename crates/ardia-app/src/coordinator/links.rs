@@ -180,7 +180,7 @@ impl AppCoordinator {
             .or_else(|| admit_incoming_url(url))
         else {
             ardia_telemetry::counts::count("incoming_links_refused");
-            log::info!("refused a link from another app that Ardia doesn't open");
+            log::info!("refused a link from another app that Aurelia doesn't open");
             self.settle_link(batch, None);
             return false;
         };
@@ -209,7 +209,7 @@ impl AppCoordinator {
                         Some(target) => target,
                         None => {
                             ardia_telemetry::counts::count("incoming_links_refused");
-                            log::info!("refused a rewritten link Ardia doesn't open");
+                            log::info!("refused a rewritten link Aurelia doesn't open");
                             return me.settle_link(batch, None);
                         }
                     }

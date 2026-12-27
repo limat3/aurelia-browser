@@ -765,7 +765,7 @@ pub enum LeftOutReason {
 impl LeftOutReason {
     pub fn words(self) -> &'static str {
         match self {
-            LeftOutReason::Installed => "already in Ardia",
+            LeftOutReason::Installed => "already in Aurelia",
             LeftOutReason::ManifestV2 => "uses Manifest V2, which Chrome no longer runs",
             LeftOutReason::Unpacked => "loaded unpacked in developer mode",
             LeftOutReason::Policy => "installed by your organization's policy",
@@ -1160,7 +1160,7 @@ mod tests {
                 "/Users/me/Library/Mobile Documents/com~apple~CloudDocs/Ardia Sync",
                 Some("/Users/me")
             ),
-            "iCloud Drive › Ardia Sync"
+            "iCloud Drive › Aurelia Sync"
         );
         for platform in [
             crate::platform_copy::Platform::Windows,
@@ -1190,19 +1190,19 @@ mod tests {
         for (path, label) in [
             (
                 "C:\\Users\\me\\OneDrive\\Ardia Sync",
-                "OneDrive › Ardia Sync",
+                "OneDrive › Aurelia Sync",
             ),
             (
                 "C:\\Users\\me\\OneDrive - Contoso\\Ardia Sync",
-                "OneDrive - Contoso › Ardia Sync",
+                "OneDrive - Contoso › Aurelia Sync",
             ),
             ("C:\\Users\\me\\Dropbox\\Sync", "Dropbox › Sync"),
             ("c:\\users\\ME\\Custom\\Ardia Sync", "~\\Custom\\Ardia Sync"),
             (
                 "C:\\Users\\me\\iCloudDrive\\Ardia Sync",
-                "iCloud Drive › Ardia Sync",
+                "iCloud Drive › Aurelia Sync",
             ),
-            ("G:\\My Drive\\Ardia Sync", "Google Drive › Ardia Sync"),
+            ("G:\\My Drive\\Ardia Sync", "Google Drive › Aurelia Sync"),
             ("D:\\Sync\\Ardia Sync", "D:\\Sync\\Ardia Sync"),
             ("C:\\Users\\meg\\Ardia Sync", "C:\\Users\\meg\\Ardia Sync"),
         ] {

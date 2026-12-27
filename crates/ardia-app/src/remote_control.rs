@@ -284,7 +284,7 @@ impl RemoteControlBook {
 
     pub(crate) fn host_name(&self) -> &str {
         if self.host_name.is_empty() {
-            "Ardia Desktop"
+            "Aurelia Desktop"
         } else {
             &self.host_name
         }

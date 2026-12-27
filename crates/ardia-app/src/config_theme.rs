@@ -371,7 +371,7 @@ impl ConfigTheme {
             log::info!(
                 "[config] theme {} applied",
                 if key.is_empty() {
-                    "(Ardia's own)"
+                    "(Aurelia's own)"
                 } else {
                     &key
                 }

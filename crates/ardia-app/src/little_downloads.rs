@@ -225,7 +225,7 @@ mod tests {
             })
             .ok()
             .and_then(|outcome| outcome.window)
-            .expect("Little Ardia");
+            .expect("Little Aurelia");
         app.pump();
         let state = app.store().snapshot();
         let tab = state

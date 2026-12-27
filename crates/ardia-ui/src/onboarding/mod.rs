@@ -70,8 +70,9 @@ pub mod intro {
     pub const TAGLINE_RISE: f32 = 6.0;
     pub const EXIT_SCALE_RISE: f32 = 0.08;
     pub const EXIT_HOLD: f32 = 0.6;
-    pub const WORDMARK: &str = "Ardia";
-    pub const TAGLINE: &str = "Your new home on the internet";
+    pub const WORDMARK: &str = "Aurelia";
+    pub const TAGLINE: &str = "A small, quiet browser by Aurelia Business Solutions";
+    pub const CREDIT: &str = "Built on Ardia by Mantra Patel, with thanks";
     pub const LETTER: f32 = 0.52;
     pub const TAGLINE_IN: f32 = 0.6;
     pub const EXIT: f32 = 0.65;
@@ -924,7 +925,7 @@ impl OnboardingWindowView {
         if !wants_default {
             Vec::new()
         } else if set_default {
-            vec!["Ardia is your default browser".to_owned()]
+            vec!["Aurelia is your default browser".to_owned()]
         } else {
             vec!["A week as your default browser".to_owned()]
         }
@@ -1182,7 +1183,7 @@ impl OnboardingWindowView {
                     .items_center()
                     .justify_center()
                     .opacity((icon_t / 0.4).min(1.0))
-                    .child(img(mark_image()).size(px(icon_side))),
+                    .child(img(source::app_icon()).size(px(icon_side))),
             )
             .child(
                 div()
@@ -1212,6 +1213,13 @@ impl OnboardingWindowView {
                     .font_weight(FontWeight::LIGHT)
                     .text_color(ink.subtitle)
                     .child(intro::TAGLINE),
+            )
+            .child(
+                div()
+                    .opacity(tagline_t)
+                    .text_size(px(crate::primitives::tokens::type_size::body() * scale))
+                    .text_color(ink.subtitle)
+                    .child(intro::CREDIT),
             )
             .child(
                 div()

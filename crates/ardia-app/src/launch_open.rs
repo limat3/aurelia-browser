@@ -57,7 +57,7 @@ fn admitted_link(first: String, verdict: Option<Opening>) -> Option<String> {
             let admitted = crate::links::admit_incoming_url(&target);
             if admitted.is_none() {
                 ardia_telemetry::counts::count("incoming_links_refused");
-                log::info!("refused a rewritten link Ardia doesn't open");
+                log::info!("refused a rewritten link Aurelia doesn't open");
             }
             admitted
         }
@@ -481,7 +481,7 @@ impl AppCoordinator {
         activation: ardia_engine::LinkActivation,
     ) {
         if self.is_shutting_down() {
-            log::info!("a launch asked for a window while Ardia quits");
+            log::info!("a launch asked for a window while Aurelia quits");
             return;
         }
         let search = self.store().snapshot().default_search_engine().url;
@@ -523,7 +523,7 @@ impl AppCoordinator {
         activation: ardia_engine::LinkActivation,
     ) {
         if self.is_shutting_down() {
-            log::info!("another launch asked for a window while Ardia quits");
+            log::info!("another launch asked for a window while Aurelia quits");
             return;
         }
         if private || !urls.is_empty() {
@@ -1001,7 +1001,7 @@ mod tests {
         assert_eq!(
             (of(super::WINDOWS_OPENED), of(super::SWITCH_WINDOWS_OPENED)),
             (Some(4), Some(4)),
-            "each window a running Ardia opens for a launch switch counts as a relaunch window and a switch window"
+            "each window a running Aurelia opens for a launch switch counts as a relaunch window and a switch window"
         );
     }
 

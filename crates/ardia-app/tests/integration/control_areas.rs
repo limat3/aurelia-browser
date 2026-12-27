@@ -369,7 +369,7 @@ fn peeks_answer_like_the_old_socket() {
         rig.error("peek.toTab", json!({ "window": window.as_str() })),
         err(
             "failed",
-            &format!("Ardia didn't do that: window {window} has no peek shown.")
+            &format!("Aurelia didn't do that: window {window} has no peek shown.")
         )
     );
     let opened = rig.result(
@@ -453,7 +453,7 @@ fn settings_answer_like_the_old_socket() {
         ),
         err(
             "bad_request",
-            "settings.set: newTabUrl: a New Tab page is an http or https address, about:blank, an extension page or an Ardia page"
+            "settings.set: newTabUrl: a New Tab page is an http or https address, about:blank, an extension page or an Aurelia page"
         )
     );
 }
@@ -800,7 +800,7 @@ fn sync_refuses_like_the_old_socket_while_it_is_off() {
     let (code, message) = rig.error("sync.devices", json!({}));
     assert_eq!(code, "refused");
     assert!(
-        message == "Sync isn't available in this build of Ardia."
+        message == "Sync isn't available in this build of Aurelia."
             || message == "Sync is off; turn it on in Settings › General before listing devices.",
         "{message}"
     );
@@ -815,7 +815,7 @@ fn a_synced_profile_from_another_device_is_added_and_removed_through_the_socket(
     let mut turned = ui_bridge::action(
         &rig.app,
         SyncAction::TurnOn {
-            folder: folder.path().join("Ardia Sync").display().to_string(),
+            folder: folder.path().join("Aurelia Sync").display().to_string(),
         },
     );
     let answer = rig.until("sync to turn on", |_| turned.try_recv().ok().flatten());
@@ -968,7 +968,7 @@ fn adding_and_removing_a_profile_from_other_devices_take_a_sync_id_and_refuse_wh
         let (code, message) = rig.error(name, json!({ "syncId": "work" }));
         assert_eq!(code, "refused", "{name}");
         assert!(
-            message == "Sync isn't available in this build of Ardia."
+            message == "Sync isn't available in this build of Aurelia."
                 || message
                     == format!("Sync is off; turn it on in Settings › General before {doing}."),
             "{name}: {message}"

@@ -36,6 +36,7 @@ use blocks::{launch_failure, note_block};
 pub(crate) use settings::unreadable;
 pub use settings::{Flushed, PREFS_FLUSH_AT_QUIT, Prefs};
 
+pub const TAKES_ARDIA_UPDATES: bool = false;
 pub const RELEASE_FEED: &str = "https://github.com/ardia-browser/ardia/releases/latest/download/";
 pub const STABLE_FEED: &str = "windows-update-stable.feed";
 pub const NIGHTLY_FEED: &str = "windows-update-nightly.feed";
@@ -749,6 +750,10 @@ impl DesktopBackend<WindowsInstaller> {
 
 #[cfg(windows)]
 pub(crate) fn read_current_install() -> Option<Install> {
+    if !TAKES_ARDIA_UPDATES {
+        log::info!("[updater] Aurelia doesn't take Ardia's updates");
+        return None;
+    }
     let exe = std::env::current_exe().ok()?;
     match read_install(exe.parent()?, this_cpu()) {
         Ok(install) => Some(install),

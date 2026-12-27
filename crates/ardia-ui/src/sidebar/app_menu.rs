@@ -75,6 +75,9 @@ pub fn app_menu(state: &BrowserState, window: &BrowserWindow) -> Vec<MenuEntry> 
                 item(state, Command::KeyboardShortcuts, "keyboard"),
                 item(state, Command::ReleaseNotes, "sparkles"),
                 item(state, Command::ReportProblem, "exclamationmark.triangle"),
+                MenuEntry::Separator,
+                item(state, Command::AureliaWebsite, "globe"),
+                item(state, Command::ArdiaCredits, "heart"),
             ],
         )
         .symbol("questionmark.circle"),

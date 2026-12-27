@@ -155,12 +155,12 @@ mod tests {
     #[test]
     fn rows_read_like_the_old_command_bar() {
         assert_eq!(
-            suggestion_labels(&page("Ardia", Some("t1"), false)),
-            ("Ardia".into(), Some("Switch to Tab".into()))
+            suggestion_labels(&page("Aurelia", Some("t1"), false)),
+            ("Aurelia".into(), Some("Switch to Tab".into()))
         );
         assert_eq!(
-            suggestion_labels(&page("Ardia", None, true)),
-            ("Ardia".into(), Some("github.com/ardia".into()))
+            suggestion_labels(&page("Aurelia", None, true)),
+            ("Aurelia".into(), Some("github.com/ardia".into()))
         );
         assert_eq!(
             suggestion_labels(&page("", None, true)),

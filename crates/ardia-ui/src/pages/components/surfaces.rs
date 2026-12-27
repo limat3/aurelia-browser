@@ -513,7 +513,7 @@ impl Gallery {
                 toast_card(
                     p,
                     "Download complete",
-                    Some("Ardia.pdf".into()),
+                    Some("Aurelia.pdf".into()),
                     Some(Icon::ArrowDownCircle),
                     None,
                     vec![

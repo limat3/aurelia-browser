@@ -1560,9 +1560,6 @@ impl BrowserWindowView {
                         .page_engine_command(crate::host::PageEngineCommand::Toggle(tab));
                 }
             }
-            Command::ReportProblem => {
-                self.handle(crate::report::sheet::open_report(&window_id), window, cx)
-            }
             Command::JumpToSelection => {
                 if let Some(page) = active.as_ref().filter(|t| !t.url.is_empty()) {
                     ardia_telemetry::counts::count("jump_to_selection_runs");
@@ -1604,6 +1601,9 @@ impl BrowserWindowView {
             | Command::CopyLastFreeze
             | Command::VideoTour
             | Command::ReleaseNotes
+            | Command::ReportProblem
+            | Command::AureliaWebsite
+            | Command::ArdiaCredits
             | Command::TaskManager
             | Command::CaretBrowsing
             | Command::EmailPageLocation

@@ -8,7 +8,7 @@ fn linux_geometry_follows_gpui_bounds_and_visibility(cx: &mut gpui::TestAppConte
     let id = app.focused_window().expect("initial window");
     let handle = cx.update(|cx| {
         let handle =
-            crate::shell::open_placeholder(cx, &app, Some(id.clone()), "Ardia", None).unwrap();
+            crate::shell::open_placeholder(cx, &app, Some(id.clone()), "Aurelia", None).unwrap();
         app.register_gpui_window(id.clone(), handle);
         host_window::backend::observe(&app, &id, handle, cx);
         handle
@@ -34,7 +34,7 @@ fn linux_maximize_wakes_the_pump_and_a_plain_resize_does_not(cx: &mut gpui::Test
     let id = app.focused_window().expect("initial window");
     let handle = cx.update(|cx| {
         let handle =
-            crate::shell::open_placeholder(cx, &app, Some(id.clone()), "Ardia", None).unwrap();
+            crate::shell::open_placeholder(cx, &app, Some(id.clone()), "Aurelia", None).unwrap();
         app.register_gpui_window(id.clone(), handle);
         host_window::backend::observe(&app, &id, handle, cx);
         handle

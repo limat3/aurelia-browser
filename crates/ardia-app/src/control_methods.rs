@@ -13,8 +13,8 @@ pub const DEVTOOLS_ENDPOINT: &str = "control.devtoolsEndpoint";
 pub const DEVTOOLS_ENDPOINT_CALL: &str = "ac_cli_devtools_endpoint";
 pub const DEVTOOLS_REVOKE_CALL: &str = "ac_cli_token_revoke";
 pub const SERVER_OFF: &str = "The DevTools token connection isn't running.";
-pub const UNREADABLE: &str = "Ardia couldn't read the DevTools token.";
-pub const STALE: &str = "The DevTools token connection restarted while Ardia read it; ask again.";
+pub const UNREADABLE: &str = "Aurelia couldn't read the DevTools token.";
+pub const STALE: &str = "The DevTools token connection restarted while Aurelia read it; ask again.";
 pub const LEFT: &str = "The connection closed before the token was ready.";
 #[cfg(not(windows))]
 const MAX_TOKEN_FILE: u64 = 64 * 1024;
@@ -152,6 +152,8 @@ const AUTOMATION: &[(&str, Decision)] = &[
     ("toolTour", Decision::NeedsPerson),
     ("videoTour", Decision::Run),
     ("releaseNotes", Decision::Run),
+    ("aureliaWebsite", Decision::Run),
+    ("ardiaCredits", Decision::Run),
     ("showOnboarding", Decision::NeedsPerson),
     ("taskManager", Decision::Run),
     ("openExtension", Decision::NeedsArgument),
@@ -364,7 +366,7 @@ pub fn plan_run(state: &BrowserState, params: &Value) -> Result<RunPlan, Control
         {
             return Err(ControlError::new(
                 "bad_request",
-                format!("{command_id} doesn't work on a Little Ardia tab."),
+                format!("{command_id} doesn't work on a Little Aurelia tab."),
             ));
         }
         if let Some(window) = window
@@ -661,7 +663,7 @@ impl AppCoordinator {
         if restored.is_err() || (opened.is_empty() && still_listed) {
             return Err(ControlError::new(
                 "failed",
-                format!("Ardia didn't do that: {id} wasn't restored."),
+                format!("Aurelia didn't do that: {id} wasn't restored."),
             ));
         }
         Ok(json!({ "tabs": opened }))

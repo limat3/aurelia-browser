@@ -257,7 +257,7 @@ pub fn mark_downloaded(file: &Path, source: &str, referrer: Option<&str>, privat
             &*bundle,
             objectForInfoDictionaryKey: &*NSString::from_str("CFBundleName")
         ];
-        let name = name.unwrap_or_else(|| NSString::from_str("Ardia"));
+        let name = name.unwrap_or_else(|| NSString::from_str("Aurelia"));
         set("LSQuarantineAgentName", &name);
         set(
             "LSQuarantineType",

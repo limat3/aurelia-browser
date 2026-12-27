@@ -93,7 +93,7 @@ impl Folder {
         {
             return Err(Error::new(
                 ErrorKind::InvalidData,
-                "not a folder Ardia owns",
+                "not a folder Aurelia owns",
             ));
         }
         Ok(Folder { fd })

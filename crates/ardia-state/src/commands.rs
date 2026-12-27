@@ -116,6 +116,8 @@ string_enum!(Command {
     ToolTour = "toolTour",
     VideoTour = "videoTour",
     ReleaseNotes = "releaseNotes",
+    AureliaWebsite = "aureliaWebsite",
+    ArdiaCredits = "ardiaCredits",
     ShowOnboarding = "showOnboarding",
     TaskManager = "taskManager",
     OpenExtension = "openExtension",
@@ -409,12 +411,12 @@ pub const COMMANDS: &[CommandSpec] = &[
     spec(Command::NewIncognitoWindow, "New Incognito Window")
         .symbol("eyeglasses")
         .keys(&["⇧⌘N"]),
-    spec(Command::NewLittleArdia, "New Little Ardia Window").keys(&["⌥⌘N"]),
+    spec(Command::NewLittleArdia, "New Little Aurelia Window").keys(&["⌥⌘N"]),
     spec(
         Command::ToggleOpenLinksInLittleArdia,
         "Open Links from Other Apps in Main Window",
     ),
-    spec(Command::SearchWithLittleArdia, "Search with Little Ardia"),
+    spec(Command::SearchWithLittleArdia, "Search with Little Aurelia"),
     spec(Command::ReopenClosedTab, "Reopen Closed Tab")
         .symbol("arrow.uturn.backward")
         .keys(&["⇧⌘T"])
@@ -743,6 +745,8 @@ pub const COMMANDS: &[CommandSpec] = &[
     spec(Command::ToolTour, "Tool Tour"),
     spec(Command::VideoTour, "Video Tour"),
     spec(Command::ReleaseNotes, "Release Notes"),
+    spec(Command::AureliaWebsite, "Aurelia Business Solutions"),
+    spec(Command::ArdiaCredits, "Thanks to Ardia by Mantra Patel"),
     spec(Command::ShowOnboarding, "Show Onboarding"),
     spec(Command::TaskManager, "Task Manager"),
     spec(Command::OpenExtension, "Open Extension").page_in_little(),
@@ -787,8 +791,8 @@ pub const COMMANDS: &[CommandSpec] = &[
         .window_off(),
     spec(Command::ClosePeek, "Close Peek").window_off(),
     spec(Command::UndoClearTabs, "Undo Clear").window_off(),
-    spec(Command::Quit, "Quit Ardia").keys(&["⌘Q"]),
-    spec(Command::Hide, "Hide Ardia").keys(&["⌘H"]),
+    spec(Command::Quit, "Quit Aurelia").keys(&["⌘Q"]),
+    spec(Command::Hide, "Hide Aurelia").keys(&["⌘H"]),
     spec(Command::HideOthers, "Hide Others").keys(&["⌥⌘H"]),
     spec(Command::ShowAll, "Show All"),
     spec(Command::CloseWindow, "Close Window").keys(&["⇧⌘W"]),

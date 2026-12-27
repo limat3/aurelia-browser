@@ -49,7 +49,7 @@ pub use super::{MAX_BODY_BYTES, MAX_TITLE_BYTES, cut, shown_body};
 
 pub const APP_ID: &str = crate::shell::WINDOWS_APP_ID;
 
-const ACTIVATOR: GUID = GUID::from_u128(0xb4e95e49_a320_41ae_a1cf_5bfa4517fcd5);
+const ACTIVATOR: GUID = GUID::from_u128(0xc22d99b1_1a92_403d_898e_a2a9ba49154a);
 const GROUP: &HSTRING = h!("ardia");
 const MAX_ACTIVE: usize = 64;
 const ICON_LIFETIME: Duration = Duration::from_secs(24 * 3600);
@@ -151,7 +151,7 @@ fn ensure_shortcut(folder: &Path, executable: &Path) -> windows::core::Result<()
         if shortcut_identity(&primary).is_ok_and(|id| id == APP_ID) {
             return Ok(());
         }
-        folder.join("Ardia Notifications.lnk")
+        folder.join("Aurelia Notifications.lnk")
     } else {
         primary
     };
@@ -164,7 +164,7 @@ fn ensure_shortcut(folder: &Path, executable: &Path) -> windows::core::Result<()
 fn notifier() -> anyhow::Result<ToastNotifier> {
     let key = windows_registry::CURRENT_USER
         .create(format!(r"Software\Classes\AppUserModelId\{APP_ID}"))?;
-    key.set_string("DisplayName", "Ardia")?;
+    key.set_string("DisplayName", "Aurelia")?;
     key.set_string("CustomActivator", format!("{{{ACTIVATOR:?}}}"))?;
     ensure_shortcut(&programs_folder()?, &std::env::current_exe()?)?;
     Ok(ToastNotificationManager::CreateToastNotifierWithId(
@@ -978,7 +978,7 @@ mod tests {
             shortcut_identity(&primary).unwrap().to_string(),
             "Ardia.Other"
         );
-        let fallback = folder.path().join("Ardia Notifications.lnk");
+        let fallback = folder.path().join("Aurelia Notifications.lnk");
         assert_eq!(shortcut_identity(&fallback).unwrap().to_string(), APP_ID);
         std::fs::remove_file(&primary).unwrap();
         ensure_shortcut(folder.path(), &exe).unwrap();

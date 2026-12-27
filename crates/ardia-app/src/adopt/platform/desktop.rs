@@ -3,7 +3,7 @@ use std::path::PathBuf;
 
 pub(crate) fn cache_root(named: impl Fn(&str) -> Option<PathBuf>) -> Option<PathBuf> {
     if ardia_platform::OsKind::current().is_windows() {
-        Some(named("LOCALAPPDATA")?.join("Ardia GPUI").join("Cache"))
+        Some(named("LOCALAPPDATA")?.join("Aurelia GPUI").join("Cache"))
     } else {
         Some(
             named("XDG_CACHE_HOME")

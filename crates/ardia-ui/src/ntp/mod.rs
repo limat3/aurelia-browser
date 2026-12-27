@@ -79,8 +79,16 @@ pub fn mark_layer(color: ProfileColor, layer: MarkLayer) -> Arc<Image> {
     themed_mark_layer(color.spec().swatch, false, layer)
 }
 
-pub fn themed_mark_layer(accent: RgbaColor, dark: bool, layer: MarkLayer) -> Arc<Image> {
-    crate::winter_icon::themed_mark_layer_svg(accent, dark, layer.into())
+pub fn themed_mark_layer(_accent: RgbaColor, _dark: bool, layer: MarkLayer) -> Arc<Image> {
+    static LAYERS: OnceLock<[Arc<Image>; 2]> = OnceLock::new();
+    let [mark, empty] = LAYERS.get_or_init(|| {
+        [
+            include_bytes!("../../assets/new-tab-page-mark.svg").as_slice(),
+            br#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"></svg>"#.as_slice(),
+        ]
+        .map(|svg| Arc::new(Image::from_bytes(ImageFormat::Svg, svg.to_vec())))
+    });
+    Arc::clone(if layer == MarkLayer::Front { mark } else { empty })
 }
 
 pub fn mark_color(family: ThemeFamily, incognito: bool) -> ProfileColor {
@@ -567,9 +575,6 @@ mod tests {
                 assert!(image.bytes().starts_with(b"<svg "), "{color:?} {layer:?}");
             }
         }
-        let custom_light = themed_mark_layer(RgbaColor::hex(0x4E9F72), false, MarkLayer::Front);
-        let custom_dark = themed_mark_layer(RgbaColor::hex(0x4E9F72), true, MarkLayer::Front);
-        assert_ne!(custom_light.bytes(), custom_dark.bytes());
         assert!(!mark_image().bytes().is_empty());
     }
 

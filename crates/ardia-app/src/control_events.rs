@@ -2525,7 +2525,7 @@ pub(crate) mod tests {
             assert_eq!(
                 app.take_effects().contains(&ShellEffect::Quit),
                 !opens,
-                "{on}: Ardia quits only if the link opened nothing"
+                "{on}: Aurelia quits only if the link opened nothing"
             );
             let _ = std::fs::remove_dir_all(&data);
         }

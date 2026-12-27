@@ -1,6 +1,6 @@
 use std::path::{Path, PathBuf};
 
-pub const LINUX_FOLDER: &str = "Ardia Crash Reports";
+pub const LINUX_FOLDER: &str = "Aurelia Crash Reports";
 const WINDOWS_FOLDER: &str = "Crashpad";
 
 pub fn linux_database(
@@ -41,7 +41,7 @@ mod tests {
             Some("/home/me/.config/ardia/Crash Reports"),
             Some("/home/me/.config/ardia/Ardia Crash Reports"),
             Some("/scratch/Chromium"),
-            Some("Ardia Crash Reports"),
+            Some("Aurelia Crash Reports"),
             Some(""),
         ] {
             assert_eq!(linux(other), None, "{other:?}");

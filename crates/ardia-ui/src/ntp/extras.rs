@@ -568,7 +568,7 @@ fn postcard(
                     .child(
                         ArtworkButton::plate(
                             "ntp-postcard-card",
-                            "What's new in Ardia",
+                            "What's new in Aurelia",
                             corner,
                             &layer.p,
                         )

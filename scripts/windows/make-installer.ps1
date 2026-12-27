@@ -27,7 +27,7 @@ function Install-Compiler([string]$installed, [string]$scratch) {
   if ($run.ExitCode -ne 0) { throw "Inno Setup's installer exited with $($run.ExitCode)" }
 }
 
-if (-not (Test-Path -LiteralPath (Join-Path $Source "Ardia.exe") -PathType Leaf)) { throw "'$Source' has no Ardia.exe" }
+if (-not (Test-Path -LiteralPath (Join-Path $Source "Aurelia.exe") -PathType Leaf)) { throw "'$Source' has no Aurelia.exe" }
 if (-not (Test-Path -LiteralPath (Join-Path $Source "ArdiaApp.dll") -PathType Leaf)) { throw "'$Source' has no ArdiaApp.dll" }
 if (-not (Test-Path -LiteralPath (Join-Path $Source "chrome.dll") -PathType Leaf)) { throw "'$Source' has no chrome.dll: the installer ships the app assembled with the engine" }
 $sourceRoot = (Resolve-Path -LiteralPath $Source).Path
@@ -37,8 +37,8 @@ if ($problems.Count) { throw "'$Source' is not a shippable GPUI build: $($proble
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
 $outRoot = (Resolve-Path -LiteralPath $Out).Path
 if (-not $Version) { $Version = & (Join-Path $PSScriptRoot "project-version.ps1") }
-$icon = Join-Path $repository "scripts\windows\engine\inputs\Ardia.ico"
-$script = Join-Path $PSScriptRoot "installer\Ardia.iss"
+$icon = Join-Path $repository "scripts\windows\engine\inputs\Aurelia.ico"
+$script = Join-Path $PSScriptRoot "installer\Aurelia.iss"
 
 $scratch = Join-Path ([System.IO.Path]::GetTempPath()) ("ardia-installer-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Force -Path $scratch | Out-Null
@@ -64,10 +64,10 @@ try {
   $isccArgs += $script
   & $iscc @isccArgs
   if ($LASTEXITCODE -ne 0) { throw "ISCC exited with $LASTEXITCODE" }
-  $setup = Join-Path $outRoot "Ardia-Setup-$Cpu.exe"
+  $setup = Join-Path $outRoot "Aurelia-Setup-$Cpu.exe"
   if (-not (Test-Path -LiteralPath $setup -PathType Leaf)) { throw "ISCC wrote no $setup" }
   $size = [Math]::Round((Get-Item -LiteralPath $setup).Length / 1MB)
-  Write-Host "make-installer: Ardia $Version for $Cpu (GPUI) is $setup ($size MB)"
+  Write-Host "make-installer: Aurelia $Version for $Cpu (GPUI) is $setup ($size MB)"
 } finally {
   Remove-Item -LiteralPath $scratch -Recurse -Force -ErrorAction SilentlyContinue
 }

@@ -12,7 +12,7 @@ pub(crate) fn identity_mismatch(
     let indexed = indexed?;
     (running != Some(indexed)).then(|| {
         format!(
-            "the connected Ardia (build {}) isn't {} (build {indexed}), so patches built against it could corrupt the app",
+            "the connected Aurelia (build {}) isn't {} (build {indexed}), so patches built against it could corrupt the app",
             running.unwrap_or("unknown"),
             binary.display()
         )

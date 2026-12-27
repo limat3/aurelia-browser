@@ -27,7 +27,7 @@ use crate::primitives::text_input::{AcceptCompletion, Backspace, InputEvent, Tex
 use crate::scale::px;
 
 pub const WINDOW_ID: &str = "little-ardia-search";
-pub const WINDOW_TITLE: &str = "Search with Little Ardia";
+pub const WINDOW_TITLE: &str = "Search with Little Aurelia";
 pub const BAR_WIDTH: f32 = 640.0;
 pub const FIELD_HEIGHT: f32 = 52.0;
 pub use suggestion::ROW_HEIGHT;

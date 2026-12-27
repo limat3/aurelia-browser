@@ -217,7 +217,7 @@ pub fn unavailable_folder_error(info: Option<&FolderInfo>, computer: &str) -> St
     if info.is_some_and(|i| !i.exists) {
         return "The sync folder is missing. Reconnect its drive, wait for it to finish syncing, or recreate it to resume syncing.".to_owned();
     }
-    "The sync folder isn’t available. Check that it’s still there and that Ardia can open it."
+    "The sync folder isn’t available. Check that it’s still there and that Aurelia can open it."
         .to_owned()
 }
 
@@ -386,7 +386,7 @@ pub fn device_detail(device: &SyncedDevice, ago: impl Fn(Millis) -> String) -> S
     };
     let mut parts = vec![seen];
     if let Some(version) = device.version.as_ref().filter(|v| !v.is_empty()) {
-        parts.push(format!("Ardia {version}"));
+        parts.push(format!("Aurelia {version}"));
     }
     if let Some(os) = device.os.as_ref().filter(|v| !v.is_empty()) {
         parts.push(os.clone());
@@ -621,10 +621,10 @@ mod tests {
         );
         assert_eq!(
             FolderRecreateResult::Failed("Permission denied.".into())
-                .message("iCloud Drive › Ardia Sync", "Mac")
+                .message("iCloud Drive › Aurelia Sync", "Mac")
                 .as_deref(),
             Some(
-                "Couldn’t recreate the sync folder at iCloud Drive › Ardia Sync: Permission denied."
+                "Couldn’t recreate the sync folder at iCloud Drive › Aurelia Sync: Permission denied."
             )
         );
         assert_eq!(
@@ -660,7 +660,7 @@ mod tests {
         };
         assert_eq!(
             device_detail(&device, |_| "just now".into()),
-            "last synced just now · Ardia 0.3.0 · macOS 26.1"
+            "last synced just now · Aurelia 0.3.0 · macOS 26.1"
         );
     }
 }

@@ -1461,7 +1461,7 @@ mod tests {
         vec![
             PageRow {
                 url: "https://github.com/ardia-browser/ardia",
-                title: "Ardia on GitHub",
+                title: "Aurelia on GitHub",
                 favicon: None,
                 visits: 40,
                 last_visit: NOW - 1000,

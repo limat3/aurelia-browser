@@ -14,12 +14,12 @@ pub struct Schema {
 
 pub const CONNECTED_ACCOUNTS: Schema = Schema {
     name: "dev.ardia.linux.ConnectedAccount",
-    label: "Ardia Connected Accounts",
+    label: "Aurelia Connected Accounts",
 };
 
 pub const SYNC_KEY: Schema = Schema {
     name: "dev.ardia.linux.SyncKey",
-    label: "Ardia Sync Key",
+    label: "Aurelia Sync Key",
 };
 
 pub const ACCOUNT_ATTRIBUTE: &str = "account";
@@ -38,11 +38,11 @@ pub enum Failure {
 impl Failure {
     pub fn message(&self) -> String {
         match self {
-            Failure::NoService(_) => "No Secret Service is running, so Ardia can't keep secrets. Start GNOME Keyring, KWallet or another Secret Service, then try again.".into(),
+            Failure::NoService(_) => "No Secret Service is running, so Aurelia can't keep secrets. Start GNOME Keyring, KWallet or another Secret Service, then try again.".into(),
             Failure::Locked => "The keyring stayed locked. Unlock it, then try again.".into(),
-            Failure::TooLarge => "The keyring holds a secret too large for Ardia to read.".into(),
+            Failure::TooLarge => "The keyring holds a secret too large for Aurelia to read.".into(),
             Failure::Lost(detail) => {
-                format!("The keyring dropped Ardia's connection, so try again: {detail}")
+                format!("The keyring dropped Aurelia's connection, so try again: {detail}")
             }
             Failure::Failed(detail) => format!("The keyring refused: {detail}"),
         }
@@ -427,7 +427,7 @@ mod kwallet {
     use super::chromium::SafeStorage;
     use super::{Failure, MAX_SECRET_BYTES, run};
 
-    const APP_ID: &str = "Ardia";
+    const APP_ID: &str = "Aurelia";
     const DAEMONS: [(&str, &str); 2] = [
         ("org.kde.kwalletd6", "/modules/kwalletd6"),
         ("org.kde.kwalletd5", "/modules/kwalletd5"),
@@ -576,7 +576,7 @@ mod tests {
         })
         .unwrap();
         assert_eq!(found.0.get("account"), Some(&account));
-        assert_eq!(found.1, "Ardia Sync Key");
+        assert_eq!(found.1, "Aurelia Sync Key");
         assert_eq!(found.2.content_type(), oo7::ContentType::Text);
         assert_eq!(found.2.as_bytes(), b"0a0b");
         clear(&SYNC_KEY, &account).unwrap();
@@ -585,7 +585,7 @@ mod tests {
     #[test]
     fn a_chromium_keyring_item_is_found_by_its_application() {
         let application: &'static str = Box::leak(unique("ardia-test-app").into_boxed_str());
-        let product: &'static str = Box::leak(unique("Ardia Test").into_boxed_str());
+        let product: &'static str = Box::leak(unique("Aurelia Test").into_boxed_str());
         let storage = chromium::SafeStorage {
             application,
             product,
@@ -597,7 +597,7 @@ mod tests {
             let collection = service.default_collection().await.map_err(failure_of)?;
             collection
                 .create_item(
-                    "Ardia Test Safe Storage",
+                    "Aurelia Test Safe Storage",
                     &[
                         ("application", application),
                         ("xdg:schema", chromium::SCHEMA_V2),

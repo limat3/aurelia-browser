@@ -1,5 +1,5 @@
 $GpuiLayout = @{
-  Launcher = "Ardia.exe"
+  Launcher = "Aurelia.exe"
   Engine = "chrome.dll"
   EngineLauncher = "chrome.exe"
   AppLibrary = "ArdiaApp.dll"
@@ -10,7 +10,7 @@ $GpuiLayout = @{
   LegacyUiFolder = "ardia-ui"
   LegacyUiEntry = "ardia-ui\index.html"
   LegacyMigrator = "ardia-webui-migrate.exe"
-  AppUserModelId = "Ardia.Browser"
+  AppUserModelId = "Aurelia.Browser"
   Manifest = "ardia-gpui-files.txt"
 }
 
@@ -24,9 +24,9 @@ $GpuiOwnedFolders = @(
 )
 
 $GpuiKeptFiles = @(
-  "Ardia.exe",
+  "Aurelia.exe",
   "ArdiaApp.dll",
-  "Ardia.ico",
+  "Aurelia.ico",
   "Ardia.build.json",
   "ardia-update-verify.exe",
   "windows-update.pem",
@@ -45,7 +45,7 @@ $RetiredLegacyFiles = @(
   "ardia-webui-files.txt",
   "ardia-rnw-files.txt",
   "ArdiaApp.winrt.manifest",
-  "Ardia.pri",
+  "Aurelia.pri",
   "RestartAgent.exe",
   "concrt140_app.dll",
   "msvcp140_app.dll",
@@ -201,7 +201,7 @@ function Get-GpuiInstalledFiles {
     $GpuiLayout.Launcher,
     $GpuiLayout.AppLibrary,
     $GpuiLayout.Engine,
-    "Ardia.ico",
+    "Aurelia.ico",
     $GpuiLayout.BuildIdentity,
     $GpuiLayout.UpdateVerifier,
     $GpuiLayout.UpdateKey,

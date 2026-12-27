@@ -1,7 +1,7 @@
 #define Shell "gpui"
 #define ShellMarker "ArdiaApp.dll"
-#define LoginItemName "Ardia"
-#define RetiredLoginItemName "Ardia WebUI"
+#define LoginItemName "Aurelia"
+#define RetiredLoginItemName "Aurelia WebUI"
 #ifndef CompressionLevel
 #define CompressionLevel "lzma2/max"
 #endif
@@ -10,20 +10,20 @@
 #endif
 
 [Setup]
-AppId={{47A92F18-32B0-4548-A1EF-72C217FE1836}
-AppName=Ardia
+AppId={{455E6AB2-AE13-4A86-B802-B426816078C2}
+AppName=Aurelia
 AppVersion={#Version}
-AppVerName=Ardia {#Version}
-AppPublisher=Ardia
-AppPublisherURL=https://ardia.dev
-AppSupportURL=https://github.com/ardia-browser/ardia/issues
-DefaultDirName={localappdata}\Programs\Ardia
+AppVerName=Aurelia {#Version}
+AppPublisher=Aurelia Business Solutions
+AppPublisherURL=https://limat3.github.io/aurelia-business-solutions/
+AppSupportURL=https://github.com/limat3/aurelia-browser/issues
+DefaultDirName={localappdata}\Programs\Aurelia
 DisableDirPage=yes
 DisableProgramGroupPage=yes
 DisableReadyPage=yes
 PrivilegesRequired=lowest
 OutputDir={#Out}
-OutputBaseFilename=Ardia-Setup-{#Cpu}
+OutputBaseFilename=Aurelia-Setup-{#Cpu}
 Compression={#CompressionLevel}
 #ifndef NoLzmaThreads
 LZMANumBlockThreads=8
@@ -33,8 +33,8 @@ SolidCompression={#SolidCompressionMode}
 ArchitecturesAllowed={#Allowed}
 ArchitecturesInstallIn64BitMode={#Allowed}
 SetupIconFile={#Icon}
-UninstallDisplayIcon={app}\Ardia.ico
-UninstallDisplayName=Ardia
+UninstallDisplayIcon={app}\Aurelia.ico
+UninstallDisplayName=Aurelia
 WizardStyle=modern
 CloseApplications=yes
 RestartApplications=no
@@ -50,12 +50,12 @@ Source: "{#RetiredList}"; DestName: "retired-shell.txt"; Flags: dontcopy
 #ifdef KeptList
 Source: "{#KeptList}"; DestName: "kept-files.txt"; Flags: dontcopy
 #endif
-Source: "{#Source}\Ardia.exe"; Flags: dontcopy
+Source: "{#Source}\Aurelia.exe"; Flags: dontcopy
 Source: "{#Source}\ArdiaApp.dll"; Flags: dontcopy
 Source: "{#Source}\chrome_elf.dll"; Flags: dontcopy
 Source: "{#Source}\chrome.dll"; Flags: dontcopy
 Source: "{#Source}\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
-Source: "{#Icon}"; DestDir: "{app}"; DestName: "Ardia.ico"; Flags: ignoreversion
+Source: "{#Icon}"; DestDir: "{app}"; DestName: "Aurelia.ico"; Flags: ignoreversion
 #ifdef ShellManifest
 Source: "{#ShellManifest}"; DestDir: "{app}"; DestName: "ardia-{#Shell}-files.txt"; Flags: ignoreversion
 #endif
@@ -65,47 +65,47 @@ Type: files; Name: "{app}\debug.log"
 Type: dirifempty; Name: "{app}"
 
 [Registry]
-Root: HKCU; Subkey: "Software\Classes\ArdiaHTM"; ValueType: string; ValueName: ""; ValueData: "Ardia HTML Document"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\ArdiaHTM"; ValueType: string; ValueName: "AppUserModelId"; ValueData: "Ardia.Browser"
-Root: HKCU; Subkey: "Software\Classes\ArdiaHTM\Application"; ValueType: string; ValueName: "ApplicationName"; ValueData: "Ardia"
-Root: HKCU; Subkey: "Software\Classes\ArdiaHTM\Application"; ValueType: string; ValueName: "ApplicationIcon"; ValueData: "{app}\Ardia.exe,0"
-Root: HKCU; Subkey: "Software\Classes\ArdiaHTM\Application"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "Browse the web"
-Root: HKCU; Subkey: "Software\Classes\ArdiaHTM\Application"; ValueType: string; ValueName: "ApplicationCompany"; ValueData: "Ardia"
-Root: HKCU; Subkey: "Software\Classes\ArdiaHTM\Application"; ValueType: string; ValueName: "AppUserModelId"; ValueData: "Ardia.Browser"
-Root: HKCU; Subkey: "Software\Classes\ArdiaHTM\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\Ardia.exe,0"
-Root: HKCU; Subkey: "Software\Classes\ArdiaHTM\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\Ardia.exe"" --single-argument %1"
-Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Ardia"; ValueType: string; ValueName: ""; ValueData: "Ardia"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Ardia\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "Ardia"
-Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Ardia\Capabilities"; ValueType: string; ValueName: "ApplicationIcon"; ValueData: "{app}\Ardia.exe,0"
-Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Ardia\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "Browse the web"
-Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Ardia\Capabilities\FileAssociations"; ValueType: string; ValueName: ".htm"; ValueData: "ArdiaHTM"
-Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Ardia\Capabilities\FileAssociations"; ValueType: string; ValueName: ".html"; ValueData: "ArdiaHTM"
-Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Ardia\Capabilities\FileAssociations"; ValueType: string; ValueName: ".shtml"; ValueData: "ArdiaHTM"
-Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Ardia\Capabilities\FileAssociations"; ValueType: string; ValueName: ".svg"; ValueData: "ArdiaHTM"
-Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Ardia\Capabilities\FileAssociations"; ValueType: string; ValueName: ".webp"; ValueData: "ArdiaHTM"
-Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Ardia\Capabilities\FileAssociations"; ValueType: string; ValueName: ".xht"; ValueData: "ArdiaHTM"
-Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Ardia\Capabilities\FileAssociations"; ValueType: string; ValueName: ".xhtml"; ValueData: "ArdiaHTM"
-Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Ardia\Capabilities\StartMenu"; ValueType: string; ValueName: "StartMenuInternet"; ValueData: "Ardia"
-Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Ardia\Capabilities\URLAssociations"; ValueType: string; ValueName: "http"; ValueData: "ArdiaHTM"
-Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Ardia\Capabilities\URLAssociations"; ValueType: string; ValueName: "https"; ValueData: "ArdiaHTM"
-Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Ardia\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\Ardia.exe,0"
-Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Ardia\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\Ardia.exe"""
-Root: HKCU; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueName: "Ardia"; ValueData: "Software\Clients\StartMenuInternet\Ardia\Capabilities"; Flags: uninsdeletevalue
-Root: HKCU; Subkey: "Software\Classes\.htm\OpenWithProgids"; ValueType: string; ValueName: "ArdiaHTM"; ValueData: ""; Flags: uninsdeletevalue
-Root: HKCU; Subkey: "Software\Classes\.html\OpenWithProgids"; ValueType: string; ValueName: "ArdiaHTM"; ValueData: ""; Flags: uninsdeletevalue
-Root: HKCU; Subkey: "Software\Classes\.shtml\OpenWithProgids"; ValueType: string; ValueName: "ArdiaHTM"; ValueData: ""; Flags: uninsdeletevalue
-Root: HKCU; Subkey: "Software\Classes\.svg\OpenWithProgids"; ValueType: string; ValueName: "ArdiaHTM"; ValueData: ""; Flags: uninsdeletevalue
-Root: HKCU; Subkey: "Software\Classes\.webp\OpenWithProgids"; ValueType: string; ValueName: "ArdiaHTM"; ValueData: ""; Flags: uninsdeletevalue
-Root: HKCU; Subkey: "Software\Classes\.xht\OpenWithProgids"; ValueType: string; ValueName: "ArdiaHTM"; ValueData: ""; Flags: uninsdeletevalue
-Root: HKCU; Subkey: "Software\Classes\.xhtml\OpenWithProgids"; ValueType: string; ValueName: "ArdiaHTM"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\AurelHTM"; ValueType: string; ValueName: ""; ValueData: "Aurelia HTML Document"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\AurelHTM"; ValueType: string; ValueName: "AppUserModelId"; ValueData: "Aurelia.Browser"
+Root: HKCU; Subkey: "Software\Classes\AurelHTM\Application"; ValueType: string; ValueName: "ApplicationName"; ValueData: "Aurelia"
+Root: HKCU; Subkey: "Software\Classes\AurelHTM\Application"; ValueType: string; ValueName: "ApplicationIcon"; ValueData: "{app}\Aurelia.exe,0"
+Root: HKCU; Subkey: "Software\Classes\AurelHTM\Application"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "Browse the web"
+Root: HKCU; Subkey: "Software\Classes\AurelHTM\Application"; ValueType: string; ValueName: "ApplicationCompany"; ValueData: "Aurelia"
+Root: HKCU; Subkey: "Software\Classes\AurelHTM\Application"; ValueType: string; ValueName: "AppUserModelId"; ValueData: "Aurelia.Browser"
+Root: HKCU; Subkey: "Software\Classes\AurelHTM\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\Aurelia.exe,0"
+Root: HKCU; Subkey: "Software\Classes\AurelHTM\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\Aurelia.exe"" --single-argument %1"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Aurelia"; ValueType: string; ValueName: ""; ValueData: "Aurelia"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Aurelia\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "Aurelia"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Aurelia\Capabilities"; ValueType: string; ValueName: "ApplicationIcon"; ValueData: "{app}\Aurelia.exe,0"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Aurelia\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "Browse the web"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Aurelia\Capabilities\FileAssociations"; ValueType: string; ValueName: ".htm"; ValueData: "AurelHTM"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Aurelia\Capabilities\FileAssociations"; ValueType: string; ValueName: ".html"; ValueData: "AurelHTM"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Aurelia\Capabilities\FileAssociations"; ValueType: string; ValueName: ".shtml"; ValueData: "AurelHTM"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Aurelia\Capabilities\FileAssociations"; ValueType: string; ValueName: ".svg"; ValueData: "AurelHTM"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Aurelia\Capabilities\FileAssociations"; ValueType: string; ValueName: ".webp"; ValueData: "AurelHTM"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Aurelia\Capabilities\FileAssociations"; ValueType: string; ValueName: ".xht"; ValueData: "AurelHTM"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Aurelia\Capabilities\FileAssociations"; ValueType: string; ValueName: ".xhtml"; ValueData: "AurelHTM"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Aurelia\Capabilities\StartMenu"; ValueType: string; ValueName: "StartMenuInternet"; ValueData: "Aurelia"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Aurelia\Capabilities\URLAssociations"; ValueType: string; ValueName: "http"; ValueData: "AurelHTM"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Aurelia\Capabilities\URLAssociations"; ValueType: string; ValueName: "https"; ValueData: "AurelHTM"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Aurelia\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\Aurelia.exe,0"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Aurelia\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\Aurelia.exe"""
+Root: HKCU; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueName: "Aurelia"; ValueData: "Software\Clients\StartMenuInternet\Aurelia\Capabilities"; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\.htm\OpenWithProgids"; ValueType: string; ValueName: "AurelHTM"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\.html\OpenWithProgids"; ValueType: string; ValueName: "AurelHTM"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\.shtml\OpenWithProgids"; ValueType: string; ValueName: "AurelHTM"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\.svg\OpenWithProgids"; ValueType: string; ValueName: "AurelHTM"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\.webp\OpenWithProgids"; ValueType: string; ValueName: "AurelHTM"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\.xht\OpenWithProgids"; ValueType: string; ValueName: "AurelHTM"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\.xhtml\OpenWithProgids"; ValueType: string; ValueName: "AurelHTM"; ValueData: ""; Flags: uninsdeletevalue
 
 [Icons]
-Name: "{autoprograms}\Ardia"; Filename: "{app}\Ardia.exe"; IconFilename: "{app}\Ardia.ico"; AppUserModelID: "Ardia.Browser"
-Name: "{autodesktop}\Ardia"; Filename: "{app}\Ardia.exe"; IconFilename: "{app}\Ardia.ico"; AppUserModelID: "Ardia.Browser"; Tasks: desktopicon
+Name: "{autoprograms}\Aurelia"; Filename: "{app}\Aurelia.exe"; IconFilename: "{app}\Aurelia.ico"; AppUserModelID: "Aurelia.Browser"
+Name: "{autodesktop}\Aurelia"; Filename: "{app}\Aurelia.exe"; IconFilename: "{app}\Aurelia.ico"; AppUserModelID: "Aurelia.Browser"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\Ardia.exe"; Description: "Open Ardia"; Flags: nowait postinstall skipifsilent
-Filename: "{app}\Ardia.exe"; Flags: nowait skipifnotsilent; Check: RelaunchAsked
+Filename: "{app}\Aurelia.exe"; Description: "Open Aurelia"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\Aurelia.exe"; Flags: nowait skipifnotsilent; Check: RelaunchAsked
 
 [Code]
 function CreateFile(Name: String; Access, Share, Security, Disposition, Flags, Template: Cardinal): Cardinal;
@@ -161,7 +161,7 @@ end;
 
 function AppBlocksUpdate: Boolean;
 begin
-  Result := BlocksUpdate(ExpandConstant('{app}\Ardia.exe')) or BlocksUpdate(ExpandConstant('{app}\chrome.dll')) or BlocksUpdate(ExpandConstant('{app}\ArdiaApp.dll'));
+  Result := BlocksUpdate(ExpandConstant('{app}\Aurelia.exe')) or BlocksUpdate(ExpandConstant('{app}\chrome.dll')) or BlocksUpdate(ExpandConstant('{app}\ArdiaApp.dll'));
 end;
 
 function FolderBlocksUpdate(Folder: String): Boolean;
@@ -194,7 +194,7 @@ begin
     WizardForm.PreparingYesRadio.Checked := True;
     Exit;
   end;
-  Log('The programs using Ardia''s files allow replacing them, so none of them is closed');
+  Log('The programs using Aurelia''s files allow replacing them, so none of them is closed');
   WizardForm.PreparingNoRadio.Checked := True;
 end;
 
@@ -233,7 +233,7 @@ var
   I: Integer;
 begin
   Result := 0;
-  Names := ['Ardia.exe', 'ArdiaApp.dll', 'chrome_elf.dll', 'chrome.dll'];
+  Names := ['Aurelia.exe', 'ArdiaApp.dll', 'chrome_elf.dll', 'chrome.dll'];
   try
     for I := 0 to GetArrayLength(Names) - 1 do
     begin
@@ -253,7 +253,7 @@ begin
   end;
 end;
 
-function ArdiaRuns(Launcher: String): Boolean;
+function AureliaRuns(Launcher: String): Boolean;
 var
   Locator, Service, Found: Variant;
 begin
@@ -263,34 +263,34 @@ begin
     StringChangeEx(Launcher, '''', '\''', True);
     Locator := CreateOleObject('WbemScripting.SWbemLocator');
     Service := Locator.ConnectServer('.', 'root\CIMV2');
-    Found := Service.ExecQuery('SELECT ProcessId FROM Win32_Process WHERE ExecutablePath = ''' + Launcher + ''' AND NOT CommandLine LIKE ''%Ardia.exe" --type=[a-z]%'' AND NOT CommandLine LIKE ''%Ardia.exe --type=[a-z]%''');
+    Found := Service.ExecQuery('SELECT ProcessId FROM Win32_Process WHERE ExecutablePath = ''' + Launcher + ''' AND NOT CommandLine LIKE ''%Aurelia.exe" --type=[a-z]%'' AND NOT CommandLine LIKE ''%Aurelia.exe --type=[a-z]%''');
     Result := Found.Count > 0;
   except
-    Log('Whether Ardia still runs could not be checked: ' + GetExceptionMessage);
+    Log('Whether Aurelia still runs could not be checked: ' + GetExceptionMessage);
   end;
 end;
 
-procedure ReopenArdia;
+procedure ReopenAurelia;
 var
   Launcher: String;
   Code: Integer;
 begin
-  Launcher := ExpandConstant('{app}\Ardia.exe');
+  Launcher := ExpandConstant('{app}\Aurelia.exe');
   if GetSystemMetrics($2000) <> 0 then
-    Log('Windows is shutting down, so Ardia stays closed')
-  else if ArdiaRuns(Launcher) then
-    Log('Ardia still runs, so it is not opened again')
+    Log('Windows is shutting down, so Aurelia stays closed')
+  else if AureliaRuns(Launcher) then
+    Log('Aurelia still runs, so it is not opened again')
   else if Exec(Launcher, '', '', SW_SHOWNORMAL, ewNoWait, Code) then
-    Log('Ardia opens again on the version it had')
+    Log('Aurelia opens again on the version it had')
   else
-    Log('The installed Ardia did not reopen: ' + SysErrorMessage(Code));
+    Log('The installed Aurelia did not reopen: ' + SysErrorMessage(Code));
 end;
 
 procedure ReopenAfterBlock(Block: Integer);
 begin
   if not SaveStringToFile(ExpandConstant('{srcexe}') + '.blocked', IntToStr(Block), False) then
-    Log('The reason for the block could not be noted for Ardia');
-  ReopenArdia;
+    Log('The reason for the block could not be noted for Aurelia');
+  ReopenAurelia;
 end;
 
 function PrepareToInstall(var NeedsRestart: Boolean): String;
@@ -306,9 +306,9 @@ begin
   end;
   if RelaunchAsked and AppBlocksUpdate then
   begin
-    Log('Ardia was still running, or another program kept its files from being replaced, for 30 s, so the update stops without changing it');
-    Result := 'Ardia is still running, or another program is using its files, so this update was not installed. Quit Ardia and update again.';
-    ReopenArdia;
+    Log('Aurelia was still running, or another program kept its files from being replaced, for 30 s, so the update stops without changing it');
+    Result := 'Aurelia is still running, or another program is using its files, so this update was not installed. Quit Aurelia and update again.';
+    ReopenAurelia;
     Exit;
   end;
   Block := NewFilesBlock;
@@ -316,27 +316,27 @@ begin
   if Block < 0 then
     Result := 'Setup could not check the new files, so nothing was installed or changed. Make sure this PC has free disk space, then run this installer again.'
   else
-    Result := 'Windows would block this version of Ardia (Windows error ' + IntToStr(Block) + '), so nothing was installed or changed. Running this installer again will not help while the block is on. See ardia.dev/docs/windows-blocked';
+    Result := 'Windows would block this version of Aurelia (Windows error ' + IntToStr(Block) + '), so nothing was installed or changed. Running this installer again will not help while the block is on. See ardia.dev/docs/windows-blocked';
   if RelaunchAsked then ReopenAfterBlock(Block);
 end;
 
 const
   LoginItemsKey = 'Software\Microsoft\Windows\CurrentVersion\Run';
   LoginApprovalsKey = 'Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run';
-  PendingOwnParentKey = 'Software\Ardia';
-  PendingOwnKey = 'Software\Ardia\PendingOwnFiles';
+  PendingOwnParentKey = 'Software\Aurelia';
+  PendingOwnKey = 'Software\Aurelia\PendingOwnFiles';
 
 function PendingOwnValue: String;
 begin
   Result := Lowercase(ExpandConstant('{app}'));
 end;
 
-function LaunchesThisArdia(Command: String): Boolean;
+function LaunchesThisAurelia(Command: String): Boolean;
 var
   Exe, Rest, Next: String;
 begin
   Result := False;
-  Exe := ExpandConstant('{app}\Ardia.exe');
+  Exe := ExpandConstant('{app}\Aurelia.exe');
   Command := Trim(Command);
   if CompareText(Copy(Command, 1, Length(Exe) + 2), '"' + Exe + '"') = 0 then
     Rest := Copy(Command, Length(Exe) + 3, Length(Command))
@@ -350,18 +350,18 @@ begin
   Result := (Rest = '') or (CompareText(Rest, '--ardia-shell=webui') = 0) or (CompareText(Rest, '--ardia-shell=rnw') = 0);
 end;
 
-function LoginItemLaunchesThisArdia(Name: String): Boolean;
+function LoginItemLaunchesThisAurelia(Name: String): Boolean;
 var
   Command: String;
 begin
-  Result := RegQueryStringValue(HKCU, LoginItemsKey, Name, Command) and LaunchesThisArdia(Command);
+  Result := RegQueryStringValue(HKCU, LoginItemsKey, Name, Command) and LaunchesThisAurelia(Command);
 end;
 
 function WriteLoginItem(Name: String): Boolean;
 var
   Command, Wanted: String;
 begin
-  Wanted := '"' + ExpandConstant('{app}\Ardia.exe') + '"';
+  Wanted := '"' + ExpandConstant('{app}\Aurelia.exe') + '"';
   Result := RegQueryStringValue(HKCU, LoginItemsKey, Name, Command) and (Command = Wanted);
   if Result then Exit;
   Result := RegWriteStringValue(HKCU, LoginItemsKey, Name, Wanted);
@@ -425,14 +425,14 @@ var
   DestExisted: Boolean;
 begin
   DestExisted := RegValueExists(HKCU, LoginItemsKey, '{#LoginItemName}');
-  if LoginItemLaunchesThisArdia('{#RetiredLoginItemName}') then
+  if LoginItemLaunchesThisAurelia('{#RetiredLoginItemName}') then
   begin
-    if DestExisted and not LoginItemLaunchesThisArdia('{#LoginItemName}') then
+    if DestExisted and not LoginItemLaunchesThisAurelia('{#LoginItemName}') then
       WriteLoginItem('{#RetiredLoginItemName}')
     else
       MoveLoginItem(DestExisted);
   end
-  else if LoginItemLaunchesThisArdia('{#LoginItemName}') then
+  else if LoginItemLaunchesThisAurelia('{#LoginItemName}') then
     WriteLoginItem('{#LoginItemName}');
 end;
 
@@ -801,9 +801,9 @@ procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   if CurUninstallStep = usUninstall then
   begin
-    if LoginItemLaunchesThisArdia('{#LoginItemName}') then
+    if LoginItemLaunchesThisAurelia('{#LoginItemName}') then
       ForgetLoginItem('{#LoginItemName}');
-    if LoginItemLaunchesThisArdia('{#RetiredLoginItemName}') then
+    if LoginItemLaunchesThisAurelia('{#RetiredLoginItemName}') then
       ForgetLoginItem('{#RetiredLoginItemName}');
     RegDeleteValue(HKCU, PendingOwnKey, PendingOwnValue);
     RegDeleteKeyIfEmpty(HKCU, PendingOwnKey);

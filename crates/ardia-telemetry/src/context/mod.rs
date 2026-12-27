@@ -88,7 +88,7 @@ impl AppInfo {
         let mut out = Map::new();
         out.insert("$lib".into(), json!("ardia-telemetry"));
         out.insert("$lib_version".into(), json!("1"));
-        out.insert("$app_name".into(), json!("Ardia"));
+        out.insert("$app_name".into(), json!("Aurelia"));
         out.insert("$app_version".into(), json!(self.app_version));
         out.insert("$app_build".into(), json!(self.app_build));
         out.insert("$os".into(), json!(self.os));

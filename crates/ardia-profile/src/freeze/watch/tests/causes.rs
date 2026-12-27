@@ -13,7 +13,7 @@ fn found(names: &[&'static str]) -> Found {
         .enumerate()
         .map(|(index, name)| Frame {
             image: match *name {
-                "Ardia" => Image::Ardia,
+                "Aurelia" => Image::Ardia,
                 "Chromium" => Image::Chromium,
                 "other" => Image::Other,
                 _ => Image::System,
@@ -62,7 +62,7 @@ fn the_stacks_behind_most_unattributed_mac_freezes_each_name_their_cause() {
                 "-[NSSheetMoveHelper openSheet]",
                 "-[NSWindow(NSSheets) _orderFrontRelativeToWindow:]",
                 "-[NSSavePanel _reallyDoOrderWindow:]",
-                "Ardia",
+                "Aurelia",
             ],
             "sheet_slide",
         ),
@@ -115,7 +115,7 @@ fn a_leaf_names_its_wait_and_the_frames_above_our_code_name_its_cause() {
             &[
                 "__psynch_mutexwait",
                 "_pthread_mutex_firstfit_lock_wait",
-                "Ardia",
+                "Aurelia",
             ],
             WaitKind::Lock,
             "app_wait",
@@ -126,15 +126,15 @@ fn a_leaf_names_its_wait_and_the_frames_above_our_code_name_its_cause() {
             "engine_wait",
         ),
         (
-            &["__open", "dlopen_from", "Ardia"],
+            &["__open", "dlopen_from", "Aurelia"],
             WaitKind::File,
             "library_load",
         ),
-        (&["_platform_memmove", "Ardia"], WaitKind::Cpu, "app_code"),
-        (&["CFEqual", "Ardia"], WaitKind::Cpu, "system_other"),
-        (&["", "clock_gettime", "Ardia"], WaitKind::Cpu, "app_code"),
-        (&["__fcntl", "fcntl", "Ardia"], WaitKind::File, "app_wait"),
-        (&["Ardia", "mach_msg2_trap"], WaitKind::Cpu, "app_code"),
+        (&["_platform_memmove", "Aurelia"], WaitKind::Cpu, "app_code"),
+        (&["CFEqual", "Aurelia"], WaitKind::Cpu, "system_other"),
+        (&["", "clock_gettime", "Aurelia"], WaitKind::Cpu, "app_code"),
+        (&["__fcntl", "fcntl", "Aurelia"], WaitKind::File, "app_wait"),
+        (&["Aurelia", "mach_msg2_trap"], WaitKind::Cpu, "app_code"),
         (
             &["Chromium", "SLSGetNextEvent"],
             WaitKind::Cpu,
@@ -155,7 +155,7 @@ fn a_leaf_names_its_wait_and_the_frames_above_our_code_name_its_cause() {
 #[test]
 fn a_stack_nothing_can_name_claims_no_cause() {
     assert_eq!(found(&[]), Found::default());
-    assert_eq!(found(&["", "", "Ardia"]), Found::default());
+    assert_eq!(found(&["", "", "Aurelia"]), Found::default());
     assert_eq!(found(&["other", "Chromium"]), Found::default());
 }
 

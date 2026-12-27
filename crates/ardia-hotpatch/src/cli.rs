@@ -12,7 +12,7 @@ const USAGE: &str = "Usage:
   ardia-hotpatch watch --repo <dir> --binary <Ardia.app/Contents/MacOS/ardia> --socket <path>
                        --tokens <dev-tokens.json> --invocations <rustc-invocations.json>
                        --incremental <target/dev-hot/incremental> [--work-root <dir inside the socket's folder>] [--tokens-only]
-      Serve hot patches to a running dev Ardia: Tier 1 token edits and Tier 2 Rust edits in
+      Serve hot patches to a running dev Aurelia: Tier 1 token edits and Tier 2 Rust edits in
       crates/ardia-ui, crates/ardia-theme and crates/ardia-app. Keys: r rebuild and restart
       (exits 75), t show tokens, x reset tokens, q or Ctrl-C quit.
   ardia-hotpatch index <binary>

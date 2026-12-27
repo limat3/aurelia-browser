@@ -150,8 +150,8 @@ mod tests {
 
     fn notice(manager: Option<PackageManager>) -> UpdateNotice {
         UpdateNotice {
-            title: "Ardia 0.2.99 is available".to_owned(),
-            message: "You have Ardia 0.2.51.".to_owned(),
+            title: "Aurelia 0.2.99 is available".to_owned(),
+            message: "You have Aurelia 0.2.51.".to_owned(),
             release_page: kind::release_page("0.2.99"),
             manager,
         }
@@ -425,7 +425,7 @@ mod tests {
         assert_eq!(
             pending_downloaded(),
             Some(true),
-            "an installed update keeps the button lit until Ardia relaunches"
+            "an installed update keeps the button lit until Aurelia relaunches"
         );
         assert!(installed_awaiting_relaunch());
         channel_switched(UpdateChannel::Nightly);

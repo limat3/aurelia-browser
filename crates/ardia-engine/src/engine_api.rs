@@ -452,7 +452,7 @@ mod tests {
             "char" => "char".into(),
             "void" => "void".into(),
             "wchar_t" => "wchar".into(),
-            named if named.starts_with("Ardia") => named.into(),
+            named if named.starts_with("Aurelia") => named.into(),
             other => panic!("teach the signature test the C pointee {other}"),
         }
     }
@@ -508,7 +508,7 @@ mod tests {
         match last {
             "i8" | "u8" | "c_char" => "char".into(),
             "c_void" => "void".into(),
-            named if named.starts_with("Ardia") => named.into(),
+            named if named.starts_with("Aurelia") => named.into(),
             other => panic!("teach the signature test the Rust pointee {other}"),
         }
     }

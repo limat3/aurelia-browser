@@ -300,10 +300,15 @@ impl AppCoordinator {
             }
             Command::ReleaseNotes => self.open_release_notes(window),
             Command::ReportProblem => {
-                if crate::report::hub().is_some() {
-                    return self.for_ui(window, command, arg);
-                }
                 self.open_in_tab(REPORT_PROBLEM_URL)?;
+                ran
+            }
+            Command::AureliaWebsite => {
+                self.open_in_tab(crate::app_commands::COMPANY_SITE)?;
+                ran
+            }
+            Command::ArdiaCredits => {
+                self.open_in_tab(crate::app_commands::ORIGINAL_BROWSER)?;
                 ran
             }
             other => self.fallback_command(other, command, arg, window),

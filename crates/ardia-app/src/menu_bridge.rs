@@ -22,7 +22,7 @@ pub const IDC_OPEN_IN_PWA_WINDOW: i32 = 34055;
 pub const IDC_CARET_BROWSING_TOGGLE: i32 = 40260;
 
 pub const RELEASE_NOTES_URL: &str = "https://ardia.dev/release-notes";
-pub const REPORT_PROBLEM_URL: &str = "https://github.com/ardia-browser/ardia/issues/new";
+pub const REPORT_PROBLEM_URL: &str = "https://github.com/limat3/aurelia-browser/issues/new";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum BridgeCommand {
@@ -291,7 +291,7 @@ impl AppCoordinator {
     pub fn diagnostics(&self) -> String {
         let state = self.store().snapshot();
         format!(
-            "Ardia {}\nengine: {:?}\nwindows: {}\ntabs: {}\nprofiles: {}\n{}",
+            "Aurelia {}\nengine: {:?}\nwindows: {}\ntabs: {}\nprofiles: {}\n{}",
             crate::cli::current_app_version(),
             self.backend(),
             state.windows.len(),

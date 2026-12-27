@@ -226,7 +226,7 @@ fn a_hang_with_sampled_own_frames_gets_a_sig_signature_and_its_frames() {
     let expected = format!(
         "sig_{:08x}",
         fnv1a(
-            "main|Ardia@11223344-5566-7788-99aa-bbccddeeff00+100|Chromium Framework@0c0c0c0c-0c0c-0c0c-0c0c-0c0c0c0c0c0c+200|Ardia@11223344-5566-7788-99aa-bbccddeeff00+400"
+            "main|Aurelia@11223344-5566-7788-99aa-bbccddeeff00+100|Chromium Framework@0c0c0c0c-0c0c-0c0c-0c0c-0c0c0c0c0c0c+200|Aurelia@11223344-5566-7788-99aa-bbccddeeff00+400"
         )
     );
     assert_eq!(event["signature"], Value::String(expected));
@@ -235,7 +235,7 @@ fn a_hang_with_sampled_own_frames_gets_a_sig_signature_and_its_frames() {
     assert_eq!(
         event["freeze_images"],
         json!([
-            {"name": "Ardia", "uuid": "11223344-5566-7788-99aa-bbccddeeff00"},
+            {"name": "Aurelia", "uuid": "11223344-5566-7788-99aa-bbccddeeff00"},
             {"name": "Chromium Framework", "uuid": "0c0c0c0c-0c0c-0c0c-0c0c-0c0c0c0c0c0c"},
         ])
     );

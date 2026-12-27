@@ -60,7 +60,7 @@ pub(super) fn engine() -> Option<Arc<dyn BrowserEngine>> {
 
 pub(super) fn refused(refusal: &Refusal) -> anyhow::Error {
     crate::adopt::refuse_without_backup(refusal);
-    anyhow::anyhow!("Ardia didn't start because it couldn't back up its earlier data: {refusal}")
+    anyhow::anyhow!("Aurelia didn't start because it couldn't back up its earlier data: {refusal}")
 }
 
 pub(super) fn ask(
@@ -110,7 +110,7 @@ fn answered(answer: Answer, refusal: Refusal, cx: &mut gpui::App) {
         }
         Answer::ContinueWithoutBackup => {
             if let Err(problem) = go_on(cx) {
-                log::error!("Ardia couldn't start without a backup: {problem:#}");
+                log::error!("Aurelia couldn't start without a backup: {problem:#}");
                 super::request_quit();
             }
         }

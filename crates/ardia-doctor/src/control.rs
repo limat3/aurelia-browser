@@ -61,7 +61,7 @@ pub(super) fn probe(
         };
     }
     let result = &reply["result"];
-    if reply["id"] != 1 || result["app"] != "Ardia" {
+    if reply["id"] != 1 || result["app"] != "Aurelia" {
         return Status::InvalidReply;
     }
     match (
