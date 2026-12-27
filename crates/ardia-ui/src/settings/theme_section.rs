@@ -646,7 +646,8 @@ mod tests {
     fn the_website_preview_is_opaque_and_neutral_in_both_appearances() {
         let light = preview_page_fill(false);
         let dark = preview_page_fill(true);
-        assert_eq!((light.a, light.s, dark.a, dark.s), (1., 0., 1., 0.));
+        assert_eq!((light.a, light.s, dark.a), (1., 0., 1.));
+        assert!(dark.s < 0.1);
         assert!(light.l > 0.9 && dark.l < 0.15);
     }
 

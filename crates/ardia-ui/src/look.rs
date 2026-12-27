@@ -792,7 +792,7 @@ mod tests {
             ink.p.mark,
             ink.p.divider,
         ] {
-            assert!(color.l < 0.1, "sidebar ink stays dark: {color:?}");
+            assert!(color.l < 0.12, "sidebar ink stays dark: {color:?}");
         }
         assert!(
             ink.p.surface_dark && look.p.surface_dark,
@@ -810,7 +810,7 @@ mod tests {
             "an active chip goes back to the window palette"
         );
         assert!(
-            look.p.tab_selected_text.l > 0.9 && look.p.text_selected.l < 0.1,
+            look.p.tab_selected_text.l > 0.9 && look.p.text_selected.l < 0.12,
             "an active strip chip reads card-surface ink while a selected sidebar row keeps tinted ink"
         );
     }

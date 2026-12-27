@@ -983,7 +983,7 @@ mod tests {
     fn hiding_the_tab_menu_button_gives_its_room_back_to_the_tabs() {
         assert_eq!(new_tab_room(true), NEW_TAB_ROOM);
         assert_eq!(new_tab_room(false), ITEM_HEIGHT);
-        assert_eq!(strip_control_radius(OVERFLOW_BOX), 5.0);
+        assert_eq!(strip_control_radius(OVERFLOW_BOX), 4.0);
         let with_button = Measures {
             group_chip: &chip,
             folder_chip: &chip,

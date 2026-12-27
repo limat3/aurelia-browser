@@ -985,7 +985,7 @@ mod tests {
             "-psn_0_1",
         ]);
         let args = options.to_args();
-        assert_eq!(args[0], "Aurelia");
+        assert_eq!(args[0], "Ardia");
         assert!(args.contains(&"--user-data-dir=/tmp/scratch/Chromium".to_string()));
         assert!(args.contains(&"--use-mock-keychain".to_string()));
         assert!(args.contains(&"--mute-audio".to_string()));

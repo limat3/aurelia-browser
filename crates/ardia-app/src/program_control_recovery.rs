@@ -408,6 +408,10 @@ const WRITERS: &[(&str, &str)] = &[
         "ardia-app/src/config_settings/excluded.rs",
         "names cliControl only to refuse it from config.json",
     ),
+    (
+        "ardia-app/src/boot.rs",
+        "the light defaults a brand new data folder starts with",
+    ),
 ];
 
 fn sources(dir: &Path, out: &mut Vec<PathBuf>) {

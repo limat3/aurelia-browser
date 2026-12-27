@@ -267,11 +267,11 @@ fn a_narrow_pane_drops_its_favicon_for_the_speaker_whether_hovered_or_not(cx: &m
     super::tab_speaker::step(&browser, cx, crate::sidebar::tab_badge_motion::BADGE_MS);
     let speaker = selector("pane-mute", first.as_str());
     for (width, title_left, speaker_left) in [
-        (171., 6., None),
-        (172., 26., None),
-        (198., 28., Some(6.)),
-        (215., 28., Some(6.)),
-        (216., 48., Some(26.)),
+        (167., 6., None),
+        (168., 26., None),
+        (194., 28., Some(6.)),
+        (211., 28., Some(6.)),
+        (212., 48., Some(26.)),
     ] {
         hover(&browser, cx, point(px(1.), px(400.)));
         super::support::apply_settings(
@@ -328,7 +328,7 @@ fn press_first_pane(browser: &Browser, cx: &mut TestAppContext, panes: &[TabId])
 fn grouped_split_controls_ax_press_over_close(cx: &mut TestAppContext) {
     let (browser, panes) = grouped_split(cx, 2, 160., &["Outer", "Inner"]);
     let close = hover_close(&browser, cx, &panes[0]);
-    assert!(close.contains(&chip(&browser, cx, &panes[0]).center()));
+    assert!(chip(&browser, cx, &panes[0]).contains(&close.center()));
     press_first_pane(&browser, cx, &panes);
 }
 

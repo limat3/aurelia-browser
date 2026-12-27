@@ -599,7 +599,7 @@ mod tests {
         let warm = |color: RgbaColor| color.r > color.b;
         for dark in [true, false] {
             let theme = Theme::preset(ThemeFamily::Preset(ProfileColor::Plum), dark);
-            assert!(!warm(theme.roles.accent));
+            assert_eq!(warm(theme.roles.accent), dark, "gold on dark, navy on light");
             assert!(warm(theme.hue()));
             assert!(warm(theme.power_up_hue()));
             for state in [GlassState::Rest, GlassState::Lit, GlassState::Active] {

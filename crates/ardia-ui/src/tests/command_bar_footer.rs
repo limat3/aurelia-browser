@@ -98,6 +98,7 @@ fn the_command_bar_footer_is_evenly_inset_with_matching_controls(cx: &mut TestAp
 
 #[gpui::test]
 fn compact_new_tab_collapses_back_to_the_search_field(cx: &mut TestAppContext) {
+    cx.update(|cx| cx.set_reduce_motion(true));
     let browser = open(cx, "classic");
     let pinned = browser.new_tab(cx, "https://pinned.example");
     browser.set_pin(cx, &pinned, Some(ardia_state::model::TabPin::Row));
@@ -126,6 +127,7 @@ fn compact_new_tab_collapses_back_to_the_search_field(cx: &mut TestAppContext) {
     browser.patch(cx, SettingsPatch::new().set("commandBarShowPinned", false));
     assert_eq!(browser.drawn(cx, "command-panel"), field_only);
     assert!(browser.bounds(cx, "command-suggestions-viewport").is_none());
+    cx.update(|cx| cx.set_reduce_motion(false));
 }
 
 #[gpui::test]

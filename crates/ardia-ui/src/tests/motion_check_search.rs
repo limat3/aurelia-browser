@@ -850,6 +850,7 @@ fn wheel(browser: &Browser, cx: &mut TestAppContext, target: &'static str, delta
 
 #[gpui::test]
 fn short_command_bar_respects_wheel_scrolling_until_keys_or_resize(cx: &mut TestAppContext) {
+    cx.update(|cx| cx.set_reduce_motion(true));
     let browser = stage(cx, Opener::CentredBar);
     resize(&browser, cx, 800., 400.);
     browser.keys(cx, "cmd-l");
@@ -893,6 +894,7 @@ fn short_command_bar_respects_wheel_scrolling_until_keys_or_resize(cx: &mut Test
     assert_eq!(visible_row(&browser, cx, "suggestion-7"), last);
     browser.click_at(cx, last.center());
     assert_eq!(browser.active(), tab);
+    cx.update(|cx| cx.set_reduce_motion(false));
 }
 
 #[gpui::test]

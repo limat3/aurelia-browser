@@ -55,7 +55,7 @@ pub fn ghost_fill(c: &Chrome) -> Hsla {
     };
     let ink = theme.row_selected_text;
     let light_ink = ink.contrast_ratio(RgbaColor::BLACK) > ink.contrast_ratio(RgbaColor::WHITE);
-    let step = if light_ink {
+    let step = if light_ink && selected.luminance() < sidebar_color.luminance() {
         -GHOST_STEP_DEEPER
     } else {
         GHOST_STEP_LIGHTER

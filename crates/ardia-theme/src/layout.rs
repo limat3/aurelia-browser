@@ -294,7 +294,7 @@ pub mod sidebar {
     pub const ROW_CONTENT_LEFT: f32 = 9.0;
     pub const ROW_TRAILING: f32 = 6.0;
     pub const ROW_FAVICON: f32 = 16.0;
-    pub const ROW_TITLE_GAP: f32 = 5.0;
+    pub const ROW_TITLE_GAP: f32 = 7.0;
     pub const DIA_ROW_TITLE_GAP: f32 = 9.0;
     pub const ROW_SELECTED_HAIRLINE: f32 = 0.5;
     pub const GROUP_INDENT: f32 = 16.0;

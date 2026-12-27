@@ -4789,7 +4789,7 @@ pub fn pin_slot_overlay(c: &Chrome) -> Option<AnyElement> {
     let region_height = if lit {
         first_row_top + sidebar::pinned_tile_height()
     } else {
-        first_row_top - sidebar::row_gap()
+        first_row_top - PIN_ZONE_SLOP / 2.0
     };
     let tokens = row_look::tokens_of(c);
     let emit = c.emit.clone();

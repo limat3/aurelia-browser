@@ -387,7 +387,7 @@ pub(crate) fn selected_chip_lift(
 }
 
 fn floating_tab_border(p: &crate::look::Palette) -> Hsla {
-    p.tab_selected_border_bottom
+    p.divider
 }
 
 fn selected_shape_on(

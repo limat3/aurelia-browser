@@ -582,7 +582,7 @@ fn bundled_content_blocker_options_open_ardia_filter_lists_not_its_dashboard(
     assert_eq!(browser.state().tabs.len(), tabs_before);
     assert_eq!(
         settings.read_with(cx, |v, _| v.pane()).expect("open"),
-        Pane::General
+        Pane::Privacy
     );
     assert_eq!(
         settings

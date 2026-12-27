@@ -802,10 +802,10 @@ fn sidebar_text_size_slider_keys_and_menu_resize_the_sidebar_live(cx: &mut TestA
 
     let slider = s.bounds("slider:sidebarTextSize").expect("slider");
     s.click_at(point(slider.right() - px(8.), slider.center().y));
-    assert_eq!(shown(&mut s), (20, Some(20.into()), 52.0));
+    assert_eq!(shown(&mut s), (20, Some(20.into()), 49.0));
     let slider = s.bounds("slider:sidebarTextSize").expect("slider");
     s.click_at(point(slider.left() + px(8.), slider.center().y));
-    assert_eq!(shown(&mut s), (11, Some(11.into()), 29.0));
+    assert_eq!(shown(&mut s), (11, Some(11.into()), 27.0));
     assert!(s.has("sidebar-text-size-reset"));
 
     let ring_on_slider = |s: &mut Win<'_, SettingsWindowView>| {
@@ -828,7 +828,7 @@ fn sidebar_text_size_slider_keys_and_menu_resize_the_sidebar_live(cx: &mut TestA
     }
     assert_eq!(shown(&mut s), (13, Some("default".into()), 32.0));
     s.keys("end");
-    assert_eq!(shown(&mut s), (20, Some(20.into()), 52.0));
+    assert_eq!(shown(&mut s), (20, Some(20.into()), 49.0));
     s.keys("home");
     assert_eq!(s.cfg().sidebar_text_size.pt(), 11);
 
@@ -858,7 +858,7 @@ fn sidebar_text_size_slider_keys_and_menu_resize_the_sidebar_live(cx: &mut TestA
             ("20", "20 pt", false),
         ]
     );
-    assert_eq!(shown(&mut s), (15, Some("large".into()), 39.0));
+    assert_eq!(shown(&mut s), (15, Some("large".into()), 37.0));
     s.click("sidebar-text-size-reset");
     assert_eq!(shown(&mut s), (13, Some("default".into()), 32.0));
     assert_eq!(s.cfg().sidebar_text_size, SidebarTextSize::DEFAULT);

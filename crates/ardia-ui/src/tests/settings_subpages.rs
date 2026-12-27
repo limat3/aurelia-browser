@@ -1115,7 +1115,7 @@ fn export_bookmarks_reports_where_it_saved(cx: &mut TestAppContext) {
     let (host, handle) = settings(cx);
     host.reply_to_settings(
         "ExportBookmarks",
-        json!({"path": "/Users/me/Documents/Ardia Bookmarks.html"}),
+        json!({"path": "/Users/me/Documents/Aurelia Bookmarks.html"}),
     );
     click(cx, handle.into(), "settings-pane:Profiles");
     assert!(shown(cx, handle.into(), "button:profiles.exportBookmarks"));
@@ -1285,6 +1285,7 @@ fn settings_opened_on_an_unanswering_blocker_asks_it_again_once(cx: &mut TestApp
     let shared: Arc<dyn UiHost> = host.clone();
     let handle = super::support::settings_window(cx, shared);
     cx.run_until_parked();
+    click(cx, handle.into(), "settings-pane:Privacy");
     let refreshes = |host: &MockUiHost| {
         blocker_calls(host)
             .iter()
@@ -1695,7 +1696,7 @@ fn bundled_content_blocker_detail_options_open_filter_lists(cx: &mut TestAppCont
     assert_eq!(host.store().snapshot().tabs.len(), tabs_before);
     assert_eq!(
         handle.read_with(cx, |v, _| v.pane()).expect("open"),
-        Pane::General
+        Pane::Privacy
     );
     assert_eq!(detail(cx, handle), Some(Detail::FilterLists));
 }

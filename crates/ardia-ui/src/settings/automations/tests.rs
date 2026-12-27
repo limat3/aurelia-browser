@@ -44,6 +44,7 @@ fn settings(cx: &mut TestAppContext) -> (Arc<MockUiHost>, WindowHandle<SettingsW
         .expect("settings open")
         .downcast::<SettingsWindowView>()
         .expect("a settings window");
+    cx.simulate_window_resize(handle.into(), gpui::size(px(1000.), px(2400.)));
     cx.run_until_parked();
     handle
         .update(cx, |view, _, cx| view.select(Pane::Automations, cx))

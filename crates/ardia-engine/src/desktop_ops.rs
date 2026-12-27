@@ -47,7 +47,7 @@ fn windows_profile_directory(wire_name: &str) -> String {
         return "Default".to_owned();
     }
     const HEX: &[u8; 16] = b"0123456789abcdef";
-    let mut dir = String::from("Aurelia ");
+    let mut dir = String::from("Ardia ");
     for byte in wire_name.bytes() {
         if byte.is_ascii_lowercase() || byte.is_ascii_digit() || byte == b'-' {
             dir.push(byte as char);
@@ -1757,7 +1757,7 @@ mod tests {
                 &s.host,
                 "profile.op info",
                 json!({
-                    "name": "Aurelia _57ork",
+                    "name": "Ardia _57ork",
                     "path": r"C:\Users\Alice\Chromium\Ardia _57ork",
                     "offTheRecord": false,
                     "destroyed": false,
