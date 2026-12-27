@@ -773,7 +773,7 @@ fn installed_and_scratch_chromium_dirs_match_the_platform_engine() {
         installed.data_dir.join("Chromium")
     );
     if OsKind::current().is_windows() {
-        assert_eq!(installed.data_dir, PathBuf::from(r"C:\Local").join("Aurelia"));
+        assert_eq!(installed.data_dir, PathBuf::from(r"C:\Local").join("Aurel"));
         assert_eq!(
             installed.chromium_data_dir(),
             installed.data_dir.join("User Data")

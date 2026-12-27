@@ -4,7 +4,7 @@ use super::DownloadsQuestion;
 
 #[test]
 fn windows_claims_its_app_id_before_any_window_opens() {
-    assert_eq!(super::WINDOWS_APP_ID, "Ardia.Browser");
+    assert_eq!(super::WINDOWS_APP_ID, "Aurelia.Browser");
     let shell = include_str!("mod.rs");
     let (_, install) = shell.split_once("pub fn install(").expect("install");
     let (_, body) = install.split_once(") {").expect("the body");

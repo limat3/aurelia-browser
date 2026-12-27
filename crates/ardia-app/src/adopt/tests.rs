@@ -549,7 +549,7 @@ fn lock_owner_executable_and_test_hook_predicates() {
         assert_eq!(lock_owner(raw), expected, "{raw}");
     }
     for (path, expected) in [
-        ("/Applications/Ardia.app/Contents/MacOS/Ardia", true),
+        ("/Applications/Aurelia.app/Contents/MacOS/Aurelia", true),
         ("/tmp/x/Ardia.app/Contents/MacOS/ardia", true),
         ("/bin/sleep", false),
         ("/bin/zsh", false),

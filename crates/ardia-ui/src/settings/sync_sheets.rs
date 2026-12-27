@@ -2319,8 +2319,8 @@ mod tests {
             "Remove “Work” from Sync?"
         );
         let info = FolderInfo {
-            path: "/x/Ardia Sync".into(),
-            default_path: "/x/Ardia Sync".into(),
+            path: "/x/Aurelia Sync".into(),
+            default_path: "/x/Aurelia Sync".into(),
             ..FolderInfo::default()
         };
         assert!(no_icloud_on(Platform::Mac, Some(&info)));
@@ -2395,7 +2395,7 @@ mod tests {
             );
         }
         let mut info = FolderInfo {
-            path: "/Users/me/Library/Mobile Documents/com~apple~CloudDocs/Ardia Sync".into(),
+            path: "/Users/me/Library/Mobile Documents/com~apple~CloudDocs/Aurelia Sync".into(),
             ..FolderInfo::default()
         };
         assert_eq!(
@@ -2420,7 +2420,7 @@ mod tests {
             "End-to-end encrypted through a synced folder you choose."
         );
         let chosen = FolderInfo {
-            path: "/home/me/Dropbox/Ardia Sync".into(),
+            path: "/home/me/Dropbox/Aurelia Sync".into(),
             exists: true,
             ..FolderInfo::default()
         };
@@ -2509,7 +2509,7 @@ mod tests {
                 );
             }
             let chosen = FolderInfo {
-                path: "/home/me/Dropbox/Ardia Sync".into(),
+                path: "/home/me/Dropbox/Aurelia Sync".into(),
                 ..FolderInfo::default()
             };
             assert!(!needs_folder_on(platform, Some(&chosen)));
@@ -2523,7 +2523,7 @@ mod tests {
             }
         }
         let mac = FolderInfo {
-            path: "/Users/me/Library/Mobile Documents/com~apple~CloudDocs/Ardia Sync".into(),
+            path: "/Users/me/Library/Mobile Documents/com~apple~CloudDocs/Aurelia Sync".into(),
             ..FolderInfo::default()
         };
         assert!(!needs_folder_on(Platform::Mac, Some(&mac)));
@@ -2630,7 +2630,7 @@ mod tests {
                 .starts_with("Turn on iCloud Drive in System Settings")
         );
         let off = FolderInfo {
-            path: "/Users/me/Library/Mobile Documents/com~apple~CloudDocs/Ardia Sync".into(),
+            path: "/Users/me/Library/Mobile Documents/com~apple~CloudDocs/Aurelia Sync".into(),
             in_icloud: true,
             ..FolderInfo::default()
         };

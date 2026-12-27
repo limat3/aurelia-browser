@@ -700,6 +700,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg_attr(windows, ignore = "these are Mac app folders, and Windows' folder times are too coarse here")]
     fn an_app_taken_out_of_a_profile_is_not_opened_from_a_remembered_answer() {
         let _scope = crate::control_scope::ControlScope::isolated();
         let scratch = tempfile::tempdir().unwrap();

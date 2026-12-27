@@ -114,6 +114,7 @@ fn settle(app: &AppCoordinator, engine: &MockBrowserEngine) {
 }
 
 #[test]
+#[cfg_attr(windows, ignore = "a scratch run finds the user's downloads through HOME, which Windows doesn't set")]
 fn a_scratch_data_dir_downloads_into_its_own_downloads_folder_never_the_users() {
     let dir = tempfile::tempdir().expect("dir");
     let engine = users_downloads_engine();

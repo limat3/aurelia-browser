@@ -2286,7 +2286,8 @@ mod tests {
         );
     }
 
-    const SHOWN_AS_IS: [&str; 8] = [
+    const SHOWN_AS_IS: [&str; 9] = [
+        "Aurelia Business Solutions",
         "English",
         "简体中文",
         "AI",

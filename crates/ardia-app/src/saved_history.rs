@@ -235,7 +235,7 @@ mod tests {
     #[test]
     fn history_files_are_named_by_the_tab_id_in_hex() {
         let file = history_file(Path::new("/p"), &TabId::new("tab-ax"));
-        assert_eq!(file, Path::new("/p/Ardia Tab History/7461622D6178"));
+        assert_eq!(file, Path::new("/p/Aurelia Tab History/7461622D6178"));
     }
 
     #[test]

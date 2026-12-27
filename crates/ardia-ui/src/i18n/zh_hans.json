@@ -2528,5 +2528,13 @@
  "Windows couldn't check this update, so it blocked it (error {code}). Your current version still works. Check your connection and update again later.": "Windows 无法检查此更新，因此将其阻止（错误 {code}）。当前版本仍可使用。请检查网络连接，稍后再更新。",
  "Windows blocked this update because of its reputation (error {code}). Your current version still works. The details are in Windows Security > Protection history.": "Windows 因信誉问题阻止了此更新（错误 {code}）。当前版本仍可使用。详情请见“Windows 安全中心 > 保护历史记录”。",
  "Aurelia couldn't unpack this update, so nothing was changed. Your current version still works. Free some disk space, then update again.": "Aurelia 无法解压此更新，因此未做任何更改。当前版本仍可使用。请释放一些磁盘空间，然后重新更新。",
- "A policy on this PC blocked this update (error {code}). Your current version still works. On a work or school PC, ask your administrator.": "此电脑上的策略阻止了此更新（错误 {code}）。当前版本仍可使用。如果是工作或学校电脑，请联系管理员。"
+ "A policy on this PC blocked this update (error {code}). Your current version still works. On a work or school PC, ask your administrator.": "此电脑上的策略阻止了此更新（错误 {code}）。当前版本仍可使用。如果是工作或学校电脑，请联系管理员。",
+ "No tracking": "无跟踪",
+ "Aurelia has no usage stats, no crash reports and no ID for you.": "Aurelia 没有使用统计、没有崩溃报告，也不会为你分配标识符。",
+ "About Aurelia": "关于 Aurelia",
+ "The company behind this browser.": "此浏览器背后的公司。",
+ "Thanks to Ardia": "感谢 Ardia",
+ "Aurelia is built on Ardia, the open source browser by Mantra Patel.": "Aurelia 基于 Mantra Patel 的开源浏览器 Ardia 构建。",
+ "Licenses and other credits": "许可证与其他致谢",
+ "Chromium, Helium, uBlock Origin and more. Free to share and change under GPL 3.": "Chromium、Helium、uBlock Origin 等。可依据 GPL 3 自由分享和修改。"
 }

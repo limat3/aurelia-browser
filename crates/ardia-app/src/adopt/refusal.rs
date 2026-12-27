@@ -36,7 +36,7 @@ pub fn refuse_beside(pid: u32, background: bool) -> i32 {
 }
 
 pub const ENGINE_TITLE: &str = "Aurelia couldn't start";
-pub const ENGINE_DETAIL: &str = "Its browser engine is missing or doesn't match this version of Aurelia. Nothing was changed. Download Aurelia again from ardia.dev and install it over this copy.";
+pub const ENGINE_DETAIL: &str = "Its browser engine is missing or doesn't match this version of Aurelia. Nothing was changed. Download Aurelia again from github.com/limat3/aurelia-browser and install it over this copy.";
 pub const ENGINE_REFUSALS: &str = "gpui_refused_without_engine";
 
 pub fn refuse_without_engine(problem: &str, background: bool) -> i32 {

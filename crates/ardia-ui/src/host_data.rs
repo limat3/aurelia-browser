@@ -1157,7 +1157,7 @@ mod tests {
         assert_eq!(
             folder_label_on(
                 mac,
-                "/Users/me/Library/Mobile Documents/com~apple~CloudDocs/Ardia Sync",
+                "/Users/me/Library/Mobile Documents/com~apple~CloudDocs/Aurelia Sync",
                 Some("/Users/me")
             ),
             "iCloud Drive › Aurelia Sync"
@@ -1189,22 +1189,22 @@ mod tests {
         let home = Some("C:\\Users\\me");
         for (path, label) in [
             (
-                "C:\\Users\\me\\OneDrive\\Ardia Sync",
+                "C:\\Users\\me\\OneDrive\\Aurelia Sync",
                 "OneDrive › Aurelia Sync",
             ),
             (
-                "C:\\Users\\me\\OneDrive - Contoso\\Ardia Sync",
+                "C:\\Users\\me\\OneDrive - Contoso\\Aurelia Sync",
                 "OneDrive - Contoso › Aurelia Sync",
             ),
             ("C:\\Users\\me\\Dropbox\\Sync", "Dropbox › Sync"),
-            ("c:\\users\\ME\\Custom\\Ardia Sync", "~\\Custom\\Ardia Sync"),
+            ("c:\\users\\ME\\Custom\\Aurelia Sync", "~\\Custom\\Aurelia Sync"),
             (
-                "C:\\Users\\me\\iCloudDrive\\Ardia Sync",
+                "C:\\Users\\me\\iCloudDrive\\Aurelia Sync",
                 "iCloud Drive › Aurelia Sync",
             ),
-            ("G:\\My Drive\\Ardia Sync", "Google Drive › Aurelia Sync"),
-            ("D:\\Sync\\Ardia Sync", "D:\\Sync\\Ardia Sync"),
-            ("C:\\Users\\meg\\Ardia Sync", "C:\\Users\\meg\\Ardia Sync"),
+            ("G:\\My Drive\\Aurelia Sync", "Google Drive › Aurelia Sync"),
+            ("D:\\Sync\\Aurelia Sync", "D:\\Sync\\Aurelia Sync"),
+            ("C:\\Users\\meg\\Aurelia Sync", "C:\\Users\\meg\\Aurelia Sync"),
         ] {
             assert_eq!(folder_label_on(windows, path, home), label);
         }
