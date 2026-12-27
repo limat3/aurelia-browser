@@ -40,7 +40,6 @@ use serde_json::{Map, Value};
 use crate::host::{OnboardingSystem, OnboardingSystemChoice, UiHost, UtilityWindowKind};
 use crate::keybindings::{Dismiss, RunCommand, RunReservedCommand};
 use crate::look::{Look, ui_font};
-use crate::ntp::mark_image;
 use crate::primitives::a11y::Accessible;
 use crate::primitives::theme_bridge::traffic_light_origin;
 use crate::scale::px;

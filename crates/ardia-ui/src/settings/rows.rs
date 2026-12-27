@@ -19,6 +19,8 @@ pub enum Pane {
     Automations,
     Plugins,
     Shortcuts,
+    Privacy,
+    Performance,
     Advanced,
 }
 
@@ -423,7 +425,10 @@ impl Row {
 
 use Control::{Button, Cards as CardChoice, Checklist, Link, Note, Popup, Segmented, Toggle};
 use Custom as C;
-use Pane::{Advanced, Appearance, Automations, General, Plugins, Profiles, Shortcuts, Tabs};
+use Pane::{
+    Advanced, Appearance, Automations, General, Performance, Plugins, Privacy, Profiles, Shortcuts,
+    Tabs,
+};
 
 pub const CLI_PRIVATE_WINDOWS_LINE: &str = "A program can open a private window only it can see, which closes when it disconnects. It shares sign-ins with your other private windows.";
 
