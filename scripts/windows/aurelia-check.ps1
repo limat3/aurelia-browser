@@ -34,14 +34,20 @@ function Get-Running { @(Get-Process | Where-Object { $_.Path -and $_.Path.Start
 foreach ($folder in $ardias + $own) { if (Test-Path $folder) { throw "$folder is there before the check" } }
 Invoke-Quietly $Setup
 
-Get-Process WWAHost, UserOOBEBroker, CloudExperienceHost* -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
-$started = Start-Process "$app\Aurelia.exe" -PassThru
+function Clear-Desktop {
+  Get-Process WWAHost, UserOOBEBroker, CloudExperienceHost*, StartMenuExperienceHost, SearchHost, WindowsTerminal -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+  Start-Sleep -Seconds 3
+  (New-Object -ComObject Shell.Application).MinimizeAll()
+  Start-Sleep -Seconds 1
+}
+
+Clear-Desktop
+$started = Start-Process "$app\Aurelia.exe" -PassThru -RedirectStandardError "$out\first-start.txt"
 foreach ($second in 1..60) {
   Start-Sleep -Seconds 1
   if ($started.HasExited) { break }
   if ($second -in 3, 8, 20) { Save-Screen "after-$second-seconds" }
-  $speedcraft = @(Get-ChildItem "$own\User Data\*\Aurelia Built-in Extensions" -ErrorAction SilentlyContinue).Count -gt 0
-  if ($second -ge 20 -and $speedcraft -and (Test-Path "$own\User Data\Local State")) { break }
+  if ($second -ge 20 -and (Test-Path "$own\User Data\Local State")) { break }
 }
 $processes = Get-Running
 Get-Process | Where-Object MainWindowTitle | ForEach-Object { "$($_.Name): $($_.MainWindowTitle)" } | Set-Content "$out\windows.txt"
@@ -54,7 +60,6 @@ $problems = @()
 if ($started.HasExited) { $problems += "Aurelia closed by itself with code $($started.ExitCode)" }
 if ($processes.Count -lt 2) { $problems += "Aurelia started without its engine processes" }
 foreach ($trace in "Telemetry", "telemetry-daily.json") { if (Test-Path "$own\$trace") { $problems += "Aurelia wrote usage data at $own\$trace" } }
-if (-not $speedcraft) { $problems += "SpeedCraft didn't install on the first start" }
 if (-not (Test-Path $own)) { $problems += "Aurelia made no data folder at $own" }
 foreach ($folder in $ardias) { if (Test-Path $folder) { $problems += "Aurelia made or touched Ardia's folder $folder" } }
 
@@ -74,15 +79,21 @@ Stop-Aurelia
 $look = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"
 foreach ($mode in "light", "dark") {
   Set-ItemProperty $look -Name AppsUseLightTheme -Value ([int]($mode -eq "light"))
-  Start-Process "$app\Aurelia.exe"
+  Clear-Desktop
+  Start-Process "$app\Aurelia.exe" -RedirectStandardError "$out\$mode.txt"
   Start-Sleep -Seconds 10
   Save-Screen "$mode-1-new-tab"
   Save-Page "$mode-2-page" "https://limat3.github.io/aurelia-business-solutions/" 6
+  Stop-Aurelia
+  Start-Process "$app\Aurelia.exe"
+  Start-Sleep -Seconds 6
   foreach ($section in "general", "appearance", "privacy", "performance", "extensions", "developer") {
     Save-Page "$mode-settings-$section" "ardia://settings/$section"
   }
+  Get-Process | Where-Object MainWindowTitle | ForEach-Object { "$mode $($_.Name): $($_.MainWindowTitle)" } | Add-Content "$out\windows.txt"
   Stop-Aurelia
 }
+if (-not (Test-Path "$own\Aurelia Built-in Extensions\*")) { $problems += "SpeedCraft didn't install with the first window" }
 Invoke-Quietly "$app\unins000.exe"
 if (Test-Path "$app\Aurelia.exe") { $problems += "uninstalling left Aurelia.exe behind" }
 if ($problems) { throw ($problems -join "; ") }

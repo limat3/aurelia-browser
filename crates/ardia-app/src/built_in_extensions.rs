@@ -1,4 +1,4 @@
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use ardia_state::ProfileId;
 
@@ -7,12 +7,16 @@ use crate::coordinator::AppCoordinator;
 const SPEEDCRAFT: &str = "speedcraft";
 const INSTALLED_MARK: &str = "Aurelia Built-in Extensions";
 
-fn still_to_install(profile_dir: &Path) -> bool {
-    profile_dir.is_absolute() && !profile_dir.join(INSTALLED_MARK).exists()
+fn installed_mark(data_dir: &Path, profile_dir: &str) -> Option<PathBuf> {
+    let folder = Path::new(profile_dir).file_name()?;
+    Some(data_dir.join(INSTALLED_MARK).join(folder))
 }
 
-fn note_installed(profile_dir: &Path) -> std::io::Result<()> {
-    std::fs::write(profile_dir.join(INSTALLED_MARK), SPEEDCRAFT)
+fn note_installed(mark: &Path) -> std::io::Result<()> {
+    if let Some(folder) = mark.parent() {
+        std::fs::create_dir_all(folder)?;
+    }
+    std::fs::write(mark, SPEEDCRAFT)
 }
 
 impl AppCoordinator {
@@ -26,9 +30,14 @@ impl AppCoordinator {
         let (Some(engine), Some(dir)) = (self.engine(), self.service_profile_dir(profile)) else {
             return;
         };
-        if !still_to_install(Path::new(&dir)) {
+        let mark = self
+            .config
+            .data_dir
+            .as_deref()
+            .and_then(|data| installed_mark(data, &dir));
+        let Some(mark) = mark.filter(|mark| !mark.exists()) else {
             return;
-        }
+        };
         let me = self.weak();
         self.spawn(async move {
             let installed = ardia_engine::Services::new(engine.as_ref(), &dir)
@@ -39,7 +48,7 @@ impl AppCoordinator {
                 log::warn!("SpeedCraft didn't install, so the next start tries again: {problem}");
                 return;
             }
-            if let Err(problem) = note_installed(Path::new(&dir)) {
+            if let Err(problem) = note_installed(&mark) {
                 log::warn!("couldn't note that SpeedCraft is installed: {problem}");
             }
             if let Some(me) = me.upgrade() {
@@ -55,10 +64,20 @@ mod tests {
 
     #[test]
     fn a_profile_gets_the_built_in_extension_once_so_removing_it_sticks() {
-        let profile = tempfile::tempdir().expect("a folder");
-        assert!(still_to_install(profile.path()));
-        note_installed(profile.path()).expect("a mark");
-        assert!(!still_to_install(profile.path()));
-        assert!(!still_to_install(Path::new("Default")));
+        let data = tempfile::tempdir().expect("a folder");
+        let named = installed_mark(data.path(), "Default").expect("a mark");
+        assert!(!named.exists());
+        note_installed(&named).expect("a mark");
+        let whole = data.path().join("User Data").join("Default");
+        assert_eq!(
+            installed_mark(data.path(), &whole.to_string_lossy()),
+            Some(named.clone())
+        );
+        assert!(named.exists());
+        assert!(
+            !installed_mark(data.path(), "Profile 2")
+                .expect("a mark")
+                .exists()
+        );
     }
 }
