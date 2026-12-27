@@ -1929,6 +1929,7 @@ impl AppCoordinator {
                 }
                 self.note_recovered_stale_profile(&wanted);
                 self.content_blocker_profile_loaded(profile, id);
+                self.install_built_in_extensions(profile);
                 self.watch_chromium_groups(profile);
                 self.note_profile_loaded(profile);
                 self.note_profile_reloaded(profile);

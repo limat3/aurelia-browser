@@ -29,6 +29,28 @@ function Save-Screen([string]$name) {
   }
 }
 
+Add-Type @'
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+public static class OpenWindows {
+  delegate bool Each(IntPtr window, IntPtr extra);
+  [DllImport("user32.dll")] static extern bool EnumWindows(Each each, IntPtr extra);
+  [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr window);
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr window, StringBuilder text, int size);
+  public static List<string> Titles() {
+    var titles = new List<string>();
+    EnumWindows((window, extra) => {
+      var text = new StringBuilder(256);
+      if (IsWindowVisible(window) && GetWindowText(window, text, 256) > 0) titles.Add(text.ToString());
+      return true;
+    }, IntPtr.Zero);
+    return titles;
+  }
+}
+'@
+
 function Get-Running { @(Get-Process | Where-Object { $_.Path -and $_.Path.StartsWith("$app\") }) }
 
 foreach ($folder in $ardias + $own) { if (Test-Path $folder) { throw "$folder is there before the check" } }
@@ -69,9 +91,11 @@ function Stop-Aurelia {
 }
 
 function Save-Page([string]$name, [string]$address, [int]$wait = 3) {
-  Start-Process "$app\Aurelia.exe" -ArgumentList $address
+  $asked = Start-Process "$app\Aurelia.exe" -ArgumentList $address -PassThru -RedirectStandardOutput "$out\asked.tmp" -RedirectStandardError "$out\asked-errors.tmp"
   Start-Sleep -Seconds $wait
   Save-Screen $name
+  $answer = (Get-Content "$out\asked.tmp", "$out\asked-errors.tmp" -ErrorAction SilentlyContinue) -join " "
+  "$name | exited: $($asked.HasExited) | $answer | front to back: $([OpenWindows]::Titles() -join ' / ')" | Add-Content "$out\links.txt"
 }
 
 Stop-Aurelia
@@ -85,7 +109,7 @@ foreach ($mode in "light", "dark") {
   Save-Screen "$mode-1-new-tab"
   Save-Page "$mode-2-page" "https://limat3.github.io/aurelia-business-solutions/" 6
   Stop-Aurelia
-  Start-Process "$app\Aurelia.exe"
+  Start-Process "$app\Aurelia.exe" -RedirectStandardError "$out\$mode-settings.txt"
   Start-Sleep -Seconds 6
   foreach ($section in "general", "appearance", "privacy", "performance", "extensions", "developer") {
     Save-Page "$mode-settings-$section" "ardia://settings/$section"

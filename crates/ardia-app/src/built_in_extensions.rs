@@ -25,6 +25,7 @@ impl AppCoordinator {
             return;
         }
         let Some(source) = crate::content_blocker::bundled(SPEEDCRAFT) else {
+            log::warn!("SpeedCraft isn't in this copy of Aurelia, so it can't install");
             return;
         };
         let (Some(engine), Some(dir)) = (self.engine(), self.service_profile_dir(profile)) else {
