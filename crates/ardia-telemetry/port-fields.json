@@ -1,5 +1,11 @@
 {
   "not_applicable": {
+    "split_view_opened": "Aurelia removed the usage reporting that counted this, so nothing records it or sends it anywhere.",
+    "usage_counts.full_screens_entered": "Aurelia removed the usage reporting that counted this, so nothing records it or sends it anywhere.",
+    "usage_counts.tabs_opened": "Aurelia removed the usage reporting that counted this, so nothing records it or sends it anywhere.",
+    "usage_counts.theme_presets_edited": "Aurelia removed the usage reporting that counted this, so nothing records it or sends it anywhere.",
+    "usage_counts.theme_presets_reset": "Aurelia removed the usage reporting that counted this, so nothing records it or sends it anywhere.",
+    "usage_counts.windows_opened": "Aurelia removed the usage reporting that counted this, so nothing records it or sends it anywhere.",
     "$exception.crash_js_fatal": "Marks a crash that began as a fatal Hermes JS error. GPUI runs no JS engine for its UI.",
     "$exception.error_code": "The old app copied a JS error's own code property and left the field out when there was none. GPUI's exceptions are Rust errors and panics, which carry no such code, so it is always absent, as it was for code-less JS errors.",
     "app_freeze.gc_count": "Hermes JS heap and garbage collection during a freeze. GPUI runs no JS engine for its UI.",
@@ -369,7 +375,6 @@
     "usage_counts.dropped_crx_refused": ".crx files dropped on a window that Ardia refused before installing: not a regular file, over 1 GB, or not copied",
     "usage_counts.dropped_crx_staging_reclaimed": "Leftover copies of dropped .crx files removed at launch, left by a quit before their install finished",
     "usage_counts.element_picks_not_unique": "Hide Element picks turned down because no hiding rule could find only the picked element (nothing was hidden)",
-    "usage_counts.engine_host_input_rejected": "Linux and Windows only: engine messages dropped unread because they were over the size limit, malformed, or named a tab with another window or profile; and app answers held back before they reached the engine because they answered a quit or download confirmation the engine had already ended, or a quit without naming its attempt",
     "usage_counts.engine_page_activations": "Times a page, a DevTools client or the ardia command asked the engine to bring a tab forward and the app switched to that tab and its window",
     "usage_counts.engine_unsupported_ops": "Linux and Windows only: DesktopEngine operations that encountered EngineError::Unsupported because the host runs API v1 or did not implement the requested op, including silent fallbacks, with zero URLs or PII",
     "usage_counts.extension_tab_activations": "Linux only: times an extension brought a tab to the front (chrome.tabs.update with active or highlighted, chrome.tabs.highlight) and Ardia switched to it, without raising its window",
