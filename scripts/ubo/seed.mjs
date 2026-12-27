@@ -91,6 +91,10 @@ export function envProblems(env) {
   ];
 }
 
+export function shipsWithPackage(list) {
+  return [list?.contentURL ?? []].flat().some((url) => !/^https?:/.test(url));
+}
+
 export function seedProblems(storage, assets, keys) {
   const problems = [];
   if (typeof storage.version !== "string" || !storage.version) problems.push("no version");
@@ -106,7 +110,7 @@ export function seedProblems(storage, assets, keys) {
     const missing = [...wanted].filter((key) => !selected.includes(key));
     if (extra.length) problems.push(`selects lists beyond the defaults: ${extra.join(", ")}`);
     if (missing.length) problems.push(`misses default lists: ${missing.join(", ")}`);
-    const uncompiled = selected.filter((key) => key !== "user-filters" && typeof storage[`cache/compiled/${key}`] !== "string");
+    const uncompiled = selected.filter((key) => shipsWithPackage(assets[key]) && typeof storage[`cache/compiled/${key}`] !== "string");
     if (uncompiled.length) problems.push(`never compiled ${uncompiled.join(", ")} (no packaged copy?)`);
   }
   return problems;

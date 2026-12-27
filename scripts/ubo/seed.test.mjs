@@ -12,8 +12,8 @@ const UBO = readFileSync(UBO_SCRIPT, "utf8");
 const START = "const x = 1;\n\nµb.isReadyPromise = (async function start() {\n    try {\n        await µb.restoreAdminSettings();\n    } catch (ex) {}\n})();\n";
 const ASSETS = {
   "assets.json": { content: "internal" },
-  "ublock-filters": { content: "filters" },
-  easylist: { content: "filters" },
+  "ublock-filters": { content: "filters", contentURL: ["https://lists.test/filters.txt", "assets/ublock/filters.txt"] },
+  easylist: { content: "filters", contentURL: "assets/thirdparties/easylist.txt" },
   "DEU-0": { content: "filters", off: true, lang: "de" },
   "public_suffix_list.dat": { content: "internal" },
 };
@@ -155,6 +155,8 @@ test("a seed must hold a saved engine compiled from every default list and no ot
   assert.deepEqual(validate(storage({ selectedFilterLists: ["user-filters", "ublock-filters", "easylist", "DEU-0"], "cache/compiled/DEU-0": "x" })), ["selects lists beyond the defaults: DEU-0"]);
   assert.deepEqual(validate(storage({ selectedFilterLists: ["user-filters", "easylist"] })), ["misses default lists: ublock-filters"]);
   assert.deepEqual(validate(storage({ "cache/compiled/ublock-filters": undefined })), ["never compiled ublock-filters (no packaged copy?)"]);
+  const online = { ...ASSETS, "ublock-annoyances": { content: "filters", contentURL: "https://lists.test/annoyances.txt" } };
+  assert.deepEqual(seedProblems(storage({ selectedFilterLists: ["user-filters", "ublock-filters", "easylist", "ublock-annoyances"] }), online, SELFIE_KEYS), []);
   assert.deepEqual(validate(storage({ assetCacheRegistry: "UOSC_1 selfie/staticArdia2Main" })), [`the asset cache registry doesn't list ${SELFIE_KEYS.slice(1).join(", ")}, so uBlock Origin would ignore it`]);
   assert.deepEqual(validate({}), ["no version", ...SELFIE_KEYS.map((key) => `no ${key}`), "no selectedFilterLists"]);
 });
