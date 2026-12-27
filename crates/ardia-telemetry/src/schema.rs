@@ -236,10 +236,10 @@ mod tests {
     #[test]
     fn zero_filling_keeps_counted_values_and_skips_unmeasured_fields() {
         let mut usage = Map::new();
-        usage.insert("tabs_opened".into(), json!(3));
+        usage.insert("downloads_started".into(), json!(3));
         fill_zeros("usage_counts", &mut usage);
-        assert_eq!(usage["tabs_opened"], json!(3));
-        assert_eq!(usage["windows_opened"], json!(0));
+        assert_eq!(usage["downloads_started"], json!(3));
+        assert_eq!(usage["downloads_finished"], json!(0));
         for key in &PORT.not_yet {
             if let Some(field) = key.strip_prefix("usage_counts.") {
                 assert!(!usage.contains_key(field), "{field} is not measured yet");

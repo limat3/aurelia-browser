@@ -1097,7 +1097,11 @@ fn sidebar_ink_opacity(ink: RgbaColor, backdrops: &[RgbaColor], target: f32) -> 
         return ink;
     }
     if contrast(1.) <= target {
-        return ink.opaque();
+        return if ink.is_light() {
+            RgbaColor::WHITE
+        } else {
+            RgbaColor::BLACK
+        };
     }
     let (mut low, mut high) = (ink.a, 1.);
     for _ in 0..8 {

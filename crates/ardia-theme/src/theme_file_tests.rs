@@ -141,7 +141,7 @@ fn the_base_palette_takes_the_file_roles_and_counts_a_revision() {
 fn plugin_pages_get_the_old_css_tokens() {
     let css = plugin_page_css(&tokens::DARK);
     assert!(css.starts_with(":root {\n  color-scheme: dark;\n"));
-    assert!(css.contains("  --ardia-text-primary: #FFFFFF;\n"));
+    assert!(css.contains("  --ardia-text-primary: #ECECEF;\n"));
     assert!(css.contains("  --ardia-background: #12121280;\n"));
     assert!(css.contains("  --ardia-tab-selected-shadow-radius: 15;\n"));
     assert!(!css.contains("--ardia-tab-selected-border:"));

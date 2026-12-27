@@ -160,7 +160,7 @@ fn sharing_off_sends_nothing_and_keeps_only_the_local_copy() {
     sharing_doc(dir.path(), false);
     let poster = Capture::new(200);
     start(dir.path(), poster.clone());
-    counts::count("tabs_opened");
+    counts::count("downloads_started");
     perf::sample("gpui_frame", 12.0);
     ardia_telemetry::capture("translate_used", Map::new());
     ardia_telemetry::hourly();
@@ -187,11 +187,11 @@ fn nothing_counted_while_off_is_sent_once_sharing_turns_on() {
     sharing_doc(dir.path(), false);
     let poster = Capture::new(200);
     start(dir.path(), poster.clone());
-    counts::count("tabs_opened");
+    counts::count("downloads_started");
     counts::add("cli_pill_dismissals", 3);
     perf::sample("gpui_frame", 40.0);
     ardia_telemetry::set_sharing(true, SharingSource::Settings, None);
-    counts::count("windows_opened");
+    counts::count("downloads_finished");
     ardia_telemetry::hourly();
     assert!(flush_until_sent(
         &poster,
@@ -205,8 +205,8 @@ fn nothing_counted_while_off_is_sent_once_sharing_turns_on() {
         .find(|(n, _)| n == "usage_counts")
         .expect("usage")
         .1;
-    assert_eq!(usage.get("windows_opened"), Some(&json!(1)));
-    assert_eq!(usage.get("tabs_opened"), Some(&json!(0)));
+    assert_eq!(usage.get("downloads_finished"), Some(&json!(1)));
+    assert_eq!(usage.get("downloads_started"), Some(&json!(0)));
     assert_eq!(usage.get("cli_pill_dismissals"), Some(&json!(0)));
     assert!(!names.contains(&"perf_journeys"));
     stop();
@@ -221,7 +221,7 @@ fn turning_sharing_off_and_on_again_drops_what_was_counted_before() {
     start(dir.path(), poster.clone());
     let old = ardia_telemetry::consent_now();
     assert!(old.is_some());
-    counts::count("tabs_opened");
+    counts::count("downloads_started");
     ardia_telemetry::capture("translate_used", Map::new());
     ardia_telemetry::set_sharing(false, SharingSource::Settings, None);
     let client = ardia_telemetry::client().expect("client");
@@ -232,14 +232,14 @@ fn turning_sharing_off_and_on_again_drops_what_was_counted_before() {
     assert_eq!(queue["events"].as_array().map(Vec::len), Some(0));
     ardia_telemetry::set_sharing(true, SharingSource::Settings, None);
     assert_ne!(ardia_telemetry::consent_now(), old);
-    counts::add_for(old.as_ref(), "windows_opened", 1);
+    counts::add_for(old.as_ref(), "downloads_finished", 1);
     client.capture(
         "translate_used",
         &Map::new(),
         old.as_ref(),
         CaptureOptions::default(),
     );
-    counts::count("full_screens_entered");
+    counts::count("downloads_failed");
     ardia_telemetry::hourly();
     assert!(flush_until_sent(&poster, &["usage_counts"]));
     let events = poster.events();
@@ -250,9 +250,9 @@ fn turning_sharing_off_and_on_again_drops_what_was_counted_before() {
         .find(|(n, _)| n == "usage_counts")
         .expect("usage")
         .1;
-    assert_eq!(usage.get("full_screens_entered"), Some(&json!(1)));
-    assert_eq!(usage.get("tabs_opened"), Some(&json!(0)));
-    assert_eq!(usage.get("windows_opened"), Some(&json!(0)));
+    assert_eq!(usage.get("downloads_failed"), Some(&json!(1)));
+    assert_eq!(usage.get("downloads_started"), Some(&json!(0)));
+    assert_eq!(usage.get("downloads_finished"), Some(&json!(0)));
     stop();
 }
 

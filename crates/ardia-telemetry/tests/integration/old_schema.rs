@@ -286,7 +286,7 @@ fn a_full_usage_snapshot_carries_every_old_key_the_port_measures() {
         continuing: false,
         launch_props: Map::new(),
     });
-    counts::count("tabs_opened");
+    counts::count("downloads_started");
     ardia_telemetry::emit_usage(ardia_telemetry::consent_now().as_ref());
     ardia_telemetry::flush();
     let until = Instant::now() + Duration::from_secs(60);
