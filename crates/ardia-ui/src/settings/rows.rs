@@ -739,11 +739,9 @@ pub const ROWS: &[Row] = &[
         .when(When::Updater, ""),
     row("general.version", General, "Updates", "Version", Control::Custom(C::Version))
         .keys("version update about check for updates now engine chromium license"),
-    row("general.shareDiagnostics", General, "Privacy", crate::settings::data::SHARING_TOGGLE, Control::Custom(C::ShareDiagnostics))
-        .keys("telemetry analytics diagnostics crash share anonymous crash reports and usage stats"),
-    row("general.crashDetails", General, "Privacy", "What's sent", Link(Act::Command(crate::settings::general_subpages::OPEN_CRASH_DETAILS)))
-        .says("What's sent and what's kept on this computer.")
-        .keys("telemetry data collection analytics usage data what's sent"),
+    row("general.crashDetails", General, "Privacy", "No tracking", Link(Act::Command("settings:openUrl:https://github.com/limat3/aurelia-browser/blob/aurelia/PRIVACY.md")))
+        .says("Aurelia has no usage stats, no crash reports and no ID for you.")
+        .keys("telemetry data collection analytics usage data what's sent tracking privacy diagnostics"),
     row("general.importBrowser", General, "Import", "Import from another browser", Button("Import…", Act::Utility(UtilityWindowKind::Import)))
         .says("From Chrome, Arc, Safari, Firefox and more.")
         .keys("migrate switch transfer import from another browser setup code demo preset arc layout"),

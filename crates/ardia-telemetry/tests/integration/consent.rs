@@ -566,7 +566,7 @@ fn the_daily_ping_has_no_install_id_and_goes_once_a_day() {
 }
 
 #[test]
-fn shipped_builds_post_to_ardia_dev_and_dev_builds_only_dry_run() {
+fn no_build_sends_reports_without_an_explicit_address() {
     let shipped = SendRule::new(
         &AppInfo {
             dev: false,
@@ -576,7 +576,7 @@ fn shipped_builds_post_to_ardia_dev_and_dev_builds_only_dry_run() {
         None,
     );
     assert_eq!(shipped.url, "https://ardia.dev/otel/v1/logs");
-    assert!(shipped.events && shipped.daily);
+    assert!(!shipped.events && !shipped.daily);
     let scratch = SendRule::new(
         &AppInfo {
             dev: false,
@@ -1043,7 +1043,7 @@ fn no_launch_sends_a_crash_from_another_profile_on_linux_or_windows() {
         .unwrap();
     };
     crash(&everyday.join("Crash Reports"), LINUX);
-    crash(&everyday.join("Aurelia Crash Reports"), LINUX);
+    crash(&everyday.join("Ardia Crash Reports"), LINUX);
     crash(&everyday.join("Crashpad"), WINDOWS);
     let client = ardia_telemetry::client().unwrap();
     let report = |database: Option<std::path::PathBuf>| {
@@ -1055,12 +1055,12 @@ fn no_launch_sends_a_crash_from_another_profile_on_linux_or_windows() {
     let linux =
         |profile: &Path, location: Option<&Path>| linux_database(profile, location, |a, b| a == b);
     let shared = everyday.join("Crash Reports");
-    let inherited = everyday.join("Aurelia Crash Reports");
+    let inherited = everyday.join("Ardia Crash Reports");
     for database in [
         linux(&scratch, None),
         linux(&scratch, Some(&shared)),
         linux(&scratch, Some(&inherited)),
-        linux(&scratch, Some(&scratch.join("Aurelia Crash Reports"))),
+        linux(&scratch, Some(&scratch.join("Ardia Crash Reports"))),
         linux(&everyday, None),
         linux(&everyday, Some(&shared)),
         windows_database(&scratch, None),
@@ -1071,10 +1071,10 @@ fn no_launch_sends_a_crash_from_another_profile_on_linux_or_windows() {
     ardia_telemetry::flush();
     assert!(exceptions(&poster).is_empty());
 
-    crash(&scratch.join("Aurelia Crash Reports"), LINUX);
+    crash(&scratch.join("Ardia Crash Reports"), LINUX);
     crash(&scratch.join("Crashpad"), WINDOWS);
     assert_eq!(
-        report(linux(&scratch, Some(&scratch.join("Aurelia Crash Reports")))),
+        report(linux(&scratch, Some(&scratch.join("Ardia Crash Reports")))),
         1
     );
     assert_eq!(report(windows_database(&scratch, None)), 1);
@@ -1339,7 +1339,7 @@ fn a_mac_crash_names_the_version_that_ran_even_after_an_update_replaced_the_app(
             "procLaunch": "2026-12-22 00:47:48.8769 +0000",
             "exception": {"type": "EXC_CRASH", "signal": "SIGABRT"}
         });
-        let prefix = if helper { "Ardia Helper" } else { "Aurelia" };
+        let prefix = if helper { "Ardia Helper" } else { "Ardia" };
         std::thread::sleep(Duration::from_millis(5));
         std::fs::write(
             dir.path().join(format!("{prefix}-{name}.ips")),

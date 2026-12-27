@@ -234,7 +234,7 @@ impl SettingsDestination {
                 ..Self::pane(Pane::General)
             },
             "privacy" => SettingsDestination {
-                reveal: Some("general.shareDiagnostics"),
+                reveal: Some(WHATS_SENT_ROW),
                 ..Self::pane(Pane::General)
             },
             "engines" => SettingsDestination {

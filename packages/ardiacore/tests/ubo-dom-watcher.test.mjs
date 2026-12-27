@@ -170,7 +170,7 @@ test("patched Helium uBO strips Helium branding, restores filter updates, and av
   assert.ok(registry["plowe-0"]?.contentURL?.some((u) => u.startsWith("https://")));
   assert.ok(registry["public_suffix_list.dat"]?.contentURL?.some((u) => u.startsWith("https://")));
   for (const key of ["adguard-generic", "adguard-cookies", "adguard-spyware-url", "easylist-newsletters", "easylist-notifications", "fanboy-cookiemonster", "ublock-annoyances", "ublock-cookies-easylist"]) {
-    assert.equal(registry[key]?.off, true, `${key} defaults off`);
+    assert.notEqual(registry[key]?.off, true, `${key} keeps Helium's default, on`);
     assert.ok(Array.isArray(registry[key]?.contentURL) && registry[key].contentURL.some((u) => u.startsWith("https://")), `${key} has remote contentURL`);
   }
   assert.ok(files.contentscript.includes("document.getElementsByTagName('noscript').length !== 0"), "noscript check skips IPC when no noscript tag exists");

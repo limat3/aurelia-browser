@@ -67,6 +67,7 @@ pub enum SelectedTone {
     #[default]
     Row,
     Accent,
+    PaintedByList,
 }
 
 impl ListRowState {
@@ -224,6 +225,11 @@ impl ListRow {
         self
     }
 
+    pub fn selection_painted_by_list(mut self) -> Self {
+        self.tone = SelectedTone::PaintedByList;
+        self
+    }
+
     pub fn drop_target(mut self, dropping: bool) -> Self {
         self.dropping = dropping;
         self
@@ -370,6 +376,7 @@ pub fn list_row_fill(selected: bool, tone: SelectedTone, p: &Palette) -> Option<
         (false, _) => None,
         (true, SelectedTone::Row) => Some(p.row_selected),
         (true, SelectedTone::Accent) => Some(p.form_accent),
+        (true, SelectedTone::PaintedByList) => None,
     }
 }
 

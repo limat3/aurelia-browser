@@ -1883,3 +1883,24 @@ fn a_checkbox_row_caption_lines_up_with_the_checkbox_label(cx: &mut TestAppConte
         crate::primitives::controls::check_label_inset()
     );
 }
+
+#[gpui::test]
+fn the_settings_highlight_moves_to_the_clicked_section(cx: &mut TestAppContext) {
+    let _clock = super::support::SteppedClock::start();
+    let (_, handle) = settings(cx);
+    let top_of = |cx: &mut TestAppContext, selector: &'static str| {
+        let mut visual = gpui::VisualTestContext::from_window(handle.into(), cx);
+        visual.update(|window, _| window.refresh());
+        visual.run_until_parked();
+        visual.debug_bounds(selector).expect(selector).origin.y
+    };
+    let start = top_of(cx, "settings-pane:General");
+    assert_eq!(top_of(cx, "settings-pane-highlight"), start);
+    click(cx, handle.into(), "settings-pane:Advanced");
+    let end = top_of(cx, "settings-pane:Advanced");
+    crate::sidebar::motion_clock::advance(std::time::Duration::from_millis(30));
+    let moving = top_of(cx, "settings-pane-highlight");
+    assert!(moving > start && moving < end, "{start:?} {moving:?} {end:?}");
+    crate::sidebar::motion_clock::advance(std::time::Duration::from_secs(1));
+    assert_eq!(top_of(cx, "settings-pane-highlight"), end);
+}

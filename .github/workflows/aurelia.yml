@@ -122,7 +122,7 @@ jobs:
       matrix:
         include:
           - { name: ui, crates: "-p ardia-ui" }
-          - { name: app, crates: "-p ardia-app" }
+          - { name: app, crates: "-p ardia-app -p ardia-engine" }
           - { name: state, crates: "-p ardia-state -p ardia-telemetry -p ardia-theme" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1

@@ -8,7 +8,7 @@ UBO_VERSION="1.77.4-5"
 UBO_ASSET_ID="850907705"
 UBO_SHA256="68c7014112b227071e2c754e3fe840d6f6c224b487584227abd6e2a4aba749da"
 UBO_KEY="MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyqQYDhKkM6NlQjOgb11DpHQHsqvK4IMPDIDhvmR47JDGOrf/UyI6+wmx9MfMuqzUBFigip+57UUr+mWoWtI4eNga1zKb8wEphTDmm0Oo0NHInSlN5t8FmUEPjJ0WVf+CiwA3ucf32OAe+1akOLtMAgHqe4jax7k/b69miKDz3gvi7lEPmP+H4XDoQ3dOSgEHyjyP4Nf7QgPPrvK2zkB+8q17T0w2bTApETDDkr45K563pxBqb7i9JmYPP+sXQEB8qDevA5BlPAYBAINFZPOO+SOPpMUguOSA/eb1mjNcfLMGwJs1Zn5ejxqT3RgceqjrN86AgpQvCVeqFtcal/LZFwIDAQAB"
-UBO_PATCH="52"
+UBO_PATCH="53"
 ubo="$vendor/ubo"
 stamp="$UBO_VERSION-$UBO_PATCH"
 py="$(command -v python3 || command -v python)"
@@ -140,18 +140,6 @@ for key, remote in (
             urls = [urls]
         if remote not in urls:
             assets_registry[key]["contentURL"] = [remote, *urls]
-for key in (
-    "adguard-generic",
-    "adguard-cookies",
-    "adguard-spyware-url",
-    "easylist-newsletters",
-    "easylist-notifications",
-    "fanboy-cookiemonster",
-    "ublock-annoyances",
-    "ublock-cookies-easylist",
-):
-    if key in assets_registry:
-        assets_registry[key]["off"] = True
 with open(assets_path, "w", encoding="utf-8", newline="\n") as handle:
     json.dump(assets_registry, handle, indent=2, ensure_ascii=False)
     handle.write("\n")

@@ -173,6 +173,9 @@ pub fn open_store(config: &LaunchConfig) -> anyhow::Result<(Arc<BrowserStore>, b
         std::sync::atomic::Ordering::Relaxed,
     );
     let has_saved_session = report.source != SessionSource::Fresh;
+    if !has_saved_session && saved.is_none() {
+        start_light(&store);
+    }
     let mark_onboarding = saved.is_none() && has_saved_session;
     let onboarding = crate::onboarding_launch::wanted_at_boot(
         config.startup.onboarding,
@@ -207,6 +210,23 @@ pub fn open_store(config: &LaunchConfig) -> anyhow::Result<(Arc<BrowserStore>, b
     ))
 }
 
+pub fn light_start_settings() -> ardia_state::settings::SettingsPatch {
+    ardia_state::settings::SettingsPatch::new()
+        .set("searchSuggestions", false)
+        .set("cliControl", false)
+        .set("memorySaverMode", "maximum")
+        .set("sleepUnusedTabsAfter", "1h")
+}
+
+fn start_light(store: &BrowserStore) {
+    if let Err(problem) = store.dispatch(ardia_state::Action::UpdateSettings {
+        patch: light_start_settings(),
+        from_sync: false,
+    }) {
+        log::warn!("couldn't apply the light settings: {problem}");
+    }
+}
+
 static RESTORED_BACKUP_DAYS: std::sync::atomic::AtomicI64 = std::sync::atomic::AtomicI64::new(-1);
 static WINDOWS_REALIGNED_TO_AUTO_HIDE_TABS: std::sync::atomic::AtomicU64 =
     std::sync::atomic::AtomicU64::new(0);
@@ -236,6 +256,7 @@ pub fn note_linux_wayland_launch(native: bool, fell_back_to_x11: bool) {
     LINUX_WAYLAND_LAUNCH.fetch_or(bits, std::sync::atomic::Ordering::Relaxed);
 }
 
+#[cfg(test)]
 fn note_launch_session_counts() {
     let wayland = LINUX_WAYLAND_LAUNCH.swap(0, std::sync::atomic::Ordering::Relaxed);
     if wayland & WAYLAND_NATIVE != 0 {
@@ -255,25 +276,7 @@ fn note_launch_session_counts() {
     );
 }
 
-fn note_session_counts(store: &Arc<BrowserStore>) {
-    note_launch_session_counts();
-    let store = Arc::clone(store);
-    let last = std::sync::atomic::AtomicU64::new(store.saves());
-    let download_history = download_history_counts(&store);
-    let pin_backups = pin_backup_counts(&store);
-    ardia_telemetry::counts::register_source(move |_| {
-        let now = store.saves();
-        let before = last.swap(now, std::sync::atomic::Ordering::Relaxed);
-        let mut fields = download_history();
-        fields.extend(pin_backups());
-        fields.insert(
-            "session_saves".to_owned(),
-            serde_json::json!(now.saturating_sub(before)),
-        );
-        fields
-    });
-}
-
+#[cfg(test)]
 fn pin_backup_counts(
     store: &Arc<BrowserStore>,
 ) -> impl Fn() -> serde_json::Map<String, serde_json::Value> + Send + Sync + 'static {
@@ -307,6 +310,7 @@ fn pin_backup_counts(
     }
 }
 
+#[cfg(test)]
 fn download_history_counts(
     store: &Arc<BrowserStore>,
 ) -> impl Fn() -> serde_json::Map<String, serde_json::Value> + Send + Sync + 'static {
@@ -455,18 +459,6 @@ pub fn hosted_coordinator(
         let coordinator = coordinator.clone();
         let config = config.clone();
         Box::new(move || {
-            let store = coordinator.store().clone();
-            crate::telemetry::start(
-                &config.data_dir,
-                config.scratch,
-                owner_writes.has_saved_session,
-            );
-            let kept: Vec<Box<dyn std::any::Any>> = vec![
-                Box::new(crate::telemetry::watch_store(&store)),
-                Box::new(crate::telemetry_snapshot::start(&store, &config.data_dir)),
-            ];
-            note_session_counts(&store);
-            crate::telemetry::started(&coordinator);
             if !crate::gpu_access::chosen_at_launch(&config.launch_options().to_args()) {
                 let target = crate::relaunch::RelaunchTarget::current(coordinator.config());
                 coordinator.bridge.lock().relaunch = target;
@@ -477,7 +469,7 @@ pub fn hosted_coordinator(
             coordinator.start_plugins(&config.data_dir, config.scratch, plugins);
             coordinator.start_user_scripts(&config.data_dir);
             ipc::start_ipc(&config, &coordinator);
-            kept
+            Vec::new()
         })
     };
     Ok(HostedBoot {
@@ -503,14 +495,6 @@ fn run_standalone(
     }
     crate::telemetry_events::mark_engine_started();
     let (store, onboarding, owner_writes) = open_store(&config)?;
-    crate::telemetry::start(
-        &config.data_dir,
-        config.scratch,
-        owner_writes.has_saved_session,
-    );
-    let _usage = crate::telemetry::watch_store(&store);
-    let _snapshot = crate::telemetry_snapshot::start(&store, &config.data_dir);
-    note_session_counts(&store);
     let coordinator = AppCoordinator::new(
         store,
         engine.clone(),
@@ -536,7 +520,6 @@ fn run_standalone(
         crate::plugins::v3::Launch::preload(&coordinator, &config.data_dir, config.scratch);
     owner_writes.run(&coordinator);
     engine.set_policy(Arc::new(AppPolicy::new(coordinator.weak(), Vec::new())));
-    crate::telemetry::started(&coordinator);
     crate::auto_clean_up::start(&coordinator);
     ardia_telemetry::counts::add("launch_command_line_links", config.open_urls.len() as u64);
     coordinator.take_launch(&config.switches, config.open_urls.clone());

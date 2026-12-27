@@ -78,6 +78,13 @@ pub const MORPH: Spec = Spec {
     ..CURRENT
 };
 
+pub const GLIDE: Spec = Spec {
+    resize: MORPH.resize,
+    rows_in_ms: MORPH.rows_in_ms,
+    rows_out_ms: MORPH.rows_out_ms,
+    ..CURRENT
+};
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Surface {
     Bar,
@@ -92,11 +99,8 @@ pub fn surface_of(variant: Variant) -> Surface {
 }
 
 pub fn spec_of(variant: Variant) -> Spec {
-    if variant == Variant::Floating {
-        return CURRENT;
-    }
     let spec = spec_for(surface_of(variant));
-    if variant.hero() {
+    if variant.hero() || variant == Variant::Floating {
         Spec {
             resize: spec.resize,
             rows_in_ms: spec.rows_in_ms,
@@ -652,7 +656,8 @@ mod tests {
 
     #[test]
     fn the_floating_command_bar_opens_at_full_size() {
-        assert_eq!(spec_of(Variant::Floating), CURRENT);
+        assert_eq!(spec_of(Variant::Floating), GLIDE);
+        assert!(GLIDE.open.instant() && GLIDE.close.instant());
     }
 
     #[test]

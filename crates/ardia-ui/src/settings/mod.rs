@@ -55,7 +55,7 @@ use crate::primitives::icons::Icon;
 use crate::primitives::reveal_highlight;
 use crate::primitives::text_input::{InputEvent, InputStyle, TextInput};
 use crate::primitives::tokens::typography::TextRole;
-use crate::primitives::tokens::{line_height, radius, space, type_size};
+use crate::primitives::tokens::{Curve, Tween, duration, line_height, radius, space, type_size};
 use crate::primitives::{controls::NavigationCapsule, list::ListRow};
 use crate::settings::rows::Pane;
 use crate::store_link::StoreLink;
@@ -190,6 +190,7 @@ pub struct SettingsWindowView {
     pub(crate) search: Entity<TextInput>,
     pub(crate) query: String,
     pub(crate) pane: Pane,
+    pane_highlight: Tween,
     pub(crate) sections: section_telemetry::SectionsSeen,
     reported_pane: Option<&'static str>,
     pub(crate) recording: Option<SharedString>,
@@ -419,6 +420,9 @@ impl SettingsWindowView {
             search,
             query: String::new(),
             pane: requested.as_ref().map_or(Pane::General, |d| d.pane),
+            pane_highlight: Tween::at(
+                requested.as_ref().map_or(Pane::General, |d| d.pane).index() as f32,
+            ),
             sections: section_telemetry::SectionsSeen::new(section_telemetry::claim_open_asked()),
             reported_pane: None,
             recording: None,
@@ -2272,7 +2276,6 @@ impl SettingsWindowView {
     }
 
     fn pane_list(&self) -> AnyElement {
-        let p = self.look.p;
         div()
             .id("settings-panes")
             .flex_1()
@@ -2280,13 +2283,35 @@ impl SettingsWindowView {
             .overflow_y_scroll()
             .px(px(space::M))
             .pb(px(space::L))
+            .child(self.pane_rows())
+            .into_any_element()
+    }
+
+    fn pane_rows(&self) -> impl IntoElement + use<> {
+        let p = self.look.p;
+        let highlight_top =
+            self.pane_highlight.value(motion_clock::now()) * (PANE_ROW_HEIGHT + space::XXS);
+        div()
+            .relative()
             .flex()
             .flex_col()
             .gap(px(space::XXS))
+            .child(
+                div()
+                    .debug_selector(|| "settings-pane-highlight".into())
+                    .absolute()
+                    .left_0()
+                    .right_0()
+                    .top(px(highlight_top))
+                    .h(px(PANE_ROW_HEIGHT))
+                    .rounded(px(radius::control()))
+                    .bg(p.row_selected),
+            )
             .children(Pane::ALL.iter().enumerate().map(|(index, pane)| {
                 let row = ListRow::new(("settings-pane", index), &p)
                     .label(pane.label())
                     .selected(*pane == self.pane)
+                    .selection_painted_by_list()
                     .height(PANE_ROW_HEIGHT)
                     .on_press_in(self.emit.on(Msg::SettingsPane(index)))
                     .child(
@@ -2320,7 +2345,20 @@ impl SettingsWindowView {
                     .text_color(p.text)
                     .child(row)
             }))
-            .into_any_element()
+    }
+
+    fn move_pane_highlight(&mut self, window: &mut Window) {
+        let now = motion_clock::now();
+        let index = self.pane.index() as f32;
+        if self.query.trim().is_empty() {
+            self.pane_highlight
+                .retarget(index, duration::base(), Curve::Enter, now);
+        } else {
+            self.pane_highlight.jump(index);
+        }
+        if self.pane_highlight.running(now) {
+            window.request_animation_frame();
+        }
     }
 
     fn results(&self) -> AnyElement {
@@ -2691,6 +2729,7 @@ impl SettingsWindowView {
                 });
             });
         }
+        self.move_pane_highlight(window);
         let p = self.look.p;
         self.sync_profile_name(cx);
         self.sync_new_tab_url(cx);

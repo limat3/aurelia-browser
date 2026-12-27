@@ -632,9 +632,6 @@ pub fn description(view: &SettingsWindowView, row: &Row) -> Option<SharedString>
             .and_then(|profile| view.host.download_settings(&profile))
             .map(|current| downloads_line(&current)),
         "profiles.exportBookmarks" => view.sub.bookmarks_status.clone(),
-        "general.shareDiagnostics" => Some(
-            "Crashes and anonymous usage stats. Never sites, searches, or tabs.".to_owned(),
-        ),
         "general.engineMode" if view.host.engine_mode_switching() => {
             Some(crate::settings::engines::mode_footer(view))
         }
@@ -1166,7 +1163,6 @@ pub fn toggle_label(key: &str) -> SharedString {
 
 pub fn toggle_label_on(platform: ardia_state::shortcuts::Platform, key: &str) -> String {
     let title = match key {
-        "shareDiagnostics" => crate::settings::data::SHARING_TOGGLE,
         "sidebarTextContrast" => "Higher contrast sidebar text",
         _ => rows::toggle_title(key).unwrap_or_default(),
     };
@@ -2783,12 +2779,6 @@ fn custom_control(view: &SettingsWindowView, row: &'static Row, which: Custom) -
                 "settings:keptSiteSheet",
             ))))
             .into_any_element(),
-        Custom::ShareDiagnostics => {
-            let on = view.host.sharing();
-            toggle(view, "shareDiagnostics", on, |on| {
-                Msg::Command(SharedString::from(format!("settings:sharing:{on}")))
-            })
-        }
         Custom::Version => div().into_any_element(),
         Custom::OfficialPlugins => div().into_any_element(),
         Custom::PasswordManager => {

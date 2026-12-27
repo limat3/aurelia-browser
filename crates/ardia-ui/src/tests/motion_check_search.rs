@@ -7,7 +7,7 @@ use super::support::{Browser, FRAME, InWindow, MacGlass, SteppedClock, apply_set
 use crate::UiHost as _;
 use crate::mock::HostCall;
 use crate::omnibox::Variant;
-use crate::omnibox::motion::{self, CURRENT, Drive, MORPH, Spec};
+use crate::omnibox::motion::{self, Drive, GLIDE, MORPH, Spec};
 use crate::primitives::tokens::Curve;
 use crate::sidebar::motion_clock;
 
@@ -78,7 +78,7 @@ pub const SEARCH_CASES: &[SearchCase] = &[
     SearchCase {
         name: "instant centered command bar",
         opener: Opener::CentredBar,
-        spec: CURRENT,
+        spec: GLIDE,
     },
     SearchCase {
         name: "toolbar field B morph",

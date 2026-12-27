@@ -10,7 +10,6 @@ pub enum Custom {
     PasswordManager,
     AutoUpdate,
     UpdateChannel,
-    ShareDiagnostics,
     ProfileFlag(Flag),
     PluginList,
     ProfileName,
