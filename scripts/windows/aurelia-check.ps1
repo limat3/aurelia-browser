@@ -58,8 +58,31 @@ if (-not $speedcraft) { $problems += "SpeedCraft didn't install on the first sta
 if (-not (Test-Path $own)) { $problems += "Aurelia made no data folder at $own" }
 foreach ($folder in $ardias) { if (Test-Path $folder) { $problems += "Aurelia made or touched Ardia's folder $folder" } }
 
-Get-Running | Stop-Process -Force -ErrorAction SilentlyContinue
-Start-Sleep -Seconds 2
+function Stop-Aurelia {
+  Get-Running | Stop-Process -Force -ErrorAction SilentlyContinue
+  Start-Sleep -Seconds 2
+}
+
+function Save-Page([string]$name, [string]$address, [int]$wait = 3) {
+  Start-Process "$app\Aurelia.exe" -ArgumentList $address
+  Start-Sleep -Seconds $wait
+  Save-Screen $name
+}
+
+Stop-Aurelia
+[System.IO.File]::WriteAllText("$own\onboarding.json", '{"version":1,"completedAt":1}')
+$look = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"
+foreach ($mode in "light", "dark") {
+  Set-ItemProperty $look -Name AppsUseLightTheme -Value ([int]($mode -eq "light"))
+  Start-Process "$app\Aurelia.exe"
+  Start-Sleep -Seconds 10
+  Save-Screen "$mode-1-new-tab"
+  Save-Page "$mode-2-page" "https://limat3.github.io/aurelia-business-solutions/" 6
+  foreach ($section in "general", "appearance", "privacy", "performance", "extensions", "developer") {
+    Save-Page "$mode-settings-$section" "ardia://settings/$section"
+  }
+  Stop-Aurelia
+}
 Invoke-Quietly "$app\unins000.exe"
 if (Test-Path "$app\Aurelia.exe") { $problems += "uninstalling left Aurelia.exe behind" }
 if ($problems) { throw ($problems -join "; ") }
