@@ -180,3 +180,31 @@ jobs:
           path: ${{ runner.temp }}/check
           if-no-files-found: ignore
           retention-days: 7
+
+  take-engine:
+    name: Take the new engine
+    if: always() && startsWith(github.ref_name, 'engine-') && !contains(needs.*.result, 'cancelled')
+    needs: [tests, installer]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      actions: write
+      contents: write
+      issues: write
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PASSED: ${{ needs.tests.result == 'success' && needs.installer.result == 'success' }}
+      RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - name: Merge it when everything passed, and tell the owner
+        run: scripts/windows/engine/merge-engine.sh
+      - name: Tell the owner when it couldn't be merged
+        if: failure()
+        run: scripts/windows/engine/tell-owner.sh "Security update stuck: $GITHUB_REF_NAME" "The new engine couldn't be merged by itself. Please have a look at $RUN"

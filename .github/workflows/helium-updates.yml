@@ -36,3 +36,14 @@ jobs:
       - name: Build a test version when a newer engine is ready
         if: always()
         run: scripts/windows/engine/take-newer-engine.sh
+      - name: Tell the owner when a release has waited too long
+        if: always()
+        run: scripts/windows/engine/late-engine.sh
+      - name: Keep the daily timer on
+        if: always()
+        run: gh workflow enable helium-updates.yml --repo "$GITHUB_REPOSITORY"
+      - name: Tell the owner when this check breaks
+        if: failure()
+        run: >-
+          scripts/windows/engine/tell-owner.sh "The daily security check failed"
+          "Aurelia couldn't check Helium for security updates: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
