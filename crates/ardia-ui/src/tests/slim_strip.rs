@@ -7,6 +7,8 @@ use ardia_state::slim_items::SlimItem;
 use gpui::{ScrollDelta, ScrollEvent, TestAppContext, point, px};
 
 use super::support::{Browser, DrawnPlatform, SteppedClock, hover};
+use crate::host_data::ExtensionItem;
+use crate::mock::HostCall;
 use crate::sidebar::motion_clock;
 use crate::window::layout::ChromeLayout;
 use crate::window::slim_strip::{BAR, CLOSE_AFTER, CUSTOMISE, OPEN_AFTER, PANEL, UNDER};
@@ -204,4 +206,52 @@ fn customize_adds_a_button_and_done_leaves(cx: &mut TestAppContext) {
     browser.click(cx, "slim-done");
     settle(&browser, cx);
     assert!(browser.bounds(cx, "slim-tray").is_none());
+}
+
+#[gpui::test]
+fn pinned_extensions_get_their_own_button_and_leave_when_unpinned(cx: &mut TestAppContext) {
+    let _drawn = DrawnPlatform::on(cx, Platform::Windows);
+    let _clock = SteppedClock::start();
+    let browser = Browser::open(cx);
+    let extension = |id: &str, pinned: Option<u32>| ExtensionItem {
+        id: id.to_owned(),
+        name: id.to_owned(),
+        enabled: true,
+        pinned: pinned.is_some(),
+        pinned_index: pinned,
+        has_action: true,
+        action_enabled: true,
+        ..ExtensionItem::default()
+    };
+    browser.host.set_extensions(vec![
+        extension("blocker", Some(1)),
+        extension("speed", Some(0)),
+        extension("quiet", None),
+    ]);
+    slim(&browser, cx, "right");
+    let speed = browser.drawn(cx, "slim-pin:speed");
+    let blocker = browser.drawn(cx, "slim-pin:blocker");
+    let tools = browser.drawn(cx, "slim-tools");
+    assert!(speed.bottom() <= blocker.top(), "{speed:?} {blocker:?}");
+    assert!(blocker.bottom() <= tools.top(), "{blocker:?} {tools:?}");
+    assert!(browser.bounds(cx, "slim-pin:quiet").is_none());
+
+    browser.click(cx, "slim-pin:blocker");
+    let opened = browser.host.calls().into_iter().any(|call| match call {
+        HostCall::Extension { extension, .. } => extension == "blocker",
+        _ => false,
+    });
+    assert!(opened);
+
+    browser.patch(cx, SettingsPatch::new().set("slimTopBar", true));
+    settle(&browser, cx);
+    let bar = browser.drawn(cx, "slim-bar");
+    let moved = browser.drawn(cx, "slim-pin:blocker");
+    assert!(bar.contains(&moved.center()), "{bar:?} {moved:?}");
+
+    browser
+        .host
+        .set_extensions(vec![extension("blocker", None)]);
+    settle(&browser, cx);
+    assert!(browser.bounds(cx, "slim-pin:blocker").is_none());
 }

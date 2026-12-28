@@ -9,7 +9,8 @@ use crate::window::caption_buttons::WindowFrame;
 use crate::window::layout::Rect;
 use crate::window::place_at::PlaceAt;
 
-const BUTTON: f32 = 32.0;
+pub(super) const BUTTON: f32 = 32.0;
+pub(super) const GLYPH: f32 = 16.0;
 const GAP: f32 = 2.0;
 const SPACE: f32 = 20.0;
 const DIVIDER: f32 = 13.0;
@@ -44,9 +45,14 @@ impl Strip<'_, '_> {
         let (captions, taken) = self.caption_row(maximized, frame, BAR);
         let end = if self.editing { SPACE + GAP } else { 0.0 };
         let fixed = LEAD + TAIL + 2.0 * (BUTTON + GAP) + LEAD + taken + end;
-        let address = address_width(c.layout.width - fixed, &items);
+        let mut pins = self.pins_at(SlimZone::Bar);
+        let pinned = pins.as_ref().map_or(0, |(_, pins)| pins.len()) as f32 * (BUTTON + GAP);
+        let address = address_width(c.layout.width - fixed - pinned, &items);
         let mut shown = Vec::with_capacity(items.len() + 1);
         for (at, item) in items.iter().enumerate() {
+            if let Some((_, pins)) = pins.take_if(|(before, _)| before == item) {
+                shown.extend(pins);
+            }
             let element = match item {
                 SlimItem::Address => crate::content::toolbar::slim_address(c, address, BAR),
                 SlimItem::Space => div().flex_none().size(px(SPACE)).into_any_element(),
@@ -57,7 +63,7 @@ impl Strip<'_, '_> {
                     .mx(px(6.0))
                     .bg(c.p.divider)
                     .into_any_element(),
-                _ => self.button(*item, BUTTON, 16.0),
+                _ => self.button(*item, BUTTON, GLYPH),
             };
             shown.push(self.placed(SlimZone::Bar, at, *item, element, cx));
         }

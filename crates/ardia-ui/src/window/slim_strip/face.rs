@@ -30,6 +30,8 @@ use crate::window::browser_window::BrowserWindowView;
 use crate::window::caption_buttons::{self, CaptionInk, Control, WindowFrame};
 use crate::window::chrome::{Chrome, tab_title};
 
+mod pins;
+
 const ACTION: f32 = 24.0;
 const SPEEDCRAFT: &str = "SpeedCraft";
 const ZOOM_MOST: f64 = 1.5;
@@ -856,7 +858,11 @@ impl Strip<'_, '_> {
     ) -> Vec<AnyElement> {
         let items = self.c.state.settings.slim_items(SlimZone::Strip);
         let mut out = Vec::with_capacity(items.len() + 1);
+        let mut pins = self.pins_at(SlimZone::Strip);
         for (at, item) in items.iter().enumerate() {
+            if let Some((_, pins)) = pins.take_if(|(before, _)| before == item) {
+                out.extend(pins);
+            }
             let shown = self.item(view, *item, cx);
             out.push(self.placed(SlimZone::Strip, at, *item, shown, cx));
         }
