@@ -1638,7 +1638,7 @@
  "Profiles on your other devices": "其他设备上的个人资料",
  "Profiles separate your logins, cookies, passwords, extensions, history and bookmarks.": "不同个人资料相互隔离登录状态、Cookie、密码、扩展程序、历史记录和书签。",
  "Profiles…": "个人资料…",
- "Programs like the ardia command can act in your signed-in pages.": "ardia 命令等程序可以操作你已登录的网页。",
+ "Programs you allow can act in your signed-in pages.": "你允许的程序可以操作你已登录的网页。",
  "Programs you let in": "你允许的程序",
  "Projects": "项目",
  "Protocol": "协议",

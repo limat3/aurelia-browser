@@ -1259,7 +1259,7 @@ pub const ROWS: &[Row] = &[
         .keys("cookies site data sign in logged out separate sign-ins extensions ad blocker ublock content blocker passkey webauthn icloud keychain passwords app security key passkeys widevine streaming webkit limitations limitations not supported unsupported passkeys security keys picture in picture client hints midi casting chromecast chrome.debugger webrequest removeparam about engines how automatic works")
         .when(When::WebKitInUse, NEEDS_WEBKIT),
     row("advanced.programControl", Advanced, "Automation", "Let programs control Aurelia", Toggle("cliControl"))
-        .explains("Programs like the ardia command can act in your signed-in pages.")
+        .explains("Programs you allow can act in your signed-in pages.")
         .keys("control cli automation agent stop turn control back on devtools remote debugging control pill let the ardia command control ardia programs you run open read logins ardia command")
         .when(When::NoOfficialCli, ""),
     row("advanced.cliPrivateWindows", Advanced, "Automation", "Let programs open private windows", Toggle("cliPrivateWindows"))
@@ -1277,13 +1277,13 @@ pub const ROWS: &[Row] = &[
         .says("The company behind this browser.")
         .keys("aurelia company website about developer business solutions"),
     row("advanced.madeFrom", Advanced, "About Aurelia", "A fork of Chromium and Helium", Link(Act::Command("settings:openUrl:https://github.com/imputnet/helium-chromium")))
-        .says("Changed for a new look and better performance. No tracking. Made with Claude.")
+        .explains("Changed for a new look and better performance. No tracking. Made with Claude.")
         .keys("fork chromium helium engine security performance visual design no tracking privacy made with claude"),
     row("advanced.ardia", Advanced, "About Aurelia", "Thanks to Ardia", Link(Act::Command("settings:openUrl:https://github.com/ardia-browser/ardia")))
-        .says("Aurelia is built on Ardia, the open source browser by Mantra Patel.")
+        .explains("Aurelia is built on Ardia, the open source browser by Mantra Patel.")
         .keys("ardia credits thanks original browser mantra patel open source"),
     row("advanced.licences", Advanced, "About Aurelia", "Licenses and other credits", Link(Act::Command("settings:openUrl:https://github.com/limat3/aurelia-browser/blob/aurelia/NOTICE")))
-        .says("Chromium, Helium, Ardia, uBlock Origin and more. Free to share and change under GPL 3.")
+        .explains("Chromium, Helium, Ardia, uBlock Origin and more. Free to share and change under GPL 3.")
         .keys("license licence gpl notice chromium helium ublock origin credits legal source code"),
 ];
 
