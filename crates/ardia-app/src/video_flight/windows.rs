@@ -560,6 +560,9 @@ struct Flight {
     alone: Option<f64>,
     shade_from: f64,
     last: Carried,
+    frames: u32,
+    drawn: Instant,
+    slowest: Duration,
 }
 
 impl Flight {
@@ -605,6 +608,9 @@ impl Flight {
                 at: from,
                 shade: shade_from,
             },
+            frames: 0,
+            drawn: Instant::now(),
+            slowest: Duration::ZERO,
         };
         match taken.way {
             Way::IntoFull => {
@@ -642,6 +648,12 @@ impl Flight {
 
     fn seconds(&self) -> f64 {
         self.began.elapsed().as_secs_f64()
+    }
+
+    fn count_frame(&mut self) {
+        self.slowest = self.slowest.max(self.drawn.elapsed());
+        self.drawn = Instant::now();
+        self.frames += 1;
     }
 
     fn see(&mut self, seen: Sighting, home: &mut Option<Home>) {
@@ -863,6 +875,15 @@ impl Flight {
 
 impl Drop for Flight {
     fn drop(&mut self) {
+        log::info!(
+            "[video] {:?}: {} frames in {} ms, slowest {} ms, place found: {}, live: {}",
+            self.way,
+            self.frames,
+            self.began.elapsed().as_millis(),
+            self.slowest.as_millis(),
+            self.left.is_some(),
+            self.live.is_some(),
+        );
         if self.way == Way::IntoPip {
             cloak(self.window, false);
             unsafe {
@@ -975,6 +996,9 @@ fn fly_all(orders: &Receiver<Order>) {
         }
         if unsafe { DwmFlush() } < 0 {
             std::thread::sleep(Duration::from_millis(8));
+        }
+        if let Some(flying) = &mut flight {
+            flying.count_frame();
         }
     }
 }

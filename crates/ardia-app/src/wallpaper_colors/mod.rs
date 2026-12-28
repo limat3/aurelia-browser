@@ -42,7 +42,7 @@ impl Blend {
 impl AppCoordinator {
     pub(crate) fn follow_wallpaper_colors(&self, on: bool) {
         #[cfg(windows)]
-        if self.config.hosts_native_windows {
+        if self.config.reads_config_at_launch {
             windows::follow(self, on);
         }
         #[cfg(not(windows))]

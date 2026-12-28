@@ -1019,7 +1019,7 @@ pub const ROWS: &[Row] = &[
         .keys("outline outlines border borders edge stroke ring flat arc pinned tiles top apps address field clean"),
     row("appearance.extendWebsiteColor", Appearance, "Look", "Extend website color into tab bar", Toggle("extendWebsiteColor"))
         .keys("theme color tint colour"),
-    row("appearance.followFrameShellColors", Appearance, "Look", "Match FrameShell's wallpaper colors", Toggle("followFrameShellColors"))
+    row("appearance.followFrameShellColors", Appearance, "Look", "Match wallpaper colors", Toggle("followFrameShellColors"))
         .explains("Colors the whole browser like your wallpaper while FrameShell runs. Website colors pause meanwhile.")
         .keys("wallpaper frameshell colour theme background accent dynamic")
         .when(When::WindowsOnly, ""),

@@ -110,7 +110,7 @@ pub(crate) fn reduced_motion() -> bool {
 impl AppCoordinator {
     pub(crate) fn start_video_flights(&self) {
         #[cfg(windows)]
-        if self.config.hosts_native_windows {
+        if self.config.reads_config_at_launch {
             windows::start();
         }
     }

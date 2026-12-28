@@ -42,9 +42,9 @@ impl WallpaperColors {
         } else {
             RgbaColor::BLACK
         };
-        let live = bg.mix(self.text, 0.13);
-        let grounds = [bg, live];
+        let grounds = [bg, bg.mix(strongest, 0.13)];
         let text = readable(self.text, strongest, &grounds);
+        let live = bg.mix(text, 0.13);
         let card = bg.mix(text, 0.06);
         let line = bg.mix(text, 0.16);
         let accent = readable(self.accent, text, &grounds);

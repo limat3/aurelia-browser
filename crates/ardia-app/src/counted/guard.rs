@@ -332,6 +332,8 @@ const REVIEWED: &[(&str, &str)] = &[
         "no-telemetry",
     ),
     ("meadow/macos.rs cover_later dispatch", "no-telemetry"),
+    ("video_flight/windows.rs start thread", "no-telemetry"),
+    ("wallpaper_colors/windows.rs follow thread", "no-telemetry"),
 ];
 
 const QUEUE_REASONS: &[&str] = &[
@@ -409,6 +411,7 @@ const REVIEWED_QUEUES: &[(&str, &str)] = &[
     ("webkit/permissions.rs pending", "per-event"),
     ("webkit/plugin_scripts.rs pending", "data"),
     ("webkit/tabs.rs pending_moves", "token-captured"),
+    ("video_flight/windows.rs covered", "data"),
 ];
 
 const SAMPLE_REASONS: &[&str] = &["current-period", "per-event", "launch"];
