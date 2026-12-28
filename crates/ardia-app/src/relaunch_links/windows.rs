@@ -62,7 +62,7 @@ unsafe extern "system" fn read_launch(
             .map(|unit| u16::from_ne_bytes(*unit))
             .collect();
         if let Some(links) = super::app_links(&units) {
-            *super::HANDED_OVER.lock() = links;
+            super::HANDED_OVER.set(links);
         }
     }
     unsafe { DefSubclassProc(window, message, wparam, lparam) }

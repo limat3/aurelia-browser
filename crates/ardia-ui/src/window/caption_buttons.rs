@@ -2914,6 +2914,7 @@ mod tests {
         let drawn = |full_screen: bool| {
             caption_buttons(
                 [0.0, 0.0],
+                900.0,
                 &look.p,
                 Platform::Windows,
                 false,

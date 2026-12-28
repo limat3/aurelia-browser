@@ -1,4 +1,4 @@
-use parking_lot::Mutex;
+use std::cell::RefCell;
 
 #[cfg(windows)]
 mod windows;
@@ -6,10 +6,12 @@ mod windows;
 #[cfg(windows)]
 pub(crate) use windows::watch;
 
-static HANDED_OVER: Mutex<Vec<String>> = Mutex::new(Vec::new());
+thread_local! {
+    static HANDED_OVER: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+}
 
 pub(crate) fn take() -> Vec<String> {
-    std::mem::take(&mut *HANDED_OVER.lock())
+    HANDED_OVER.take()
 }
 
 #[cfg_attr(not(any(windows, test)), allow(dead_code))]
