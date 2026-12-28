@@ -2829,6 +2829,7 @@ impl SettingsWindowView {
             .children(containers::sheet(self))
             .children(crate::window::caption_buttons::caption_buttons(
                 ardia_theme::layout::lights::SETTINGS_CENTER,
+                crate::scale::logical_size(window.viewport_size()).0,
                 &p,
                 crate::window::caption_buttons::platform(),
                 window.is_maximized(),

@@ -12,13 +12,14 @@ const SEARCH_IN_TOOLBAR_ROW: f32 = (super::TITLEBAR - field_metrics::TEXT_HEIGHT
 
 pub(super) fn nav_top(window: &Window) -> f32 {
     let platform = platform();
-    let in_toolbar_row = platform != ardia_state::shortcuts::Platform::Mac
-        && captions(
-            platform,
-            window.is_maximized(),
-            WindowFrame::of(window, window.is_fullscreen()),
-        )
-        .is_empty();
+    let in_toolbar_row = platform == ardia_state::shortcuts::Platform::Windows
+        || platform != ardia_state::shortcuts::Platform::Mac
+            && captions(
+                platform,
+                window.is_maximized(),
+                WindowFrame::of(window, window.is_fullscreen()),
+            )
+            .is_empty();
     if in_toolbar_row {
         SEARCH_IN_TOOLBAR_ROW
     } else {

@@ -4248,7 +4248,7 @@ fn strip_items(c: &Chrome, frame: &StripFrame) -> AnyElement {
 
 pub const STRIP_LABEL_FROM: f32 = 700.0;
 const STRIP_TOOLBAR_SHARE: f32 = 0.38;
-const STRIP_TOOLBAR_MIN: f32 = 240.0;
+const STRIP_TOOLBAR_MIN: f32 = 280.0;
 const STRIP_TOOLBAR_MAX: f32 = 560.0;
 
 pub fn first_tab_clear_of_card(layout: &crate::window::layout::ChromeLayout, strip: Rect) -> f32 {

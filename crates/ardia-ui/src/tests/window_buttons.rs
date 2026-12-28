@@ -1667,6 +1667,49 @@ fn linux_traffic_light_marks_center_in_settings_and_little_ardia(cx: &mut TestAp
 }
 
 #[gpui::test]
+fn windows_settings_and_little_ardia_keep_their_buttons_at_the_top_right(cx: &mut TestAppContext) {
+    use ardia_state::windows::WindowKind;
+    use std::sync::Arc;
+
+    let _windows = super::support::DrawnPlatform::on(cx, Platform::Windows);
+    let browser = Browser::open(cx);
+    let shared: Arc<dyn UiHost> = browser.host.clone();
+    let settings = cx
+        .update(|cx| crate::open_settings_window(Arc::clone(&shared), cx))
+        .expect("settings open");
+    let id = browser
+        .host
+        .open_window(WindowKind::LittleArdia, Some("https://news.example/story"))
+        .expect("little ardia");
+    let little = cx
+        .update(|cx| {
+            crate::open_little_ardia_window(
+                shared,
+                crate::OpenWindowTarget {
+                    window_id: id,
+                    ..crate::OpenWindowTarget::default()
+                },
+                cx,
+            )
+        })
+        .expect("little ardia opens");
+    cx.run_until_parked();
+    let inset = gpui::px(crate::window::caption_buttons::CORNER_INSET + 0.5);
+    let mut visual = VisualTestContext::from_window(settings.into(), cx);
+    let mut at = |selector| visual.debug_bounds(selector).expect(selector);
+    let edge = at("settings-toolbar").right();
+    assert!(at("caption-close").right() >= edge - inset);
+    assert!(at("caption-minimize").left() >= at("settings-title").right());
+    let mut visual = VisualTestContext::from_window(little.into(), cx);
+    let mut at = |selector| visual.debug_bounds(selector).expect(selector);
+    let edge = at("little-ardia-bar").right();
+    assert!(at("caption-close").right() >= edge - inset);
+    assert!(at("little-open").right() < at("caption-minimize").left());
+    assert!(at("little-back").left() < at("little-ardia-address").left());
+    assert!(at("little-ardia-address").right() < at("little-copy").left());
+}
+
+#[gpui::test]
 fn settings_search_rises_into_the_toolbar_row_only_where_no_window_buttons_sit(
     cx: &mut TestAppContext,
 ) {

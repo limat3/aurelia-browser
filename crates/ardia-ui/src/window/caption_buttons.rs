@@ -792,6 +792,7 @@ pub fn inked_caption_button(
 
 pub fn caption_buttons(
     first_light: [f32; 2],
+    window_width: f32,
     p: &Palette,
     platform: Platform,
     maximized: bool,
@@ -800,14 +801,16 @@ pub fn caption_buttons(
 ) -> Vec<AnyElement> {
     let shown = captions(platform, maximized, frame);
     let m = utility_metrics(&shown, platform);
+    let first = if platform == Platform::Windows {
+        window_width - utility_corner_width(platform, frame) + m.button / 2.0
+    } else {
+        first_light[0] - m.lead
+    };
     shown
         .into_iter()
         .enumerate()
         .map(|(index, control)| {
-            let center = [
-                first_light[0] - m.lead + index as f32 * m.pitch,
-                first_light[1],
-            ];
+            let center = [first + index as f32 * m.pitch, first_light[1]];
             let close = std::rc::Rc::clone(&close);
             if control.is_light() {
                 traffic_light(control, center, p.dark, close)
@@ -995,6 +998,15 @@ fn utility_metrics(shown: &[Control], platform: Platform) -> Metrics {
     } else {
         caption_metrics_of(platform)
     }
+}
+
+pub fn utility_corner_width(platform: Platform, frame: WindowFrame) -> f32 {
+    let shown = captions(platform, false, frame);
+    if platform != Platform::Windows || shown.is_empty() {
+        return 0.0;
+    }
+    let m = utility_metrics(&shown, platform);
+    CORNER_INSET + m.button + (shown.len() - 1) as f32 * m.pitch
 }
 
 pub fn utility_row_right(first_light: [f32; 2], platform: Platform, frame: WindowFrame) -> f32 {
