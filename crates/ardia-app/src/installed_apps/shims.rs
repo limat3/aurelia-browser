@@ -634,6 +634,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg_attr(windows, ignore = "these are Mac app folders, and Windows' folder times are too coarse here")]
     fn a_shown_page_never_waits_for_the_first_read_or_a_recheck() {
         let _scope = crate::control_scope::ControlScope::isolated();
         let scratch = tempfile::tempdir().unwrap();
