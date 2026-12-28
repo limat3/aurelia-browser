@@ -113,15 +113,27 @@ impl ChromeLayout {
         )
     }
 
-    pub(crate) fn reserve_slim_strip(&mut self, room: f32, trailing: bool) {
+    pub(crate) fn reserve_slim_strip(
+        &mut self,
+        side: ardia_state::settings::SlimStrip,
+        room: f32,
+        bar: f32,
+    ) {
+        use ardia_state::settings::SlimStrip;
         if self.page_full_screen {
             return;
         }
-        let taken = (room - self.frame.inset).max(0.0);
-        self.card.w = (self.card.w - taken).max(0.0);
-        if !trailing {
-            self.card.x += taken;
+        let card = self.card;
+        let (mut left, mut top) = (card.x, card.y.max(bar));
+        let (mut right, mut bottom) = (card.right(), card.bottom());
+        match side {
+            SlimStrip::Off => {}
+            SlimStrip::Left => left = left.max(room),
+            SlimStrip::Right => right = right.min(self.width - room),
+            SlimStrip::Top => top = top.max(bar + room),
+            SlimStrip::Bottom => bottom = bottom.min(self.height - room),
         }
+        self.card = Rect::new(left, top, (right - left).max(0.0), (bottom - top).max(0.0));
         self.unreserved_card = self.card;
         self.held = HeldPageSpans::new(self.card, self.card.w);
         if crate::window::caption_buttons::platform() != ardia_state::shortcuts::Platform::Mac {

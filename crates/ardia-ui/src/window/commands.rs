@@ -597,6 +597,10 @@ impl BrowserWindowView {
             crate::sidebar::search_tabs::open(self, window, cx);
             return;
         }
+        if id == crate::window::slim_strip::CUSTOMISE {
+            self.customise_slim(true, window, cx);
+            return;
+        }
         if crate::plugins::commands::is_action(id) {
             let private = crate::chrome_slots::private_window(self.window_id.as_str())
                 || self

@@ -476,7 +476,13 @@ pub fn on_launch_from(value: &str) -> OnLaunch {
         _ => OnLaunch::KeepWindowsAndTabs,
     }
 }
-pub const SLIM_STRIPS: Options = &[("off", "Off"), ("right", "Right"), ("left", "Left")];
+pub const SLIM_STRIPS: Options = &[
+    ("off", "Off"),
+    ("right", "Right"),
+    ("left", "Left"),
+    ("top", "Top"),
+    ("bottom", "Bottom"),
+];
 pub const SIDEBAR_SIDES: Options = &[("left", "Left"), ("right", "Right")];
 pub const SLEEPING_LOOKS: Options = &[
     ("normal", "Look normal"),
@@ -829,6 +835,12 @@ pub const ROWS: &[Row] = &[
     row("tabs.slimStrip", Tabs, "Layout", "Slim strip", Segmented("slimStrip", SLIM_STRIPS))
         .says("Tabs as a narrow row of icons. Point at it to see names and tools.")
         .keys("icons rail vertical tabs compact sidebar narrow thin"),
+    row("tabs.slimTopBar", Tabs, "Layout", "Top bar with the slim strip", Toggle("slimTopBar"))
+        .says("Address box and buttons above the page. It hides while you scroll down.")
+        .keys("address bar toolbar url bar buttons above slim strip"),
+    row("tabs.customizeSlimStrip", Tabs, "Layout", "Slim strip buttons", Button("Customize…", Act::Command(crate::window::slim_strip::CUSTOMISE)))
+        .says("Drag buttons onto the strip or the top bar. Turn the slim strip on first.")
+        .keys("customise customize toolbar buttons rearrange move drag pin icons"),
     row("tabs.wakeTabsWhenScrolling", Tabs, "Layout", "Wake sleeping tabs when scrolling", Toggle("wakeTabsWhenScrolling"))
         .says("The mouse wheel switches tabs in the slim strip. When off, it skips sleeping tabs.")
         .keys("mouse wheel scroll switch tabs asleep sleep slim strip"),

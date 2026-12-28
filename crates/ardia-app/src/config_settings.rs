@@ -149,7 +149,10 @@ pub const DESCRIBED: &[(&str, &str)] = &[
     ("slimStrip", "must be off, right, left, top or bottom"),
     ("slimStripWidth", "must be a number from 44 to 72"),
     ("slimStripOpen", "must be true or false"),
-    ("slimStripPins", "must be a list of strings"),
+    ("slimStripItems", "must be a list of strings"),
+    ("slimStripItemsWithBar", "must be a list of strings"),
+    ("slimBarItems", "must be a list of strings"),
+    ("slimTopBar", "must be true or false"),
     ("wakeTabsWhenScrolling", "must be true or false"),
     ("addressBarButtons", "must be hover or always"),
     (

@@ -1424,7 +1424,7 @@
   "synced": false
  },
  {
-  "key": "slimStripPins",
+  "key": "slimStripItems",
   "schema": {
    "type": "array",
    "items": {
@@ -1432,6 +1432,39 @@
    }
   },
   "default": [],
+  "writable": true,
+  "synced": true
+ },
+ {
+  "key": "slimStripItemsWithBar",
+  "schema": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "default": [],
+  "writable": true,
+  "synced": true
+ },
+ {
+  "key": "slimBarItems",
+  "schema": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "default": [],
+  "writable": true,
+  "synced": true
+ },
+ {
+  "key": "slimTopBar",
+  "schema": {
+   "type": "boolean"
+  },
+  "default": false,
   "writable": true,
   "synced": true
  },

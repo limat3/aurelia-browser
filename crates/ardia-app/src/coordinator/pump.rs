@@ -271,7 +271,7 @@ impl AppCoordinator {
                     .set_default(everywhere);
                 coordinator.note_lifecycle_settings();
             });
-            let hides = update.state.settings.hide_toolbar_while_scrolling;
+            let hides = update.state.settings.tracks_scroll_direction();
             self.post(move |coordinator| coordinator.sync_page_scroll_direction(hides));
         }
         if topics.intersects(Topics::SETTINGS | Topics::PROFILES) {

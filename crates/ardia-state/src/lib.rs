@@ -57,6 +57,7 @@ pub mod shared_hosts;
 mod shortcut_search;
 pub mod shortcuts;
 pub mod shown_tabs;
+pub mod slim_items;
 pub mod split_origins;
 pub mod splits;
 pub mod state;

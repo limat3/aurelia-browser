@@ -4375,7 +4375,9 @@ impl BrowserWindowView {
                 } else {
                     self.has_sidebar()
                 },
-                address: if self.state.toolbar_in_strip(id) {
+                address: if slim != SlimStrip::Off {
+                    crate::window::layout::AddressChrome::InSlimStrip
+                } else if self.state.toolbar_in_strip(id) {
                     crate::window::layout::AddressChrome::InStrip
                 } else {
                     crate::window::layout::AddressChrome::of(
@@ -4390,7 +4392,7 @@ impl BrowserWindowView {
             morph,
         );
         if slim != SlimStrip::Off {
-            computed.reserve_slim_strip(self.slim_room(), slim != SlimStrip::Left);
+            computed.reserve_slim_strip(slim, self.slim_room(), self.slim_bar_height(now));
         }
         self.layout = Some(computed);
         computed
@@ -5775,7 +5777,8 @@ impl BrowserWindowView {
         let toolbar_address_visible = if layout.toolbar_in_strip() {
             layout.strip.is_some() || strip_cover > layout.card.y
         } else {
-            !layout.sidebar_shows_address() && layout.toolbar > 0.0
+            self.slim_bar_height(now) > 0.0
+                || (!layout.sidebar_shows_address() && layout.toolbar > 0.0)
         };
         let shown_tabs = self.shown_split_panes();
         let shown_toolbar_tab =
@@ -6340,8 +6343,11 @@ impl BrowserWindowView {
         } else {
             Vec::new()
         };
-        let slim_strip =
-            crate::window::slim_strip::slim_strip(self, &chrome, maximized, frame, window, cx);
+        let slim_chrome = if root_replaced {
+            Vec::new()
+        } else {
+            crate::window::slim_strip::slim_chrome(self, &chrome, maximized, frame, window, cx)
+        };
         let root = div().id("browser-window");
         let body = crate::sidebar::drag::track_cross_window(root, &chrome)
             .key_context(
@@ -6589,7 +6595,7 @@ impl BrowserWindowView {
                     strip_cover,
                 ))
             })
-            .children(slim_strip.filter(|_| !root_replaced))
+            .children(slim_chrome)
             .children(corner_captions)
             .when(downloads_open || downloads_appear > 0.0, |this| {
                 this.child(

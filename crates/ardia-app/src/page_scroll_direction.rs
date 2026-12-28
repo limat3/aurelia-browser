@@ -45,7 +45,7 @@ impl AppCoordinator {
         self.store()
             .snapshot()
             .settings
-            .hide_toolbar_while_scrolling
+            .tracks_scroll_direction()
     }
 
     fn switch_page_scroll_direction(&self, tab: EngineTabId, on: bool) {

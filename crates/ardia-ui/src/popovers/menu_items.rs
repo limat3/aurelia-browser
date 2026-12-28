@@ -1731,6 +1731,25 @@ pub fn browser_layout_items(state: &BrowserState, window: &BrowserWindow) -> Vec
             .entry()
     };
     let mut address = Vec::new();
+    if is_slim {
+        address.push(
+            MenuItem::new("layout:slimTopBar", "Top Bar")
+                .icon(Icon::TopStrip)
+                .checked(s.slim_top_bar)
+                .msg(settings(
+                    SettingsPatch::new().set("slimTopBar", !s.slim_top_bar),
+                ))
+                .entry(),
+        );
+        address.push(
+            MenuItem::new("layout:customizeSlim", "Customize Buttons…")
+                .icon(Icon::Wrench)
+                .msg(Msg::Command(SharedString::new_static(
+                    crate::window::slim_strip::CUSTOMISE,
+                )))
+                .entry(),
+        );
+    }
     if in_sidebar && !minimal && !is_slim {
         address.push(
             MenuItem::new("layout:addressToolbar", "Address Bar in Toolbar")
@@ -1854,6 +1873,18 @@ pub fn browser_layout_items(state: &BrowserState, window: &BrowserWindow) -> Vec
                 "Slim Strip on Left",
                 Icon::HalfLeft,
                 SlimStrip::Left,
+            ),
+            slim_on(
+                "layout:slimTop",
+                "Slim Strip on Top",
+                Icon::TopStrip,
+                SlimStrip::Top,
+            ),
+            slim_on(
+                "layout:slimBottom",
+                "Slim Strip at Bottom",
+                Icon::InsetBottom,
+                SlimStrip::Bottom,
             ),
         ],
         address,

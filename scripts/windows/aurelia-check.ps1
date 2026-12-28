@@ -121,8 +121,11 @@ $config = New-Item -ItemType Directory -Force "$env:USERPROFILE\.config\aurelia"
 foreach ($bar in @(
     @{ name = "single-bar"; settings = @{ tabLayout = "top"; singleBar = $true } },
     @{ name = "slim-right"; settings = @{ slimStrip = "right" } },
-    @{ name = "slim-right-open"; settings = @{ slimStrip = "right"; slimStripOpen = $true; slimStripPins = @("extensions") } },
+    @{ name = "slim-right-open"; settings = @{ slimStrip = "right"; slimStripOpen = $true; slimStripItems = @("back", "reload", "search", "tabs", "playing", "extensions", "tools") } },
     @{ name = "slim-left"; settings = @{ slimStrip = "left"; slimStripWidth = 64 } },
+    @{ name = "slim-top-open"; settings = @{ slimStrip = "top"; slimStripOpen = $true } },
+    @{ name = "slim-bottom"; settings = @{ slimStrip = "bottom" } },
+    @{ name = "slim-bar"; settings = @{ slimStrip = "right"; slimTopBar = $true } },
     @{ name = "two-rows"; settings = @{ tabLayout = "top"; singleBar = $false } },
     @{ name = "frameless"; settings = @{ tabLayout = "top"; singleBar = $true; borderlessMode = $true; autoHideTabs = $true } })) {
   [System.IO.File]::WriteAllText("$config\config.json", (@{ settings = $bar.settings } | ConvertTo-Json))

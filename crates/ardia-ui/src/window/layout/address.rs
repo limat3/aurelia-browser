@@ -10,6 +10,7 @@ pub enum AddressChrome {
     Field,
     FieldHidden,
     InStrip,
+    InSlimStrip,
     Bare,
 }
 
@@ -39,7 +40,9 @@ pub enum ToolbarPlace {
 
 impl ToolbarPlace {
     pub(super) fn of(input: &LayoutInput) -> Self {
-        if !input.has_sidebar {
+        if input.address == AddressChrome::InSlimStrip {
+            ToolbarPlace::Nowhere
+        } else if !input.has_sidebar {
             ToolbarPlace::AbovePage
         } else if input.address == AddressChrome::Bare {
             ToolbarPlace::Nowhere

@@ -498,7 +498,10 @@ settings! {
     slim_strip: "slimStrip" => SlimStrip = SlimStrip::Off, any, true;
     slim_strip_width: "slimStripWidth" => f64 = SLIM_STRIP_WIDTH, slim_strip_width, true;
     slim_strip_open: "slimStripOpen" => bool = false, any, false;
-    slim_strip_pins: "slimStripPins" => Vec<String> = Vec::new(), any, true;
+    slim_strip_items: "slimStripItems" => Vec<String> = Vec::new(), any, true;
+    slim_strip_items_with_bar: "slimStripItemsWithBar" => Vec<String> = Vec::new(), any, true;
+    slim_bar_items: "slimBarItems" => Vec<String> = Vec::new(), any, true;
+    slim_top_bar: "slimTopBar" => bool = false, any, true;
     wake_tabs_when_scrolling: "wakeTabsWhenScrolling" => bool = false, any, true;
     address_bar_buttons: "addressBarButtons" => AddressBarButtons = AddressBarButtons::Hover, any, true;
     address_bar_action: "addressBarAction" => AddressBarAction = AddressBarAction::CopyLink, any, true;
@@ -701,6 +704,11 @@ impl Settings {
             .map_or(100, |(percent, _)| *percent)
     }
 
+    pub fn tracks_scroll_direction(&self) -> bool {
+        self.hide_toolbar_while_scrolling
+            || (self.slim_top_bar && self.slim_strip != SlimStrip::Off)
+    }
+
     pub fn frameless(&self) -> bool {
         self.borderless_mode && self.auto_hide_tabs
     }
@@ -873,7 +881,7 @@ mod tests {
         keys.dedup();
         assert_eq!(keys.len(), SETTINGS.len());
         assert_eq!(Settings::from_value(Some(&Value::Object(fields))), defaults);
-        assert_eq!(SETTINGS.len(), 172);
+        assert_eq!(SETTINGS.len(), 175);
         assert_eq!(SETTINGS.iter().filter(|s| !s.config_file).count(), 20);
     }
 

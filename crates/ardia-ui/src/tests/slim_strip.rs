@@ -3,12 +3,13 @@ use std::time::Duration;
 use ardia_state::TabId;
 use ardia_state::settings::SettingsPatch;
 use ardia_state::shortcuts::Platform;
+use ardia_state::slim_items::SlimItem;
 use gpui::{ScrollDelta, ScrollEvent, TestAppContext, point, px};
 
 use super::support::{Browser, DrawnPlatform, SteppedClock, hover};
 use crate::sidebar::motion_clock;
 use crate::window::layout::ChromeLayout;
-use crate::window::slim_strip::{CLOSE_AFTER, OPEN_AFTER, PANEL};
+use crate::window::slim_strip::{BAR, CLOSE_AFTER, CUSTOMISE, OPEN_AFTER, PANEL, UNDER};
 
 const SLID: Duration = Duration::from_millis(400);
 
@@ -35,6 +36,13 @@ fn wheel(browser: &Browser, cx: &mut TestAppContext, over: &'static str, up: f32
         ..ScrollEvent::default()
     });
     visual.run_until_parked();
+}
+
+fn card(browser: &Browser, cx: &mut TestAppContext) -> crate::window::layout::Rect {
+    browser
+        .view(cx, |view| view.chrome_layout())
+        .expect("a laid out window")
+        .card
 }
 
 fn width(browser: &Browser, cx: &mut TestAppContext) -> f32 {
@@ -140,4 +148,60 @@ fn the_wheel_switches_tabs_and_passes_sleeping_ones(cx: &mut TestAppContext) {
     settle(&browser, cx);
     wheel(&browser, cx, "slim-list", -60.0);
     assert_eq!(browser.active(), after, "a sleeping tab is skipped");
+}
+
+#[gpui::test]
+fn the_top_and_bottom_strips_open_one_line_and_show_the_tab_pointed_at(cx: &mut TestAppContext) {
+    let _drawn = DrawnPlatform::on(cx, Platform::Windows);
+    let _clock = SteppedClock::start();
+    let browser = Browser::open(cx);
+    let top = slim(&browser, cx, "top");
+    assert_eq!(top.card.y, 52.0);
+    let bottom = slim(&browser, cx, "bottom");
+    assert_eq!(bottom.card.bottom(), bottom.height - 52.0);
+    browser.patch(cx, SettingsPatch::new().set("slimStripOpen", true));
+    settle(&browser, cx);
+    assert_eq!(card(&browser, cx).bottom(), bottom.height - 52.0 - UNDER);
+    assert!(browser.bounds(cx, "slim-field").is_some());
+
+    let tab = browser.drawn(cx, "slim-list").origin + point(px(20.0), px(26.0));
+    hover(&mut browser.visual(cx), tab);
+    settle(&browser, cx);
+    assert!(browser.bounds(cx, "slim-tab-info").is_some());
+}
+
+#[gpui::test]
+fn the_top_bar_holds_the_address_and_the_window_buttons(cx: &mut TestAppContext) {
+    let _drawn = DrawnPlatform::on(cx, Platform::Windows);
+    let _clock = SteppedClock::start();
+    let browser = Browser::open(cx);
+    browser.patch(cx, SettingsPatch::new().set("slimTopBar", true));
+    let right = slim(&browser, cx, "right");
+    assert_eq!(right.card.y, BAR);
+    let bar = browser.drawn(cx, "slim-bar");
+    let close = browser.drawn(cx, "caption-close");
+    assert!(bar.contains(&close.center()), "{bar:?} {close:?}");
+    assert!(browser.drawn(cx, "slim-address").size.width > px(200.0));
+    assert!(browser.bounds(cx, "slim-search").is_none());
+}
+
+#[gpui::test]
+fn customize_adds_a_button_and_done_leaves(cx: &mut TestAppContext) {
+    let _drawn = DrawnPlatform::on(cx, Platform::Windows);
+    let _clock = SteppedClock::start();
+    let browser = Browser::open(cx);
+    slim(&browser, cx, "right");
+    browser.run(cx, CUSTOMISE);
+    settle(&browser, cx);
+    assert!(browser.bounds(cx, "slim-tray").is_some());
+    browser.click(cx, "slim-chip:history");
+    settle(&browser, cx);
+    let shown = |browser: &Browser| browser.state().settings.shows_slim_item(SlimItem::History);
+    assert!(shown(&browser));
+    browser.click(cx, "slim-reset");
+    settle(&browser, cx);
+    assert!(!shown(&browser));
+    browser.click(cx, "slim-done");
+    settle(&browser, cx);
+    assert!(browser.bounds(cx, "slim-tray").is_none());
 }

@@ -3039,7 +3039,7 @@ impl AppCoordinator {
         let Some(down) = down else {
             return;
         };
-        let hides = self.store.snapshot().settings.hide_toolbar_while_scrolling;
+        let hides = self.store.snapshot().settings.tracks_scroll_direction();
         let hidden = down && hides;
         let was_hidden = std::mem::replace(
             &mut self.bridge.lock().runtime_mut(&state_tab).scrolled_down,

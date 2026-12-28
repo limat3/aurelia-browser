@@ -252,7 +252,7 @@ pub fn items_fitting(row: &toolbar::ToolbarRow, room: f32) -> usize {
     (((room + row.item_gap) / pitch).floor().max(0.0)) as usize
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct TrailingItems {
     pub bookmarks: bool,
     pub cast: bool,
@@ -1538,6 +1538,7 @@ pub enum PaneRow {
     Upper,
     Leading,
     Strip,
+    Address,
 }
 
 impl PaneRow {
@@ -1601,7 +1602,8 @@ fn stock_pane_bar(
 ) -> AnyElement {
     let row = &toolbar::themed_row(c.state.settings.compact_toolbar);
     let tab = pane.tab.map(|t| t.as_ref());
-    let in_strip = pane.row == PaneRow::Strip;
+    let bare = pane.row == PaneRow::Address;
+    let in_strip = bare || pane.row == PaneRow::Strip;
     let ink = ink_for(c, tab.filter(|_| !in_strip));
     let trail = new_tab_trail(c, tab, pane.in_split, pane.owns_incognito);
     let bar = Bar {
@@ -1647,7 +1649,15 @@ fn stock_pane_bar(
         if sidebar_toggle {
             plan.slide_toggle(row, drift);
         }
-        if !pane.in_split {
+        if bare {
+            plan.items = TrailingItems::default();
+            plan.trailing = trailing_layout(row, 0, c.layout.frame.radius);
+            plan.trailing.items_width = 0.0;
+            plan.trailing.field_right = 0.0;
+            plan.field_left = 0.0;
+            plan.navigation_left = None;
+            plan.field_width = width;
+        } else if !pane.in_split {
             plan.reserve_plugins(c, tab);
         }
         plan
@@ -1843,7 +1853,9 @@ fn stock_pane_bar(
         }
         controls.children(reload)
     };
-    controls = trailing::leading(c, tab, &plan, controls, navigation);
+    if !bare {
+        controls = trailing::leading(c, tab, &plan, controls, navigation);
+    }
     if show_field && (tab.is_none() || is_new_tab_page(tab)) && edge.incognito > 0.0 {
         controls = controls.child(
             div()
@@ -2028,6 +2040,39 @@ pub fn strip_toolbar(c: &Chrome, left: f32, width: f32) -> AnyElement {
             },
             &feed,
         ))
+        .into_any_element()
+}
+
+pub(crate) fn slim_address(c: &Chrome, width: f32, height: f32) -> AnyElement {
+    let row = toolbar::row(c.state.settings.compact_toolbar);
+    div()
+        .debug_selector(|| "slim-address".into())
+        .relative()
+        .flex_none()
+        .w(px(width))
+        .h(px(height))
+        .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+        .child(
+            div()
+                .absolute()
+                .left_0()
+                .top(px(height / 2.0 - row.center))
+                .w(px(width))
+                .h(px(row.height))
+                .child(pane_bar(
+                    c,
+                    PaneBar {
+                        tab: c.active,
+                        left: 0.0,
+                        width,
+                        row: PaneRow::Address,
+                        owns_incognito: false,
+                        in_split: false,
+                        focused: true,
+                    },
+                    &ToolbarFeed::default(),
+                )),
+        )
         .into_any_element()
 }
 

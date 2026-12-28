@@ -55,6 +55,8 @@
   "tabs.layout": ["vertical tabs", "horizontal tabs", "top tabs", "sidebar"],
   "tabs.sidebarSide": ["right", "left", "side", "position", "flip", "mirror", "sidebar on the right", "right sidebar", "arc"],
   "tabs.slimStrip": ["icons", "rail", "vertical tabs", "compact sidebar", "narrow", "thin"],
+  "tabs.slimTopBar": ["address bar", "toolbar", "url bar", "buttons above", "slim strip"],
+  "tabs.customizeSlimStrip": ["customise", "customize toolbar", "rearrange", "move buttons", "drag", "pin icons"],
   "tabs.wakeTabsWhenScrolling": ["mouse wheel", "scroll", "switch tabs", "asleep", "sleep", "slim strip"],
   "tabs.autoHideTabs": ["hide tabs", "hide sidebar", "show sidebar", "toggle sidebar", "sidebar shortcut", "cmd s", "change shortcut", "hide tab bar", "tab strip", "top tabs", "focus mode", "full screen", "zen", "window edge", "slide", "one window"],
   "appearance.hideToolbarWhileScrolling": ["hide toolbar", "auto hide toolbar", "toolbar hides", "address bar hides", "collapse", "compact", "scroll", "shrink", "shrinking", "address bar shrinks", "toolbar shrinks", "page shifts", "page jumps"],
