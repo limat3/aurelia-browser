@@ -103,6 +103,7 @@
   "appearance.glassTint": ["liquid glass", "tint", "strength", "intensity", "colour", "color", "glossy", "tint amount", "profile colour", "theme", "tint glass with the profile colour"],
   "appearance.elementOutlines": ["outline", "outlines", "border", "borders", "edge", "stroke", "ring", "flat", "arc", "pinned tiles", "top apps", "address field", "clean"],
   "appearance.extendWebsiteColor": ["theme color", "tint", "colour"],
+  "appearance.followFrameShellColors": ["wallpaper", "frameshell", "colour", "theme", "background", "accent", "dynamic"],
   "appearance.selectedTabGlow": ["glow", "shadow", "halo", "highlight", "selected tab", "active tab"],
   "appearance.selectedTopApp": ["ring", "outline", "outlined", "border", "fill", "filled", "top apps", "pinned tile", "pinned tab", "selected tile", "active tile", "white ring", "classic"],
   "appearance.appIcon": ["dock icon", "taskbar icon", "window icon", "logo"],

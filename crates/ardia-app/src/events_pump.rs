@@ -1101,6 +1101,7 @@ impl AppCoordinator {
                 fullscreen,
             } => {
                 if let Some(tab) = self.state_tab(tab) {
+                    self.fly_video_full_screen(&tab, fullscreen);
                     self.dispatch_quietly(Action::UpdatePage {
                         tab,
                         update: PageUpdate {

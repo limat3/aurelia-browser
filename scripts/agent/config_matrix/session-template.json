@@ -47,6 +47,7 @@
   "warnBeforeMovingTabsToProfile": true,
   "shareTabsAcrossWindows": false,
   "extendWebsiteColor": true,
+  "followFrameShellColors": true,
   "cmdClickCreatesTabGroup": false,
   "optShiftClickOpensInGroup": true,
   "peekModifier": "shift",

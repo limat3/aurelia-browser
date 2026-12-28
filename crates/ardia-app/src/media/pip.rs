@@ -18,6 +18,7 @@ impl AppCoordinator {
             }
             bridge.media.book.set_pip(&tab, state.active)
         };
+        self.fly_video_out(&tab, state.active);
         if !changed {
             return;
         }

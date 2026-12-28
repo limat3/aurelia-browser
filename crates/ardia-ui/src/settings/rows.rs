@@ -145,6 +145,7 @@ pub enum When {
     Always,
     Unavailable,
     MacOnly,
+    WindowsOnly,
     Sidebar,
     TopTabs,
     SlimStrip,
@@ -254,6 +255,10 @@ impl Row {
         match self.when {
             When::Unavailable => false,
             When::MacOnly => ardia_state::platform::Platform::current().is_mac(),
+            When::WindowsOnly => {
+                ardia_state::platform::Platform::current()
+                    == ardia_state::platform::Platform::Windows
+            }
             When::GlassAvailable | When::Glass => crate::look::liquid_glass_available(),
             When::WebKitOffered | When::AutomaticEngine | When::WebKitInUse => system.webkit,
             When::NotDefaultBrowser => system.default_browser.is_some(),
@@ -318,6 +323,7 @@ impl Row {
             When::Always
             | When::Unavailable
             | When::MacOnly
+            | When::WindowsOnly
             | When::GlassAvailable
             | When::WebKitOffered
             | When::LoginItems
@@ -1013,6 +1019,10 @@ pub const ROWS: &[Row] = &[
         .keys("outline outlines border borders edge stroke ring flat arc pinned tiles top apps address field clean"),
     row("appearance.extendWebsiteColor", Appearance, "Look", "Extend website color into tab bar", Toggle("extendWebsiteColor"))
         .keys("theme color tint colour"),
+    row("appearance.followFrameShellColors", Appearance, "Look", "Match FrameShell's wallpaper colors", Toggle("followFrameShellColors"))
+        .explains("Colors the whole browser like your wallpaper while FrameShell runs. Website colors pause meanwhile.")
+        .keys("wallpaper frameshell colour theme background accent dynamic")
+        .when(When::WindowsOnly, ""),
     row("appearance.selectedTabGlow", Appearance, "Look", "Glow around the selected tab", Popup("selectedTabGlow", GLOWS))
         .says("Full is Dia's.")
         .keys("glow shadow halo highlight selected tab active tab"),

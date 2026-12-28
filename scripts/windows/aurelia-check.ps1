@@ -151,6 +151,106 @@ foreach ($bar in @(
   Save-Page "$($bar.name)-page" "https://limat3.github.io/aurelia-business-solutions/" 6
   Stop-Aurelia
 }
+Add-Type @'
+using System;
+using System.Runtime.InteropServices;
+public static class Inputs {
+  [DllImport("user32.dll")] public static extern bool SystemParametersInfo(uint action, uint size, IntPtr value, uint how);
+  [DllImport("user32.dll")] public static extern void mouse_event(uint what, int x, int y, uint data, IntPtr extra);
+  [DllImport("user32.dll")] public static extern void keybd_event(byte key, byte scan, uint what, IntPtr extra);
+}
+'@
+[void][Inputs]::SystemParametersInfo(0x1043, 0, [IntPtr]1, 0)
+
+function Send-Key([byte]$key) {
+  [Inputs]::keybd_event($key, 0, 0, [IntPtr]::Zero)
+  [Inputs]::keybd_event($key, 0, 2, [IntPtr]::Zero)
+}
+
+function Save-Frames([string]$name, [int]$count = 20) {
+  $size = [System.Windows.Forms.SystemInformation]::VirtualScreen
+  $frames = @()
+  $clock = [System.Diagnostics.Stopwatch]::StartNew()
+  foreach ($frame in 1..$count) {
+    $picture = New-Object System.Drawing.Bitmap $size.Width, $size.Height
+    $canvas = [System.Drawing.Graphics]::FromImage($picture)
+    $at = $clock.ElapsedMilliseconds
+    $canvas.CopyFromScreen($size.Location, [System.Drawing.Point]::Empty, $size.Size)
+    $canvas.Dispose()
+    $frames += @{ at = $at; picture = $picture }
+    Start-Sleep -Milliseconds 25
+  }
+  $wide = 480
+  $high = [int]($wide * $size.Height / $size.Width)
+  $sheet = New-Object System.Drawing.Bitmap ($wide * 4), (($high + 20) * [int][Math]::Ceiling($count / 4))
+  $canvas = [System.Drawing.Graphics]::FromImage($sheet)
+  $font = New-Object System.Drawing.Font "Segoe UI", 10
+  foreach ($i in 0..($count - 1)) {
+    $x = ($i % 4) * $wide
+    $y = [int][Math]::Floor($i / 4) * ($high + 20)
+    $canvas.DrawString("$($frames[$i].at) ms", $font, [System.Drawing.Brushes]::White, $x, $y)
+    $canvas.DrawImage($frames[$i].picture, $x, $y + 20, $wide, $high)
+    $frames[$i].picture.Dispose()
+  }
+  $canvas.Dispose()
+  $sheet.Save("$out\$name.png")
+  $sheet.Dispose()
+}
+
+$frameshell = New-Item -ItemType Directory -Force "$env:APPDATA\FrameShell"
+$stand = "$env:RUNNER_TEMP\frameshell.exe"
+[System.IO.File]::WriteAllText("$frameshell\colors.json", '{"bg":"#102A1E","accent":"#6FD39A","text":"#EAF7EF"}')
+$code = 'public static class Stand { public static void Main() { var form = new System.Windows.Forms.Form(); form.ShowInTaskbar = false; form.Opacity = 0; System.Windows.Forms.Application.Run(form); } }'
+powershell.exe -NoProfile -Command "Add-Type -TypeDefinition '$code' -ReferencedAssemblies System.Windows.Forms, System.Drawing -OutputAssembly '$stand' -OutputType WindowsApplication"
+$shell = Start-Process $stand -PassThru
+[System.IO.File]::WriteAllText("$config\config.json", (@{ settings = @{ slimStrip = "right"; slimTopBar = $true } } | ConvertTo-Json))
+Clear-Desktop
+Start-Process "$app\Aurelia.exe" -RedirectStandardError "$out\wallpaper.txt"
+Start-Sleep -Seconds 10
+Save-Screen "wallpaper-1-new-tab"
+Save-Page "wallpaper-2-settings" "ardia://settings/appearance"
+[System.IO.File]::WriteAllText("$frameshell\colors.json", '{"bg":"#F3E6D8","accent":"#A8442A","text":"#2B1A12"}')
+Save-Frames "wallpaper-3-change" 16
+Save-Page "wallpaper-4-light" "https://limat3.github.io/aurelia-business-solutions/" 6
+Stop-Process -Id $shell.Id -Force
+Start-Sleep -Seconds 3
+Save-Screen "wallpaper-5-frameshell-closed"
+
+[System.IO.File]::WriteAllText("$out\video.html", @'
+<!doctype html><title>Video check</title>
+<body style="margin:0;background:#f4f4f4;font:20px Segoe UI"><h1 style="margin:24px 60px">Video check</h1>
+<video muted autoplay playsinline style="width:560px;height:315px;margin-left:60px;background:#000"></video><p style="margin:24px 60px">Text under the video</p>
+<script>
+const canvas = Object.assign(document.createElement("canvas"), { width: 1280, height: 720 }), pen = canvas.getContext("2d"), video = document.querySelector("video");
+let step = 0;
+setInterval(() => {
+  pen.fillStyle = "#1d4ed8"; pen.fillRect(0, 0, 1280, 720);
+  pen.strokeStyle = "#facc15"; pen.lineWidth = 24; pen.strokeRect(12, 12, 1256, 696);
+  pen.fillStyle = "#fff"; pen.font = "160px Segoe UI"; pen.fillText(String(++step), 480, 420);
+}, 33);
+video.srcObject = canvas.captureStream(30);
+addEventListener("keydown", (event) => {
+  if (event.key === "f") document.fullscreenElement ? document.exitFullscreen() : video.requestFullscreen();
+  if (event.key === "p") (document.pictureInPictureElement ? document.exitPictureInPicture() : video.requestPictureInPicture()).catch((problem) => document.querySelector("p").textContent = problem);
+});
+</script>
+'@)
+Save-Page "video-1-page" "file:///$("$out\video.html".Replace('\', '/'))" 4
+[System.Windows.Forms.Cursor]::Position = New-Object System.Drawing.Point 420, 420
+[Inputs]::mouse_event(2, 0, 0, 0, [IntPtr]::Zero)
+[Inputs]::mouse_event(4, 0, 0, 0, [IntPtr]::Zero)
+Start-Sleep -Seconds 1
+foreach ($move in @(
+    @{ name = "video-2-full-screen"; key = 0x46 },
+    @{ name = "video-3-back-from-full-screen"; key = 0x46 },
+    @{ name = "video-4-pop-out"; key = 0x50 },
+    @{ name = "video-5-back-from-pop-out"; key = 0x50 })) {
+  Send-Key $move.key
+  Save-Frames $move.name
+  Start-Sleep -Seconds 2
+  Save-Screen "$($move.name)-after"
+}
+Stop-Aurelia
 if (-not (Test-Path "$own\Aurelia Built-in Extensions\*")) { $problems += "SpeedCraft didn't install with the first window" }
 Invoke-Quietly "$app\unins000.exe"
 if (Test-Path "$app\Aurelia.exe") { $problems += "uninstalling left Aurelia.exe behind" }

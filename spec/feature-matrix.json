@@ -670,6 +670,13 @@
       "iphone": "desktop-only:desktop-sidebar-and-toolbar-layout",
       "android": "desktop-only:desktop-sidebar-and-toolbar-layout"
     },
+    "followFrameShellColors": {
+      "macos": "not-applicable:frameshell-is-a-windows-program",
+      "windows": "implemented",
+      "linux": "not-applicable:frameshell-is-a-windows-program",
+      "iphone": "desktop-only:desktop-windowing",
+      "android": "desktop-only:desktop-windowing"
+    },
     "glassTintAmount": {
       "macos": "implemented",
       "windows": "not-applicable:liquid-glass-is-an-apple-material",

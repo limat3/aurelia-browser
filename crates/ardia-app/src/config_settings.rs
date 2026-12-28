@@ -55,6 +55,7 @@ pub const DESCRIBED: &[(&str, &str)] = &[
     ("tabReorderHaptics", "must be true or false"),
     ("swipeBetweenTabs", "must be true or false"),
     ("extendWebsiteColor", "must be true or false"),
+    ("followFrameShellColors", "must be true or false"),
     ("cmdClickCreatesTabGroup", "must be true or false"),
     ("optShiftClickOpensInGroup", "must be true or false"),
     ("peekModifier", "must be alt, shift or off"),

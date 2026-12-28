@@ -1177,7 +1177,11 @@ pub fn profile_name_color(look: ProfileLook<'_>, dark: bool) -> RgbaColor {
 
 impl Theme {
     pub fn preset(family: ThemeFamily, dark: bool) -> Self {
-        let roles = crate::theme_file::base_roles(family == ThemeFamily::Incognito || dark);
+        let roles = if family == ThemeFamily::Incognito && crate::wallpaper::shown().is_some() {
+            *tokens::roles(true)
+        } else {
+            crate::theme_file::base_roles(family == ThemeFamily::Incognito || dark)
+        };
         let spec = family.preset().map(ProfileColor::spec);
         let neutral = spec.is_none_or(|s| s.is_neutral());
         let tint_color = spec.map_or(INCOGNITO_TINT, |s| {
@@ -1326,6 +1330,8 @@ impl Theme {
     ) -> Self {
         if incognito {
             Theme::incognito()
+        } else if let Some(colors) = crate::wallpaper::shown() {
+            colors.theme(color)
         } else {
             Theme::for_profile(color, theme, app_dark, source, adapt_text_to_color)
         }
@@ -1988,7 +1994,10 @@ mod tests {
                 for window in [window.clone(), window.high_contrast()] {
                     let sidebar = window.sidebar_ink();
                     assert!(!sidebar.dark(), "{rgb:x} {mode:?}");
-                    assert_eq!(sidebar.roles.text_primary, tokens::roles(false).text_primary);
+                    assert_eq!(
+                        sidebar.roles.text_primary,
+                        tokens::roles(false).text_primary
+                    );
                     assert_eq!(sidebar.roles.mark, tokens::roles(false).mark);
                     assert!(sidebar.pinned_divider.luminance() < 0.02);
                     assert_eq!(sidebar.row_selected_text, RgbaColor::BLACK);

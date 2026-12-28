@@ -16,6 +16,7 @@ pub mod theme_file;
 mod theme_hue;
 pub mod theme_look;
 pub mod tokens;
+pub mod wallpaper;
 mod window_treatment;
 pub mod winter_icon;
 

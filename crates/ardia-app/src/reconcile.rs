@@ -371,6 +371,8 @@ impl AppCoordinator {
         self.apply_pip_close_pauses_video(state.settings.pip_close_pauses_video, &engine);
         self.apply_pip_glass(state.settings.liquid_glass_enabled(), &engine);
         self.apply_pip_captions(&state.settings, engine.as_ref());
+        self.follow_wallpaper_colors(state.settings.follow_frame_shell_colors);
+        self.start_video_flights();
         self.sync_global_hotkey();
         self.apply_command_scroll_zoom(state.settings.command_scroll_zoom);
         self.apply_mouse_gestures(state.settings.mouse_gestures);

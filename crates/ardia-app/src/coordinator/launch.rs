@@ -50,6 +50,7 @@ impl AppCoordinator {
             })
             .unwrap_or_else(|| Launch::loader(self, data_dir, scratch)());
         self.start_plugins_v3(data_dir, launch);
+        self.follow_wallpaper_colors(self.store().snapshot().settings.follow_frame_shell_colors);
         crate::config_problems::start(self);
         crate::config_theme::start(self, config_dir);
         ardia_telemetry::counts::add(

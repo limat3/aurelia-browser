@@ -470,6 +470,15 @@
   "synced": true
  },
  {
+  "key": "followFrameShellColors",
+  "schema": {
+   "type": "boolean"
+  },
+  "default": true,
+  "writable": true,
+  "synced": true
+ },
+ {
   "key": "cmdClickCreatesTabGroup",
   "schema": {
    "type": "boolean"

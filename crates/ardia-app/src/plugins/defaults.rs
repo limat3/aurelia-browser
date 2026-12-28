@@ -35,6 +35,7 @@ pub const CONFIG_SETTING_KEYS: &[&str] = &[
     "tabReorderHaptics",
     "swipeBetweenTabs",
     "extendWebsiteColor",
+    "followFrameShellColors",
     "cmdClickCreatesTabGroup",
     "optShiftClickOpensInGroup",
     "peekModifier",

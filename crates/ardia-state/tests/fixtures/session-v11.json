@@ -760,6 +760,7 @@
   "engineSwitchCarriesSiteData": true,
   "engineSwitchKeepsPage": true,
   "extendWebsiteColor": true,
+  "followFrameShellColors": true,
   "extensionSearchEngines": [],
   "extensionSidePanelWidth": 360,
   "fadeUnloadedTabs": false,

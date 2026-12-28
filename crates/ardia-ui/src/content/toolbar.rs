@@ -142,7 +142,11 @@ pub fn ink(c: &Chrome) -> ToolbarInk {
 pub fn ink_for(c: &Chrome, tab: Option<&Tab>) -> ToolbarInk {
     let p = c.p;
     let site = tab
-        .filter(|tab| c.state.settings.extend_website_color && !tab.url.is_empty())
+        .filter(|tab| {
+            c.state.settings.extend_website_color
+                && !tab.url.is_empty()
+                && ardia_theme::wallpaper::shown().is_none()
+        })
         .and_then(|tab| {
             if c.host.reader_status(&tab.id).active {
                 Some(crate::pages::reader::reader_ground(c.look.dark))

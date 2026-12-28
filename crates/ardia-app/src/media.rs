@@ -207,6 +207,9 @@ impl AppCoordinator {
             EngineEvent::LoadingChanged { tab, loading } => {
                 if let Some(tab) = self.state_tab(*tab) {
                     self.waking_load_changed(&tab, *loading);
+                    if !loading {
+                        self.watch_video_place(&tab);
+                    }
                 }
             }
             _ => {}

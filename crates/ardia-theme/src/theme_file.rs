@@ -430,6 +430,9 @@ fn current_base() -> Option<Arc<Base>> {
 }
 
 fn unlayered_roles(dark: bool) -> ColorRoles {
+    if let Some(roles) = crate::wallpaper::roles_for(dark) {
+        return roles;
+    }
     match current_base() {
         Some(base) => base.palettes[usize::from(dark)],
         None => *tokens::roles(dark),

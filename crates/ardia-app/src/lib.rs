@@ -277,6 +277,8 @@ pub mod update_cadence;
 pub use platform::updater;
 pub mod updater_progress;
 pub mod user_scripts;
+mod video_flight;
+mod wallpaper_colors;
 pub mod webui_import;
 pub mod window_corner;
 pub mod window_frames;

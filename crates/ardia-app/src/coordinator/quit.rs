@@ -44,6 +44,7 @@ impl AppCoordinator {
 
     pub fn stop_extras(&self) {
         crate::config_theme::stop();
+        crate::wallpaper_colors::stop();
         let scripts = self.user_scripts.lock().take();
         if let Some(scripts) = scripts {
             scripts.stop();
