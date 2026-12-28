@@ -207,4 +207,6 @@ jobs:
         run: scripts/windows/engine/merge-engine.sh
       - name: Tell the owner when it couldn't be merged
         if: failure()
-        run: scripts/windows/engine/tell-owner.sh "Security update stuck: $GITHUB_REF_NAME" "The new engine couldn't be merged by itself. Please have a look at $RUN"
+        run: |
+          scripts/windows/engine/tell-owner.sh "Security update stuck: $GITHUB_REF_NAME" \
+            "The new engine couldn't be merged by itself. Please have a look at $RUN"
