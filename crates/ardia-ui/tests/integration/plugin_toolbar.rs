@@ -381,7 +381,10 @@ fn crowded_trailing_actions_scroll_without_swiping_tabs_or_covering_leading_cont
             let field = browser.bounds(cx, "url-field").unwrap();
             let first = browser.bounds(cx, "tool-0").unwrap();
             assert!(field.right() <= scroll.origin.x);
-            assert!(scroll.size.width >= first.size.width);
+            assert!(
+                scroll.size.width >= first.size.width,
+                "{layout:?} {compact} {scroll:?} {first:?} {field:?}"
+            );
             assert!(first.right() <= scroll.right());
             assert!(scroll.size.width < 28. * first.size.width);
             let leading = browser.bounds(cx, "extra-action").unwrap();

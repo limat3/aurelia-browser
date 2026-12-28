@@ -69,6 +69,7 @@ fn little_ardia_trailing_controls_stay_clear_of_the_window_resize_corner(cx: &mu
 
 #[gpui::test]
 fn a_square_little_ardia_window_keeps_its_card_inset_trailing_edge(cx: &mut TestAppContext) {
+    let _mac = super::support::DrawnPlatform::on(cx, ardia_state::platform::Platform::Mac);
     let handle = little_with_profiles(cx, Some(WindowCorner::same(0.0)), 2);
     let mut visual = VisualTestContext::from_window(handle.into(), cx);
     visual.run_until_parked();

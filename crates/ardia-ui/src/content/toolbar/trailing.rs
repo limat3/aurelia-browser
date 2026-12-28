@@ -110,6 +110,10 @@ impl ToolbarPlan {
             let pitch = row.extension_button + row.item_gap;
             let more = ((room - single.field_right) / pitch).floor() as usize;
             self.trailing = trailing_layout(row, count + 1 + more, radius);
+            let clipped = toolbar::REGULAR.extension_button - self.trailing.items_width;
+            let widened = clipped.min(room - self.trailing.field_right).max(0.);
+            self.trailing.items_width += widened;
+            self.trailing.field_right += widened;
         } else if count == 0 && end >= minimum + row.button + single.field_right {
             self.navigation_left = Some(0.);
             self.field_left = row.button;
