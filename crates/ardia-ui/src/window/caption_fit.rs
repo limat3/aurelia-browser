@@ -91,6 +91,9 @@ pub fn window_controls_beside_card(
 }
 
 pub fn corner_holds_captions(c: &Chrome, platform: Platform) -> bool {
+    if c.layout.toolbar_in_strip() {
+        return true;
+    }
     c.layout.caption_corner.is_some_and(|corner| {
         platform != Platform::Linux || linux_corner_on_its_bar(c, corner).is_some()
     })

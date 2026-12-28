@@ -179,6 +179,7 @@ mod sidebar_rows;
 mod sidebar_scale;
 mod sidebar_scroll_clip;
 mod sidebar_scrolling;
+mod single_bar;
 mod site;
 mod site_engines;
 mod sleeping_titles;

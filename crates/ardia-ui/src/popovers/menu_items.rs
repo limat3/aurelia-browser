@@ -1752,10 +1752,27 @@ pub fn browser_layout_items(state: &BrowserState, window: &BrowserWindow) -> Vec
                 .entry(),
         );
     }
+    if !in_sidebar && !minimal {
+        address.push(
+            MenuItem::new("layout:singleBar", "Single Bar")
+                .checked(s.single_bar)
+                .msg(settings(
+                    SettingsPatch::new().set("singleBar", !s.single_bar),
+                ))
+                .entry(),
+        );
+    }
     let mut shown = vec![
+        MenuItem::new("layout:frameless", "Frameless")
+            .icon(Icon::Expand)
+            .checked(s.frameless())
+            .msg(settings(ardia_state::settings::Settings::frameless_patch(
+                !s.frameless(),
+            )))
+            .entry(),
         MenuItem::new("layout:autoHide", "Auto-Hide Tabs")
             .icon(Icon::Eye)
-            .checked(!state.sidebar_shown(window.id.as_str()) && in_sidebar)
+            .checked(state.auto_hides_tabs(window.id.as_str()))
             .shortcut(hint(state, "toggleSidebar"))
             .msg(store(Action::ToggleSidebar {
                 window: window.id.clone(),

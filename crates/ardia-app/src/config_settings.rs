@@ -145,6 +145,7 @@ pub const DESCRIBED: &[(&str, &str)] = &[
     ("pageScrollBars", "must be system or thin"),
     ("addressBar", "must be toolbar or sidebar"),
     ("compactToolbar", "must be true or false"),
+    ("singleBar", "must be true or false"),
     ("addressBarButtons", "must be hover or always"),
     (
         "addressBarAction",

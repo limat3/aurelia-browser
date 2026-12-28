@@ -499,10 +499,12 @@ fn next_launch_ids() -> IdGen {
 }
 
 pub fn fresh_state() -> BrowserState {
-    BrowserState::from_session(
+    let mut state = BrowserState::from_session(
         SessionData::fresh(LoadOptions::default()),
         ardia_state::store::now_ms(),
-    )
+    );
+    Arc::make_mut(&mut state.settings).single_bar = false;
+    state
 }
 
 impl MockUiHost {

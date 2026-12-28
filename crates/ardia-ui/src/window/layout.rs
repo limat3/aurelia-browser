@@ -432,7 +432,7 @@ fn docked_layout(input: LayoutInput, morph: FloatMorph) -> ChromeLayout {
                 lights::TOP_STRIP_CENTER[1] + rect.y,
             ]
         });
-        return ChromeLayout {
+        let mut out = ChromeLayout {
             layout: input.layout,
             width,
             height,
@@ -481,6 +481,10 @@ fn docked_layout(input: LayoutInput, morph: FloatMorph) -> ChromeLayout {
             float_morph: 0.0,
             float_peek: 0.0,
         };
+        if toolbar_place == ToolbarPlace::InStrip {
+            out.caption_corner = out.caption_corner.and(out.strip_corner(out.card.y));
+        }
+        return out;
     }
     let dock = ease(input.dock);
     let peek = ease(input.peek);

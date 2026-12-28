@@ -4367,11 +4367,15 @@ impl BrowserWindowView {
                 } else {
                     self.has_sidebar()
                 },
-                address: crate::window::layout::AddressChrome::of(
-                    self.state.minimalism_in(id),
-                    ardia_theme::theme_look::hides("addressField")
-                        || ardia_theme::theme_look::address_field_bottom(),
-                ),
+                address: if self.state.toolbar_in_strip(id) {
+                    crate::window::layout::AddressChrome::InStrip
+                } else {
+                    crate::window::layout::AddressChrome::of(
+                        self.state.minimalism_in(id),
+                        ardia_theme::theme_look::hides("addressField")
+                            || ardia_theme::theme_look::address_field_bottom(),
+                    )
+                },
                 window_radius: corner.windowed,
                 window_edge_radius: corner.current,
             },
@@ -5512,6 +5516,13 @@ impl BrowserWindowView {
         );
         self.pager_tint(window, cx, now);
         let strip_cover = layout.strip_cover(strip_reveal.slide);
+        if layout.toolbar_in_strip()
+            && layout.strip_hidden()
+            && crate::window::caption_buttons::platform() != ardia_state::shortcuts::Platform::Mac
+        {
+            layout.caption_corner = layout.strip_corner(strip_cover);
+            self.layout = Some(layout);
+        }
         let fading = self.sync_platform(&layout, strip_cover, window, cx, now);
         self.overlays.close_history_of(active_id.as_ref());
         self.overlays
@@ -5748,7 +5759,11 @@ impl BrowserWindowView {
             || matches!(popover, Some(Popover::Downloads));
         let sidebar_address_visible =
             layout.sidebar_shows_address() && (layout.sidebar.is_some() || layout.peek.is_some());
-        let toolbar_address_visible = !layout.sidebar_shows_address() && layout.toolbar > 0.0;
+        let toolbar_address_visible = if layout.toolbar_in_strip() {
+            layout.strip.is_some() || strip_cover > layout.card.y
+        } else {
+            !layout.sidebar_shows_address() && layout.toolbar > 0.0
+        };
         let shown_tabs = self.shown_split_panes();
         let shown_toolbar_tab =
             |tab: &TabId| active.as_ref().is_some_and(|a| &a.id == tab) || shown_tabs.contains(tab);

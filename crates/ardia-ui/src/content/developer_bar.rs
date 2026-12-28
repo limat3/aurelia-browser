@@ -315,6 +315,7 @@ pub fn shows(
     page_full_screen: bool,
 ) -> bool {
     layout.toolbar <= 0.0
+        && !layout.toolbar_in_strip()
         && !page_full_screen
         && state
             .active_tab(window.as_str())

@@ -4247,6 +4247,9 @@ fn strip_items(c: &Chrome, frame: &StripFrame) -> AnyElement {
 }
 
 pub const STRIP_LABEL_FROM: f32 = 700.0;
+const STRIP_TOOLBAR_SHARE: f32 = 0.38;
+const STRIP_TOOLBAR_MIN: f32 = 240.0;
+const STRIP_TOOLBAR_MAX: f32 = 560.0;
 
 pub fn first_tab_clear_of_card(layout: &crate::window::layout::ChromeLayout, strip: Rect) -> f32 {
     layout.card.x - strip.x + layout.frame.radius + FLARE
@@ -4263,8 +4266,13 @@ pub fn strip_tabs_left(
     if !insets::strip_keeps_light_slot(platform, frame, peeking) {
         strip_left(frame.with_full_screen(true), false)
     } else {
-        strip_left(
+        let menu_alone = crate::window::caption_buttons::menu_alone(
+            platform,
+            crate::window::caption_buttons::Spot::Strip,
             frame,
+        );
+        strip_left(
+            frame.with_full_screen(frame.full_screen || menu_alone),
             crate::window::caption_buttons::menu_shown(
                 platform,
                 crate::window::caption_buttons::Spot::Strip,
@@ -4292,6 +4300,10 @@ pub fn strip_tabs_left(
     })
 }
 
+pub fn strip_toolbar_width(strip: f32) -> f32 {
+    (strip * STRIP_TOOLBAR_SHARE).clamp(STRIP_TOOLBAR_MIN, STRIP_TOOLBAR_MAX)
+}
+
 pub fn tab_strip(c: &Chrome, rect: Rect) -> AnyElement {
     let platform = crate::window::caption_buttons::platform();
     let left = strip_tabs_left(
@@ -4300,6 +4312,12 @@ pub fn tab_strip(c: &Chrome, rect: Rect) -> AnyElement {
         platform,
         crate::window::caption_fit::corner_holds_captions(c, platform),
     );
+    let toolbar = c.layout.toolbar_in_strip().then(|| {
+        let row = ardia_theme::layout::toolbar::row(c.state.settings.compact_toolbar);
+        let first_button = ardia_theme::layout::toolbar::ICON_CENTERS[0] - row.button / 2.0;
+        (left - first_button, strip_toolbar_width(rect.w))
+    });
+    let left = toolbar.map_or(left, |(at, width)| at + width + GAP);
     let (downloads, presence_running) = crate::sidebar::header_room::downloads_presence(
         &c.window.id,
         crate::sidebar::header_room::DownloadsHome::Strip,
@@ -4329,6 +4347,9 @@ pub fn tab_strip(c: &Chrome, rect: Rect) -> AnyElement {
         })
         .child(disarm_peek_at_edge(c.window.id.clone(), c.layout))
         .child(crate::sidebar::strip_motion::frame_driver(presence_running))
+        .children(
+            toolbar.map(|(at, width)| crate::content::toolbar::strip_toolbar(c, at, width)),
+        )
         .child(strip_body(
             c,
             StripFrame {

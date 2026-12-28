@@ -1037,6 +1037,10 @@ pub const ROWS: &[Row] = &[
         .says("A shorter toolbar, so pages get more room.")
         .keys("toolbar height smaller toolbar thin toolbar slim dense helium video 16:9 black bars url bar")
         .when(When::ToolbarAddress, "Put the address in the toolbar and turn off Minimalism mode"),
+    row("appearance.singleBar", Appearance, "Toolbar", "Single bar", Toggle("singleBar"))
+        .says("Buttons, address and tabs share one bar at the top.")
+        .keys("one bar single row merge toolbar tabs")
+        .when(When::TopTabs, ""),
     row("appearance.hideToolbarWhileScrolling", Appearance, "Toolbar", "Shrink toolbar while scrolling", Toggle("hideToolbarWhileScrolling"))
         .says("Scrolling down shrinks the toolbar to a thin strip.")
         .keys("hide toolbar auto hide toolbar toolbar hides address bar hides collapse compact scroll shrink shrinking")
@@ -1058,6 +1062,10 @@ pub const ROWS: &[Row] = &[
     row("appearance.pageFrame", Appearance, "Page frame", "Frame around the page", Control::Custom(C::PageFrame))
         .says("0 is borderless.")
         .keys("border borderless edge to edge margin inset padding rounded corners corner radius frame gap full bleed arc compact no borders frameless borderless mode")
+        .when(When::StandardLayout, "Turn off Minimalism mode to use this"),
+    row("appearance.frameless", Appearance, "Page frame", "Frameless", Control::Custom(C::Frameless))
+        .says("The page fills the window. Point at the edge to see your tabs.")
+        .keys("hide bars full page")
         .when(When::StandardLayout, "Turn off Minimalism mode to use this"),
     row("appearance.fullScreenFrame", Appearance, "Page frame", "In full screen", Control::Custom(C::FullScreenFrame))
         .says("Keep the frame, or remove it.")

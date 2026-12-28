@@ -692,6 +692,29 @@ fn empty_field_text(c: &Chrome) -> AnyElement {
         .into_any_element()
 }
 
+fn new_tab_field(bar: &Bar, plan: &ToolbarPlan) -> AnyElement {
+    let c = bar.c;
+    let row = bar.row;
+    crate::primitives::controls::PushButton::target("strip-new-tab-field", "Edit Address")
+        .debug_selector(|| "strip-new-tab-field".into())
+        .absolute()
+        .left(px(plan.field_left))
+        .top(px(toolbar::url_field_top(row)))
+        .w(px(plan.field_width))
+        .h(px(row.field))
+        .px(px(FIELD_TEXT_LEFT))
+        .flex()
+        .items_center()
+        .cursor_pointer()
+        .child(address_face(&bar.ink, c.look, row.field_radius, false))
+        .child(empty_field_text(c))
+        .map(|field| {
+            let open = send_all(c.emit, vec![Msg::OPEN_COMMAND_BAR]);
+            c.ui.address_press.drags_window(field, open)
+        })
+        .into_any_element()
+}
+
 fn insecure(tab: &Tab) -> bool {
     matches!(
         tab.live.security,
@@ -1514,6 +1537,13 @@ pub enum PaneRow {
     Lower,
     Upper,
     Leading,
+    Strip,
+}
+
+impl PaneRow {
+    fn upper(self) -> bool {
+        matches!(self, PaneRow::Upper | PaneRow::Leading)
+    }
 }
 
 pub struct PaneBar<'a> {
@@ -1549,7 +1579,7 @@ fn pane_bar(c: &Chrome, pane: PaneBar, feed: &ToolbarFeed) -> AnyElement {
                 )
                 .capabilities
                 .toolbar_right_menu()
-                    && pane.row != PaneRow::Lower)
+                    && pane.row.upper())
                     .then(window_menu::ToolbarRight::default);
                 div()
                     .relative()
@@ -1570,8 +1600,9 @@ fn stock_pane_bar(
     right: Option<window_menu::ToolbarRight>,
 ) -> AnyElement {
     let row = &toolbar::themed_row(c.state.settings.compact_toolbar);
-    let ink = ink_for(c, pane.tab.map(|t| t.as_ref()));
     let tab = pane.tab.map(|t| t.as_ref());
+    let in_strip = pane.row == PaneRow::Strip;
+    let ink = ink_for(c, tab.filter(|_| !in_strip));
     let trail = new_tab_trail(c, tab, pane.in_split, pane.owns_incognito);
     let bar = Bar {
         c,
@@ -1579,9 +1610,10 @@ fn stock_pane_bar(
         row,
         pressed: trail.press_counter(),
     };
-    let upper = pane.row != PaneRow::Lower;
+    let upper = pane.row.upper();
     let leading = upper && pane.left <= 0.5;
-    let mut sidebar_toggle = pane.row == PaneRow::Leading && c.state.settings.show_sidebar_button;
+    let mut sidebar_toggle = matches!(pane.row, PaneRow::Leading | PaneRow::Strip)
+        && c.state.settings.show_sidebar_button;
     let actions = feed.actions_of(&c.window.profile_id);
     let casting = !pane.in_split && tab.is_some_and(|tab| feed.casting.contains(&tab.id));
     let shown_actions = if pane.in_split { 0 } else { actions.len() };
@@ -1721,6 +1753,8 @@ fn stock_pane_bar(
         controls = controls.child(field);
         overflow = field_overflow;
         folded |= plan.navigation_left.is_some();
+    } else if in_strip {
+        controls = controls.child(new_tab_field(&bar, &plan));
     }
     let navigation = |mut controls: gpui::Div| {
         if sidebar_toggle {
@@ -1908,7 +1942,7 @@ fn stock_pane_bar(
             focused: pane.focused,
             body: controls.into_any_element(),
         })
-        .when(tab.is_some_and(|t| !t.url.is_empty()), |this| {
+        .when(!in_strip && tab.is_some_and(|t| !t.url.is_empty()), |this| {
             this.child(
                 div()
                     .absolute()
@@ -1960,6 +1994,39 @@ pub fn lower_pane(c: &Chrome, tab: &TabId, rect: Rect, content: AnyElement) -> A
                 focused: c.is_active(tab),
             },
             &ToolbarFeed::default(),
+        ))
+        .into_any_element()
+}
+
+pub fn strip_toolbar(c: &Chrome, left: f32, width: f32) -> AnyElement {
+    let row = toolbar::row(c.state.settings.compact_toolbar);
+    let feed = crate::content::toolbar_extensions::feed_from_host(
+        c.host.as_ref(),
+        &c.window.id,
+        c.active.map(|tab| &tab.id),
+    );
+    div()
+        .debug_selector(|| "strip-toolbar".into())
+        .absolute()
+        .left(px(left))
+        .top(px(
+            ardia_theme::layout::lights::TOP_STRIP_CENTER[1] - row.center
+        ))
+        .w(px(width))
+        .h(px(row.height))
+        .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+        .child(pane_bar(
+            c,
+            PaneBar {
+                tab: c.active,
+                left: 0.0,
+                width,
+                row: PaneRow::Strip,
+                owns_incognito: false,
+                in_split: false,
+                focused: true,
+            },
+            &feed,
         ))
         .into_any_element()
 }

@@ -115,6 +115,7 @@
   "adaptiveDarkModeSites": {},
   "addressBar": "toolbar",
   "compactToolbar": false,
+  "singleBar": true,
   "addressBarButtons": "hover",
   "pageFrame": 9,
   "borderlessMode": false,

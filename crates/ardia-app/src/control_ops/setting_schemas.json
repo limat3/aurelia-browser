@@ -1379,6 +1379,15 @@
   "synced": true
  },
  {
+  "key": "singleBar",
+  "schema": {
+   "type": "boolean"
+  },
+  "default": true,
+  "writable": true,
+  "synced": true
+ },
+ {
   "key": "addressBarButtons",
   "schema": {
    "type": "string",

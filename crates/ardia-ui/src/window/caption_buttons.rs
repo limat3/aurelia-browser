@@ -306,16 +306,20 @@ pub fn placement(platform: Platform, spot: Spot, maximized: bool, frame: WindowF
             let shown = sides.all();
             let mut row = vec![Control::Menu];
             row.extend(shown.iter().copied());
-            if spot.bare() {
-                Placement {
-                    corner: shown,
-                    ..Placement::default()
-                }
-            } else {
-                Placement {
+            match spot {
+                Spot::ArcSidebar => Placement {
                     spot: row,
                     ..Placement::default()
-                }
+                },
+                Spot::DiaSidebar | Spot::Strip => Placement {
+                    spot: vec![Control::Menu],
+                    corner: shown,
+                    ..Placement::default()
+                },
+                Spot::Bare | Spot::BareToolbar => Placement {
+                    corner: shown,
+                    ..Placement::default()
+                },
             }
         }
         Platform::Linux if frame.full_screen => Placement {
@@ -431,11 +435,15 @@ pub fn caption_row(platform: Platform, spot: Spot, frame: WindowFrame) -> bool {
 }
 
 pub fn wants_corner(platform: Platform, spot: Spot, frame: WindowFrame) -> bool {
-    if platform == Platform::Linux {
-        !placement(platform, spot, false, frame).corner.is_empty()
-    } else {
+    if platform == Platform::Mac {
         spot.bare()
+    } else {
+        !placement(platform, spot, false, frame).corner.is_empty()
     }
+}
+
+pub fn menu_alone(platform: Platform, spot: Spot, frame: WindowFrame) -> bool {
+    placement(platform, spot, false, frame).spot == [Control::Menu]
 }
 
 pub fn menu_shown(platform: Platform, spot: Spot, frame: WindowFrame) -> bool {
@@ -877,9 +885,9 @@ pub fn toolbar_corner_room(
 }
 
 pub fn corner_in_strip(layout: &crate::window::layout::ChromeLayout) -> bool {
-    layout
-        .caption_corner
-        .is_some_and(|corner| layout.strip.is_some() && corner[1] < layout.card.y)
+    layout.caption_corner.is_some_and(|corner| {
+        layout.toolbar_in_strip() || (layout.strip.is_some() && corner[1] < layout.card.y)
+    })
 }
 
 pub fn strip_corner_room(layout: &crate::window::layout::ChromeLayout, platform: Platform) -> f32 {
@@ -923,7 +931,7 @@ pub fn controls_on_screen(
     frame: WindowFrame,
 ) -> bool {
     let platform = platform();
-    let (count, row_end) = if platform == Platform::Linux {
+    let (count, row_end) = if platform != Platform::Mac {
         let placed = placement(platform, spot, false, frame);
         (placed.spot.len(), placed.row_end.len())
     } else {
@@ -1049,7 +1057,7 @@ pub fn corner_plate(
     count: usize,
 ) -> Option<crate::window::layout::Rect> {
     let corner = layout.caption_corner?;
-    if count == 0 || platform() == Platform::Linux {
+    if count == 0 || platform() == Platform::Linux || corner_in_strip(layout) {
         return None;
     }
     let first = corner_first(corner, count);
@@ -1142,7 +1150,7 @@ pub fn corner_captions(
     }
     let ink = corner_caption_ink(
         &crate::content::toolbar::corner_ink(c),
-        plate.is_some(),
+        plate.is_some() || corner_in_strip(c.layout),
         c.p,
     );
     let m = corner_metrics();
@@ -1964,17 +1972,18 @@ mod tests {
                     Placement::default()
                 );
                 let windows = placement(Platform::Windows, spot, false, WindowFrame::OWN);
-                if spot.bare() {
-                    assert_eq!(windows.corner, vec![Minimize, Maximize, Close]);
-                    assert!(windows.spot.is_empty());
-                } else {
+                if spot == Spot::ArcSidebar {
                     assert_eq!(windows.spot, menu_captions, "{style:?} {spot:?}");
                     assert!(windows.corner.is_empty());
+                } else {
+                    let menu = if spot.bare() { Vec::new() } else { vec![Menu] };
+                    assert_eq!(windows.spot, menu, "{style:?} {spot:?}");
+                    assert_eq!(windows.corner, vec![Minimize, Maximize, Close]);
                 }
                 assert!(!windows.header_menu && !windows.caption_row);
                 assert_eq!(
                     wants_corner(Platform::Windows, spot, WindowFrame::OWN),
-                    spot.bare()
+                    spot != Spot::ArcSidebar
                 );
                 assert_eq!(
                     wants_corner(Platform::Mac, spot, WindowFrame::OWN),
@@ -2298,10 +2307,11 @@ mod tests {
         for kind in [EffectiveLayout::Sidebar, EffectiveLayout::ArcSidebar] {
             let docked = hidden_layout(kind, 1.0, 0.0, true);
             assert!(docked.controls.is_some(), "{kind:?}");
-            assert_eq!(docked.caption_corner, None, "{kind:?}: docked sidebar");
+            let in_toolbar = kind == EffectiveLayout::Sidebar;
+            assert_eq!(docked.caption_corner.is_some(), in_toolbar, "{kind:?}: docked");
             let peeking = hidden_layout(kind, 0.0, 1.0, true);
             assert!(peeking.controls.is_some(), "{kind:?}");
-            assert_eq!(peeking.caption_corner, None, "{kind:?}: peeking sidebar");
+            assert_eq!(peeking.caption_corner.is_some(), in_toolbar, "{kind:?}: peeking");
             let hidden = hidden_layout(kind, 0.0, 0.0, true);
             assert_eq!(
                 toolbar_corner_room(&peeking, Platform::Windows, peeking.card.w),
@@ -2310,13 +2320,17 @@ mod tests {
             );
             let sliding = hidden_layout(kind, 0.5, 0.0, true);
             assert!(
-                sliding.controls.is_some() != sliding.caption_corner.is_some(),
+                in_toolbar || sliding.controls.is_some() != sliding.caption_corner.is_some(),
                 "{kind:?}: a sliding sidebar hands the controls over without a gap or a double"
             );
         }
         let strip = hidden_layout(EffectiveLayout::TopStrip, 1.0, 0.0, true);
         assert!(strip.controls.is_some());
-        assert_eq!(strip.caption_corner, None, "a shown tab strip holds them");
+        assert_eq!(
+            strip.caption_corner,
+            Some([strip.card.right(), lights::TOP_STRIP_CENTER[1]]),
+            "a shown tab strip holds them at its right end"
+        );
         let full_screen =
             crate::window::layout::chrome_layout(crate::window::layout::LayoutInput {
                 full_screen: true,
@@ -2524,13 +2538,16 @@ mod tests {
                             },
                         );
                         let case = format!("{kind:?} trailing {trailing} dock {dock} peek {peek}");
+                        let in_toolbar = kind == EffectiveLayout::Sidebar;
                         assert!(
-                            layout.controls.is_some() != layout.caption_corner.is_some(),
+                            in_toolbar
+                                || layout.controls.is_some() != layout.caption_corner.is_some(),
                             "{case}: exactly one set of window controls"
                         );
                         if let Some(spot) = layout.controls {
                             let first = control_center(spot, 0, WindowFrame::OWN);
-                            let last = control_center(spot, MOST_CONTROLS - 1, WindowFrame::OWN);
+                            let count = if in_toolbar { 1 } else { MOST_CONTROLS };
+                            let last = control_center(spot, count - 1, WindowFrame::OWN);
                             assert!(
                                 first[0] - BUTTON / 2.0 >= 0.0
                                     && last[0] + BUTTON / 2.0 <= layout.width,
@@ -2622,7 +2639,7 @@ mod tests {
     }
 
     #[test]
-    fn only_linux_corner_buttons_over_a_peeking_right_sidebar_take_header_room() {
+    fn corner_buttons_over_a_peeking_right_sidebar_take_header_room() {
         use crate::sidebar::header_room::corner_over_peek;
         use crate::window::layout::{LayoutInput, chrome_layout};
         let layout = |peek| {
@@ -2635,7 +2652,7 @@ mod tests {
         };
         let _pinned = Pinned::on(Platform::Windows);
         for peek in [0.1, 0.5, 1.0] {
-            assert_eq!(corner_over_peek(&layout(peek)), None, "Windows, {peek}");
+            assert!(corner_over_peek(&layout(peek)).is_some(), "Windows, {peek}");
         }
         draw_as(Some(Platform::Linux));
         set_style(WindowButtons::Native);

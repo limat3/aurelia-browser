@@ -79,7 +79,11 @@ pub fn panel_variant(
     new_tab: bool,
     placement: &CommandBarPlacementState,
 ) -> Variant {
-    if new_tab || *placement == CommandBarPlacementState::Centred || state.minimalism_in(window) {
+    if new_tab
+        || *placement == CommandBarPlacementState::Centred
+        || state.minimalism_in(window)
+        || state.toolbar_in_strip(window)
+    {
         Variant::Floating
     } else if state
         .window(window)

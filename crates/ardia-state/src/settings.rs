@@ -481,6 +481,7 @@ settings! {
     page_scroll_bars: "pageScrollBars" => PageScrollBars = PageScrollBars::Thin, any, true;
     address_bar: "addressBar" => AddressBar = AddressBar::Toolbar, any, true;
     compact_toolbar: "compactToolbar" => bool = false, any, true;
+    single_bar: "singleBar" => bool = true, any, true;
     address_bar_buttons: "addressBarButtons" => AddressBarButtons = AddressBarButtons::Hover, any, true;
     address_bar_action: "addressBarAction" => AddressBarAction = AddressBarAction::CopyLink, any, true;
     container_indicator: "containerIndicator" => ContainerIndicator = ContainerIndicator::Tint, any, true;
@@ -682,6 +683,16 @@ impl Settings {
             .map_or(100, |(percent, _)| *percent)
     }
 
+    pub fn frameless(&self) -> bool {
+        self.borderless_mode && self.auto_hide_tabs
+    }
+
+    pub fn frameless_patch(on: bool) -> SettingsPatch {
+        SettingsPatch::new()
+            .set("borderlessMode", on)
+            .set("autoHideTabs", on)
+    }
+
     pub fn page_frame(&self) -> u8 {
         self.page_frame
             .clamp(f64::from(PAGE_FRAME_MIN), f64::from(PAGE_FRAME_MAX)) as u8
@@ -844,7 +855,7 @@ mod tests {
         keys.dedup();
         assert_eq!(keys.len(), SETTINGS.len());
         assert_eq!(Settings::from_value(Some(&Value::Object(fields))), defaults);
-        assert_eq!(SETTINGS.len(), 166);
+        assert_eq!(SETTINGS.len(), 167);
         assert_eq!(SETTINGS.iter().filter(|s| !s.config_file).count(), 20);
     }
 

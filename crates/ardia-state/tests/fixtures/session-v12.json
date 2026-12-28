@@ -848,6 +848,7 @@
   "commandScrollZoom": true,
   "defaultPageZoom": 1,
   "compactToolbar": false,
+  "singleBar": true,
   "customSearchEngines": [],
   "customSearchUrl": "",
   "customSiteSearches": [],

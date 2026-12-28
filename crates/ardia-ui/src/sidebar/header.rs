@@ -190,7 +190,7 @@ fn dia_leading_overhang(c: &Chrome) -> f32 {
         return mac_indicator_overhang();
     }
     if corner_over_peek(c.layout).is_some()
-        && strip_slot_empty(Platform::Linux, c.layout.window_frame)
+        && strip_slot_empty(crate::window::caption_buttons::platform(), c.layout.window_frame)
     {
         return sidebar::INSET - INDICATOR_X;
     }

@@ -866,6 +866,16 @@ impl BrowserState {
                 .is_none_or(|w| w.kind != WindowKind::LittleArdia)
     }
 
+    pub fn toolbar_in_strip(&self, window: &str) -> bool {
+        self.settings.single_bar
+            && self.effective_layout(window) == EffectiveLayout::TopStrip
+            && !self.minimalism_in(window)
+            && self
+                .windows
+                .get(window)
+                .is_some_and(|w| w.kind.shows_sidebar())
+    }
+
     pub fn effective_layout(&self, window: &str) -> EffectiveLayout {
         EffectiveLayout::of(
             self.tab_layout(window),

@@ -117,6 +117,19 @@ foreach ($mode in "light", "dark") {
   Get-Process | Where-Object MainWindowTitle | ForEach-Object { "$mode $($_.Name): $($_.MainWindowTitle)" } | Add-Content "$out\windows.txt"
   Stop-Aurelia
 }
+$config = New-Item -ItemType Directory -Force "$env:USERPROFILE\.config\aurelia"
+foreach ($bar in @(
+    @{ name = "single-bar"; settings = @{ tabLayout = "top"; singleBar = $true } },
+    @{ name = "two-rows"; settings = @{ tabLayout = "top"; singleBar = $false } },
+    @{ name = "frameless"; settings = @{ tabLayout = "top"; singleBar = $true; borderlessMode = $true; autoHideTabs = $true } })) {
+  [System.IO.File]::WriteAllText("$config\config.json", (@{ settings = $bar.settings } | ConvertTo-Json))
+  Clear-Desktop
+  Start-Process "$app\Aurelia.exe" -RedirectStandardError "$out\$($bar.name).txt"
+  Start-Sleep -Seconds 10
+  Save-Screen "$($bar.name)-new-tab"
+  Save-Page "$($bar.name)-page" "https://limat3.github.io/aurelia-business-solutions/" 6
+  Stop-Aurelia
+}
 if (-not (Test-Path "$own\Aurelia Built-in Extensions\*")) { $problems += "SpeedCraft didn't install with the first window" }
 Invoke-Quietly "$app\unins000.exe"
 if (Test-Path "$app\Aurelia.exe") { $problems += "uninstalling left Aurelia.exe behind" }

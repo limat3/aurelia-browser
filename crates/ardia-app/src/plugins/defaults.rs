@@ -110,6 +110,7 @@ pub const CONFIG_SETTING_KEYS: &[&str] = &[
     "pageScrollBars",
     "addressBar",
     "compactToolbar",
+    "singleBar",
     "addressBarButtons",
     "addressBarAction",
     "borderlessMode",

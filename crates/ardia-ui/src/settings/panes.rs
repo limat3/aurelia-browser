@@ -1164,6 +1164,7 @@ pub fn toggle_label(key: &str) -> SharedString {
 pub fn toggle_label_on(platform: ardia_state::shortcuts::Platform, key: &str) -> String {
     let title = match key {
         "sidebarTextContrast" => "Higher contrast sidebar text",
+        "frameless" => "Frameless",
         _ => rows::toggle_title(key).unwrap_or_default(),
     };
     rows::keys_for(title, platform)
@@ -3061,6 +3062,9 @@ fn custom_control(view: &SettingsWindowView, row: &'static Row, which: Custom) -
             )
         }
         Custom::PageFrame => page_frame(view, row),
+        Custom::Frameless => toggle(view, "frameless", settings.frameless(), |on| {
+            patch(ardia_state::settings::Settings::frameless_patch(on))
+        }),
         Custom::FullScreenFrame => static_choice_popup(
             view,
             row,

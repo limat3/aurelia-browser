@@ -149,6 +149,7 @@ impl BrowserWindowView {
             (StoreDraw::Quiet, _) => {
                 if redraw_card {
                     self.card_pane.invalidate(cx);
+                    self.strip_pane.redraw_keeping_parts(cx);
                 }
             }
             (StoreDraw::Full, StoreDiff::Library) => {

@@ -53,6 +53,7 @@ pub enum Custom {
     CommandBarOnClick,
     BookmarksBar,
     PageFrame,
+    Frameless,
     FullScreenFrame,
     TabCorners,
     CtrlTab,
