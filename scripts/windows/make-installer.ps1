@@ -28,7 +28,7 @@ function Install-Compiler([string]$installed, [string]$scratch) {
 }
 
 if (-not (Test-Path -LiteralPath (Join-Path $Source "Aurelia.exe") -PathType Leaf)) { throw "'$Source' has no Aurelia.exe" }
-if (-not (Test-Path -LiteralPath (Join-Path $Source "ArdiaApp.dll") -PathType Leaf)) { throw "'$Source' has no ArdiaApp.dll" }
+if (-not (Test-Path -LiteralPath (Join-Path $Source "AurelApp.dll") -PathType Leaf)) { throw "'$Source' has no AurelApp.dll" }
 if (-not (Test-Path -LiteralPath (Join-Path $Source "chrome.dll") -PathType Leaf)) { throw "'$Source' has no chrome.dll: the installer ships the app assembled with the engine" }
 $sourceRoot = (Resolve-Path -LiteralPath $Source).Path
 if (Get-ChildItem -LiteralPath $sourceRoot -Recurse -File -Force -Filter "Ardia.test-build" | Select-Object -First 1) { throw "'$Source' holds an Ardia.test-build marker" }

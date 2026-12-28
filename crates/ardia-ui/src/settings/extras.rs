@@ -33,7 +33,7 @@ use crate::settings::subpages::{self, Detail};
 use crate::sidebar::motion_clock;
 
 pub const COMMAND: &str = "settings:extras:";
-pub const SETUP_CODE_HINT: &str = "Paste the code from the demo on ardia.dev to bring over the layout, look and pinned apps you picked there.";
+pub const SETUP_CODE_HINT: &str = "Paste a setup code to bring over its layout, look and pinned apps.";
 pub const FULL_CONTROL_SUMMARY: &str = "Can fully control Aurelia";
 pub const CONTROL_PLUGIN: &str = "cli";
 pub const NO_ACCESS_SYMBOL: &str = "checkmark.shield";

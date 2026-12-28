@@ -1,69 +1,35 @@
 <p align="center">
-  <img src="apps/site/src/assets/app-icon.png" width="96" height="96" alt="">
+  <img src="crates/ardia-ui/assets/app-icon.png" width="96" height="96" alt="">
 </p>
 
-<h1 align="center">Ardia</h1>
+<h1 align="center">Aurelia Browser</h1>
 
 <p align="center">
-  Room to browse.<br>
-  An open-source Chromium browser with a collapsible sidebar, split views and built-in uBlock Origin.
+  A small, quiet browser for Windows by <a href="https://limat3.github.io/aurelia-business-solutions/">Aurelia Business Solutions</a>.<br>
+  A fork of Chromium and Helium with visual and performance improvements. No tracking. Made with Claude.
 </p>
 
-<p align="center">
-  <strong><a href="https://ardia.dev/downloads/">Download Ardia</a></strong> ·
-  <a href="https://ardia.dev/arc/">Move from Arc</a> ·
-  <a href="https://ardia.dev/cli/">CLI</a> ·
-  <a href="https://ardia.dev/benchmarks/">Benchmarks</a> ·
-  <a href="https://ardia.dev/release-notes/">Release notes</a> ·
-  <a href="https://discord.gg/TdhuXrbcA6">Discord</a>
-</p>
+## What it has
 
-![Ardia with pinned tabs in the sidebar and Wikipedia open to The Hay Wain](apps/site/src/assets/shots/window.webp)
+- Tabs in a slim strip on any side of the window, in one top bar, or in a sidebar
+- uBlock Origin and SpeedCraft built in, and extensions from the Chrome Web Store
+- No usage data, crash reports or other tracking sent to anyone
 
-## Install
+There's no public download yet. The Aurelia for Windows ARM workflow builds the installer.
 
-| Platform | Downloads |
-| --- | --- |
-| macOS 14+ | [Download Ardia 0.2.52](https://github.com/ardia-browser/ardia/releases/download/v0.2.52/Ardia-0.2.52.dmg) (Apple Silicon, 196 MB DMG) · [Intel](https://ardia.dev/downloads/) · [Nightly](https://ardia.dev/nightly) |
-| Windows | [x64 and Arm64 installers](https://ardia.dev/downloads/) |
-| Linux | [Packages and install commands for x86-64 and Arm64](https://ardia.dev/docs/linux) · [NixOS](nix/README.md) |
-| iPhone | [TestFlight](https://testflight.apple.com/join/yXHasDmr) |
-| Android | [APK](https://ardia.dev/downloads/) |
+## Security updates
 
-## On desktop
+The engine is Chromium with Helium's patches. Its versions are in
+[helium-pins.ini](scripts/windows/engine/helium-pins.ini) and shown in Settings › General.
+The [Helium updates](.github/workflows/helium-updates.yml) workflow compares them with Helium's newest release and
+builds a test version when a newer engine is ready. A person checks it before it is installed anywhere.
 
-Pin your everyday tabs, keep work and personal profiles separate, and drag a tab onto the page to open up to three panes.
-Switch tabs during a video and it floats into the corner. Install extensions from the Chrome Web Store.
+## Credits
 
-<p>
-  <img width="49%" src="apps/site/src/assets/shots/split.webp" alt="MDN and Wikipedia open side by side">
-  <img width="49%" src="apps/site/src/assets/shots/pip.webp" alt="A video playing over a Wikipedia article in Picture in Picture">
-</p>
+Aurelia is built from [Ardia](https://github.com/ardia-browser/ardia) by Mantra Patel, and uses the engine Ardia
+builds from [Chromium](https://www.chromium.org/) and [Helium](https://github.com/imputnet/helium-chromium).
+Thank you to everyone who makes them. Aurelia isn't made or supported by any of these projects.
+The folders for Ardia's phone apps and website are still here so its fixes are easy to bring over.
 
-## Build it yourself
-
-The desktop app uses Rust and GPUI. Builds fetch a matching [ArdiaCore engine](.agents/guides/engine.md). Engine changes build on Engine CI.
-Install the [pinned Rust toolchain](rust-toolchain.toml) with rustup, plus Node 24 and pnpm 12.
-For a local macOS build, install Xcode 26+ and run these commands from the repository root.
-
-```sh
-pnpm install
-scripts/build-gpui-macos.sh --out build
-open -g -n --env ARDIA_BACKGROUND=1 --env ARDIA_DATA_DIR="$(mktemp -d "$HOME/.ardia.XXXXXX")" build/Ardia.app
-```
-
-This starts a hidden instance with a fresh profile. Run `scripts/gpui-checks.sh` for desktop checks and
-`pnpm typecheck` and `pnpm test` for the workspace.
-
-[Contributing](CONTRIBUTING.md) · [Desktop UI preview](CONTRIBUTING.md#preview-a-rust-desktop-view) · [iPhone](apps/iphone/AGENTS.md) · [Android](apps/android/README.md) · [Website](apps/site/README.md)
-
-## Sponsors
-
-[Blacksmith](https://www.blacksmith.sh) runs our heaviest CI builds. Thanks to our [monthly donors](https://ardia.dev/#sponsors). [Support Ardia](https://ardia.dev/donate/)
-
-<a href="https://www.greptile.com/?utm_source=oss_badge&utm_medium=readme&utm_campaign=greptile_for_open_source"><img src="https://www.greptile.com/badge.svg" alt="Greptile reviews pull requests"></a>
-
-## License
-
-Ardia ships under [GPLv3](LICENSE). Ardia’s own source files use [Apache 2.0](LICENSE.Apache-2.0).
-See [NOTICE](NOTICE) for Chromium, uBlock Origin and other third-party licenses.
+Aurelia is free software under [GPL 3](LICENSE); most source files are also under [Apache 2.0](LICENSE.Apache-2.0).
+Every credit is in [NOTICE](NOTICE).

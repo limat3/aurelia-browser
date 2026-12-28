@@ -5,9 +5,8 @@ fn webui_key(doc: &str) -> Option<String> {
         doc.as_bytes().first(),
         Some(b'a' | b'A' | b'c' | b'C' | b'v' | b'V')
     )
-    .then(|| crate::omnibox::url::app_url_origin(doc))
+    .then(|| crate::omnibox::url::app_url_key(doc))
     .flatten()
-    .map(|_| crate::omnibox::url::url_for_display(doc))
 }
 
 fn direct_history_match<'a>(

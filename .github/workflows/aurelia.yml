@@ -97,14 +97,10 @@ jobs:
           $env:ARDIA_RELEASE_VERSION = "$version".Trim()
           cargo build --locked --release -p ardia-app-host --target $env:TARGET
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-      - name: Build the update verifier
-        run: scripts/windows/update-verify.ps1 -Cpu arm64 -Out "$env:RUNNER_TEMP\verify"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: app
-          path: |
-            target/${{ env.TARGET }}/release/ardia_app_host.dll
-            ${{ runner.temp }}/verify/ardia-update-verify.exe
+          path: target/${{ env.TARGET }}/release/ardia_app_host.dll
           compression-level: 1
           retention-days: 3
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
@@ -123,7 +119,7 @@ jobs:
         include:
           - { name: ui, crates: "-p ardia-ui" }
           - { name: app, crates: "-p ardia-app -p ardia-engine" }
-          - { name: state, crates: "-p ardia-state -p ardia-telemetry -p ardia-theme" }
+          - { name: state, crates: "-p ardia-state -p ardia-omnibox -p ardia-telemetry -p ardia-theme" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -163,7 +159,7 @@ jobs:
           function Find-Part([string]$name) { (Get-ChildItem $parts -Recurse -File -Filter $name | Select-Object -First 1).FullName }
           $ubo = (Get-ChildItem $parts -Recurse -Directory -Filter ext | Where-Object { Test-Path "$($_.FullName)\manifest.json" } | Select-Object -First 1).FullName
           $build = [int]((Get-Content version.env | Select-String '^ARDIA_BUILD=(\d+)').Matches[0].Groups[1].Value)
-          scripts/windows/assemble-gpui.ps1 -Engine (Split-Path (Find-Part chrome.dll)) -AppDll (Find-Part ardia_app_host.dll) -UpdateVerify (Find-Part ardia-update-verify.exe) -UboDir $ubo -Out "$env:RUNNER_TEMP\Aurelia" -Shippable -Build $build
+          scripts/windows/assemble-gpui.ps1 -Engine (Split-Path (Find-Part chrome.dll)) -AppDll (Find-Part ardia_app_host.dll) -UboDir $ubo -Out "$env:RUNNER_TEMP\Aurelia" -Shippable -Build $build
       - name: Check every DLL
         run: scripts/windows/dependency-check.ps1 -App "$env:RUNNER_TEMP\Aurelia"
       - name: Make the installer

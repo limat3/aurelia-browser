@@ -23,7 +23,7 @@ use crate::wire::{
     log_record, logs_request,
 };
 
-pub const LOGS_URL: &str = "https://ardia.dev/otel/v1/logs";
+pub const LOGS_URL: &str = "https://x.invalid/otel/v1/logs";
 pub const REPORTS_LEAVE_THIS_COMPUTER: bool = false;
 pub const INGEST_KEY_HEADER: &str = "X-Ardia-Key";
 pub const APP_INGEST_KEY: &str = "ak_app_41b5d0762fd8ade6949ac2ac";

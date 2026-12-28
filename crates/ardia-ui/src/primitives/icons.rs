@@ -53,7 +53,7 @@ icons! {
     Warning => "exclamationmark.triangle", "<path d=\"M8 2.25 14.25 13.25H1.75Z\"/><path d=\"M8 6.25v3.25M8 11.4v.1\"/>";
     Pin => "pin", "<path d=\"M5.75 2.25h4.5M6.75 2.25v4L4.5 9h7l-2.25-2.75v-4M8 9v4.75\"/>";
     Incognito => "eyeglasses", "<circle cx=\"4.5\" cy=\"9.5\" r=\"2.5\"/><circle cx=\"11.5\" cy=\"9.5\" r=\"2.5\"/><path d=\"M7 9.25c.65-.5 1.35-.5 2 0M2 9.25 3 5.5M14 9.25 13 5.5\"/>";
-    ArdiaMark => "ardia.mark", "<circle cx=\"7.75\" cy=\"2.75\" r=\"2.75\" fill=\"#000\" stroke=\"none\"/><path d=\"M.5 11.25V8C.5 6.5 1.5 5.5 3 5.5S6 6.5 7.5 8Z\" fill=\"#000\" stroke=\"none\"/><path d=\"M.5 12.25 10 6c.75-.5 1.5-.6 2.5-.5 1.75.25 3 1 3 2.5v4.5c0 1.5-1 2.5-2.5 2.5H3c-1.5 0-2.5-1-2.5-2Z\" fill=\"#000\" stroke=\"none\"/>";
+    ArdiaMark => "ardia.mark", "<path d=\"M6.4 1.25h3.2L15 14.75h-3.3l-1.1-3H5.4l-1.1 3H1ZM8 4.75 6.3 9.25h3.4Z\" fill=\"#000\" fill-rule=\"evenodd\" stroke=\"none\"/>";
     Mic => "mic", "<rect x=\"5.75\" y=\"1.75\" width=\"4.5\" height=\"7.5\" rx=\"2.25\"/><path d=\"M3.5 7.5a4.5 4.5 0 0 0 9 0M8 12v2.25\"/>";
     ArrowUp => "arrow.up", "<path d=\"M8 13V3.25M3.75 7.5 8 3.25l4.25 4.25\"/>";
     ArrowDown => "arrow.down", "<path d=\"M8 3v9.75M3.75 8.5 8 12.75l4.25-4.25\"/>";

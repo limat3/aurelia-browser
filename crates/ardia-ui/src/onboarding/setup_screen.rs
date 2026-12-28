@@ -193,7 +193,7 @@ impl OnboardingWindowView {
                     );
                 }
                 Some(super::screens::section_layout(
-                    "Paste your setup code from ardia.dev",
+                    "Paste your setup code",
                     None,
                     body,
                     &ink,

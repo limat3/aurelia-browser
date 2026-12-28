@@ -20,7 +20,7 @@
   "general.updateChannel": ["nightly", "stable", "beta"],
   "general.version": ["version", "update", "about", "check for updates now", "engine", "ardiacore", "chromium", "drm", "netflix", "disney", "github", "open source", "gpl", "license", "source code", "credits", "legal", "licenses", "check for updates", "chromium version", "widevine"],
   "general.crashDetails": ["telemetry", "data collection", "analytics", "usage data", "what's sent", "tracking", "privacy", "diagnostics"],
-  "general.importBrowser": ["migrate", "switch", "transfer", "import from another browser", "setup code", "demo", "ardia.dev", "preset", "arc", "layout", "apply a setup code"],
+  "general.importBrowser": ["migrate", "switch", "transfer", "import from another browser", "setup code", "demo", "preset", "arc", "layout", "apply a setup code"],
   "general.redoSetup": ["onboarding", "setup", "redo", "welcome", "start over", "walkthrough", "first run"],
   "profiles.profiles": ["create profile", "new profile", "delete profile", "reorder", "work", "personal", "drag", "switch profiles", "profile settings"],
   "profiles.containers": ["container", "isolated site data", "separate cookies", "sign-ins"],
@@ -177,6 +177,7 @@
   "advanced.cliPrivateWindows": ["private", "incognito", "window", "cli", "ardia command", "agent", "private browsing", "session", "open private windows", "programs"],
   "advanced.showCliPill": ["cli", "control pill", "is controlling", "agent", "claude code", "codex", "hide", "dismiss", "turn off", "banner", "indicator", "stop"],
   "advanced.company": ["aurelia", "company", "website", "about", "developer", "business solutions"],
+  "advanced.madeFrom": ["fork", "chromium", "helium", "engine", "security", "no tracking", "made with claude", "performance"],
   "advanced.ardia": ["ardia", "credits", "thanks", "original browser", "mantra patel", "open source"],
   "advanced.licences": ["license", "licence", "gpl", "notice", "chromium", "helium", "ublock origin", "credits", "legal", "source code"],
   "advanced.automationRules": ["hooks", "hooks.json", "approve", "launchActions", "address bar providers", "rules"]

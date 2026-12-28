@@ -1,7 +1,8 @@
 param(
   [Parameter(Mandatory = $true)][string]$Icon,
   [Parameter(Mandatory = $true)][string]$To,
-  [switch]$Check
+  [switch]$Check,
+  [switch]$IconOnly
 )
 
 $ErrorActionPreference = "Stop"
@@ -263,6 +264,8 @@ $wanted = [ordered]@{
   LegalCopyright = "Aurelia, built on Chromium. Copyright The Chromium Authors and Aurelia's contributors."
 }
 
+if ($IconOnly) { $wanted = [ordered]@{} }
+
 function Get-Mismatches($reading, $images) {
   $problems = @()
   if (-not $reading.First) { $problems += "it has no icon group" }
@@ -270,6 +273,7 @@ function Get-Mismatches($reading, $images) {
     $label = if ($reading.First.Name) { $reading.First.Name } else { "#$($reading.First.Id)" }
     $problems += "its first icon group ($label) is not Aurelia.ico"
   }
+  if ($IconOnly) { return $problems }
   $strings = [ArdiaLauncherIdentity]::VersionStrings($reading.Version)
   if ($strings.Count -eq 0) { $problems += "it has no version strings" }
   foreach ($key in $wanted.Keys) {
@@ -301,7 +305,7 @@ $iconRight = $reading.First -and [ArdiaLauncherIdentity]::SameImages($reading.Fi
 $newImages = if ($iconRight) { $null } else { $images }
 $replacements = New-Object 'System.Collections.Generic.Dictionary[string,string]'
 foreach ($key in $wanted.Keys) { $replacements[$key] = $wanted[$key] }
-$newVersion = if ($reading.Version) { [ArdiaLauncherIdentity]::WithStrings($reading.Version, $replacements) } else { $null }
+$newVersion = if ($reading.Version -and -not $IconOnly) { [ArdiaLauncherIdentity]::WithStrings($reading.Version, $replacements) } else { $null }
 [ArdiaLauncherIdentity]::Write($target, $reading, $newImages, $newVersion)
 
 $after = @(Get-Mismatches ([ArdiaLauncherIdentity]::Read($target)) $images)

@@ -49,7 +49,7 @@ pub const RELEASE_HOSTS: [&str; 3] = [
     "release-assets.githubusercontent.com",
 ];
 pub const MAX_REDIRECTS: usize = 5;
-pub const BUILD_IDENTITY: &str = "Ardia.build.json";
+pub const BUILD_IDENTITY: &str = "Aurel.build.json";
 pub const UNINSTALLER: &str = "unins000.exe";
 pub const DOWNLOADS_FOLDER: &str = "Updates";
 pub const PREFS_FILE: &str = "update-settings.json";

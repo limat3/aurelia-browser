@@ -12,7 +12,7 @@ $ErrorActionPreference = "Stop"
 
 $exe = Join-Path (Resolve-Path -LiteralPath $App).Path "Ardia.exe"
 if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw "'$App' has no Ardia.exe" }
-if (-not (Test-Path -LiteralPath (Join-Path (Split-Path -Parent $exe) "ArdiaApp.dll") -PathType Leaf)) { throw "'$App' has no ArdiaApp.dll" }
+if (-not (Test-Path -LiteralPath (Join-Path (Split-Path -Parent $exe) "AurelApp.dll") -PathType Leaf)) { throw "'$App' has no AurelApp.dll" }
 
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
 $outRoot = (Resolve-Path -LiteralPath $Out).Path
@@ -184,7 +184,7 @@ try {
     Start-Sleep -Milliseconds 250
   }
   if (-not $pipeName) { throw "Ardia.exe did not expose a GPUI control pipe within $TimeoutSeconds s" }
-  $results.Add("PASS  GPUI ArdiaApp.dll loaded and bound control pipe ($pipeName)")
+  $results.Add("PASS  GPUI AurelApp.dll loaded and bound control pipe ($pipeName)")
 
   $pipe = New-Object System.IO.Pipes.NamedPipeClientStream(".", $pipeName, [System.IO.Pipes.PipeDirection]::InOut, [System.IO.Pipes.PipeOptions]::Asynchronous)
   $pipe.Connect(10000)

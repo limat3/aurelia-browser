@@ -54,7 +54,10 @@ public static class OpenWindows {
 function Get-Running { @(Get-Process | Where-Object { $_.Path -and $_.Path.StartsWith("$app\") }) }
 
 foreach ($folder in $ardias + $own) { if (Test-Path $folder) { throw "$folder is there before the check" } }
+New-Item -ItemType Directory -Force $app | Out-Null
+foreach ($old in "ArdiaApp.dll", "Ardia.build.json", "windows-update.pem") { [System.IO.File]::WriteAllText("$app\$old", "left by an older version") }
 Invoke-Quietly $Setup
+$leftovers = @(Get-ChildItem $app -Force | Where-Object { $_.Name -match "ardia|windows-update" } | ForEach-Object Name)
 
 function Clear-Desktop {
   Get-Process WWAHost, UserOOBEBroker, CloudExperienceHost*, StartMenuExperienceHost, SearchHost, WindowsTerminal -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
@@ -79,6 +82,7 @@ Get-ChildItem $own -Recurse -Depth 1 -ErrorAction SilentlyContinue | ForEach-Obj
 Copy-Item "$own\*.log", "$own\Logs\*" $out -ErrorAction SilentlyContinue
 
 $problems = @()
+if ($leftovers) { $problems += "the app folder still holds $($leftovers -join ', ')" }
 if ($started.HasExited) { $problems += "Aurelia closed by itself with code $($started.ExitCode)" }
 if ($processes.Count -lt 2) { $problems += "Aurelia started without its engine processes" }
 foreach ($trace in "Telemetry", "telemetry-daily.json") { if (Test-Path "$own\$trace") { $problems += "Aurelia wrote usage data at $own\$trace" } }
@@ -111,7 +115,7 @@ foreach ($mode in "light", "dark") {
   Stop-Aurelia
   Start-Process "$app\Aurelia.exe" -RedirectStandardError "$out\$mode-settings.txt"
   Start-Sleep -Seconds 6
-  foreach ($section in "general", "appearance", "privacy", "performance", "extensions", "developer") {
+  foreach ($section in "general", "appearance", "privacy", "performance", "extensions", "developer", "advanced") {
     Save-Page "$mode-settings-$section" "ardia://settings/$section"
   }
   Get-Process | Where-Object MainWindowTitle | ForEach-Object { "$mode $($_.Name): $($_.MainWindowTitle)" } | Add-Content "$out\windows.txt"

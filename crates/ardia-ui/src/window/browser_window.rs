@@ -2438,7 +2438,8 @@ impl BrowserWindowView {
     ) -> bool {
         let is_app_scheme =
             ardia_state::omnibox::url::scheme_of(input.trim()).is_some_and(|scheme| {
-                scheme.eq_ignore_ascii_case(ardia_state::omnibox::url::APP_SCHEME)
+                use ardia_state::omnibox::url::{APP_SCHEME, SHOWN_SCHEME};
+                scheme.eq_ignore_ascii_case(APP_SCHEME) || scheme.eq_ignore_ascii_case(SHOWN_SCHEME)
             });
         if !is_app_scheme {
             return false;

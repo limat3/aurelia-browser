@@ -71,7 +71,7 @@ pub mod intro {
     pub const EXIT_HOLD: f32 = 0.6;
     pub const WORDMARK: &str = "Aurelia";
     pub const TAGLINE: &str = "A small, quiet browser by Aurelia Business Solutions";
-    pub const CREDIT: &str = "Built on Ardia by Mantra Patel, with thanks";
+    pub const CREDIT: &str = "A fork of Chromium and Helium, with thanks to Ardia";
     pub const LETTER: f32 = 0.52;
     pub const TAGLINE_IN: f32 = 0.6;
     pub const EXIT: f32 = 0.65;

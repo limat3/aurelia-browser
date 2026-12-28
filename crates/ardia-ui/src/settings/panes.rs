@@ -661,6 +661,18 @@ pub fn title_of(view: &SettingsWindowView, row: &Row) -> SharedString {
     }
 }
 
+fn helium_version() -> &'static str {
+    include_str!("../../../../scripts/windows/engine/helium-pins.ini")
+        .split_once("[helium-chromium]")
+        .and_then(|(_, section)| section.lines().find_map(|line| line.strip_prefix("tag = ")))
+        .unwrap_or("…")
+}
+
+#[test]
+fn the_engine_pins_name_a_helium_version() {
+    assert!(helium_version().starts_with(|c: char| c.is_ascii_digit()));
+}
+
 fn version_details(view: &SettingsWindowView) -> AnyElement {
     let p = view.look.p;
     let chromium = view
@@ -668,11 +680,6 @@ fn version_details(view: &SettingsWindowView) -> AnyElement {
         .about()
         .and_then(|about| about.chromium_version)
         .unwrap_or_else(|| "…".to_owned());
-    let version = view
-        .host
-        .about()
-        .map(|about| about.app_version)
-        .unwrap_or_default();
     let link = |id: &'static str, label: &'static str, msg: Msg| {
         crate::primitives::controls::PushButton::sized_link(
             id,
@@ -693,7 +700,7 @@ fn version_details(view: &SettingsWindowView) -> AnyElement {
                 .mt(px(space::XXS))
                 .text_size(px(crate::primitives::tokens::type_size::caption()))
                 .text_color(p.text_secondary)
-                .child(format!("Chromium {chromium}")),
+                .child(format!("Chromium {chromium} · Helium {}", helium_version())),
         )
         .child(
             div()
@@ -703,10 +710,7 @@ fn version_details(view: &SettingsWindowView) -> AnyElement {
                 .child(link(
                     "version-source",
                     "Source code",
-                    open_page_owned(
-                        view,
-                        format!("https://github.com/ardia-browser/ardia/tree/v{version}"),
-                    ),
+                    open_page(view, "https://github.com/limat3/aurelia-browser"),
                 ))
                 .child(link(
                     "version-licenses",

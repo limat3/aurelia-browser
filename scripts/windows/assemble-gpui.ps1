@@ -2,7 +2,6 @@ param(
   [Parameter(Mandatory = $true)][string]$Engine,
   [Parameter(Mandatory = $true)][string]$AppDll,
   [Parameter(Mandatory = $true)][string]$Out,
-  [string]$UpdateVerify = "",
   [string]$UboDir = "",
   [switch]$NoUboSeed,
   [switch]$TestBuild,
@@ -20,9 +19,6 @@ $ErrorActionPreference = "Stop"
 $engineLauncher = $GpuiLayout.EngineLauncher
 $engineNotes = "RUN.txt"
 $appLibrary = $GpuiLayout.AppLibrary
-$verifierName = $GpuiLayout.UpdateVerifier
-$keyName = $GpuiLayout.UpdateKey
-$pinnedKey = Join-Path $PSScriptRoot $keyName
 $testMarker = $GpuiLayout.TestMarker
 $repository = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 
@@ -94,17 +90,7 @@ if (Test-Path -LiteralPath (Join-Path $engineRoot $GpuiLayout.LegacyUiFolder)) {
 if ($Shippable -and $TestBuild) { throw "a shippable GPUI build never carries ${testMarker}" }
 if ($Shippable -and $Build -le 0) { throw "a shippable GPUI build needs -Build above 0" }
 if ($Shippable -and (Find-TestMarkers $engineRoot).Count) { throw "the engine '$Engine' carries $testMarker" }
-if ($Shippable -and -not $UpdateVerify) { throw "a shippable GPUI build needs -UpdateVerify" }
 if ($branded -and -not (Test-Path -LiteralPath $AppIcon -PathType Leaf)) { throw "the app icon '$AppIcon' is not a file" }
-
-$verifierSource = $null
-if ($PSBoundParameters.ContainsKey('UpdateVerify') -or $UpdateVerify) {
-  if ([string]::IsNullOrWhiteSpace($UpdateVerify) -or -not (Test-Path -LiteralPath $UpdateVerify -PathType Leaf)) {
-    throw "The update verifier '$UpdateVerify' was not found"
-  }
-  if (-not (Test-Path -LiteralPath $pinnedKey -PathType Leaf)) { throw "the pinned update key $pinnedKey is missing" }
-  $verifierSource = (Resolve-Path -LiteralPath $UpdateVerify).Path
-}
 
 $uboSource = $null
 if ($UboDir) {
@@ -128,10 +114,6 @@ if (-not $TestBuild) {
 }
 
 Copy-Item -LiteralPath $appDllSource -Destination (Join-Path $outRoot $appLibrary) -Force
-if ($verifierSource) {
-  Copy-Item -LiteralPath $verifierSource -Destination (Join-Path $outRoot $verifierName) -Force
-  Copy-Item -LiteralPath $pinnedKey -Destination (Join-Path $outRoot $keyName) -Force
-}
 
 if ($uboSource) {
   $extensionsDir = Join-Path $outRoot "Resources\Extensions"
@@ -160,6 +142,8 @@ if ($branded) {
   Copy-Item -LiteralPath $AppIcon -Destination (Join-Path $outRoot "Aurelia.ico") -Force
   & (Join-Path $PSScriptRoot "launcher-identity.ps1") -Icon $AppIcon -To $launcherPath
   if ($LASTEXITCODE -ne 0) { throw "$LauncherName did not get Aurelia's icon and name" }
+  & (Join-Path $PSScriptRoot "launcher-identity.ps1") -Icon $AppIcon -To (Join-Path $outRoot $GpuiLayout.Engine) -IconOnly
+  if ($LASTEXITCODE -ne 0) { throw "$($GpuiLayout.Engine) did not get Aurelia's icon" }
 }
 
 . (Join-Path $PSScriptRoot "vc-runtime.ps1")
@@ -167,10 +151,6 @@ $launcherImage = Read-PeFile $launcherPath
 if (-not $launcherImage -or @("x64", "arm64") -notcontains $launcherImage.Cpu) { throw "$LauncherName is not an x64 or ARM64 program" }
 $appImage = Read-PeFile (Join-Path $outRoot $appLibrary)
 if (-not $appImage -or $appImage.Cpu -ne $launcherImage.Cpu) { throw "$appLibrary is not a $($launcherImage.Cpu) DLL like $LauncherName" }
-if ($verifierSource) {
-  $verifierImage = Read-PeFile (Join-Path $outRoot $verifierName)
-  if (-not $verifierImage -or $verifierImage.Cpu -ne $launcherImage.Cpu) { throw "$verifierName is not a $($launcherImage.Cpu) program like $LauncherName" }
-}
 if ($Shippable -or $VcRedist) {
   Add-VcRuntime $outRoot $launcherImage.Cpu $VcRedist
 }
@@ -191,7 +171,6 @@ if ($Shippable) {
 }
 
 $notes = @("bundled $appLibrary ($($launcherImage.Cpu))")
-if ($verifierSource) { $notes += "bundled $verifierName and $keyName" }
 if ($uboSource) { $notes += $(if ($NoUboSeed) { "bundled uBlock Origin" } else { "bundled, precompiled uBlock Origin" }) }
 $kind = if ($Shippable) { "shippable " } else { "" }
 Write-Output "GPUI app assembled ${kind}in $outRoot ($($notes -join ', '))"

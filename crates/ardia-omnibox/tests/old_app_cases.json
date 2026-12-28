@@ -1646,15 +1646,15 @@
   ["cleanUrl",["not a url?utm_source=x"],"not a url?utm_source=x"],
   ["cleanUrl",["not a url?utm_source=x"],"not a url?utm_source=x"]
 ],
-"displayed URLs say ardia://, never chrome://": [
-  ["urlForDisplay",["ardia://version/"],"ardia://version"],
-  ["urlForDisplay",["chrome://version/"],"ardia://version"],
-  ["urlForDisplay",["chrome://settings/languages"],"ardia://settings/languages"],
-  ["urlForDisplay",["ardia://history/?q=a"],"ardia://history?q=a"],
-  ["displayUrl",["chrome://gpu/"],"ardia://gpu"],
-  ["breadcrumb",["ardia://version/"],{"host":"ardia://version"}],
-  ["breadcrumb",["ardia://history"],{"host":"ardia://history"}],
-  ["breadcrumb",["chrome://flags/"],{"host":"ardia://flags"}]
+"displayed URLs say aurelia://, never chrome://": [
+  ["urlForDisplay",["ardia://version/"],"aurelia://version"],
+  ["urlForDisplay",["chrome://version/"],"aurelia://version"],
+  ["urlForDisplay",["chrome://settings/languages"],"aurelia://settings/languages"],
+  ["urlForDisplay",["ardia://history/?q=a"],"aurelia://history?q=a"],
+  ["displayUrl",["chrome://gpu/"],"aurelia://gpu"],
+  ["breadcrumb",["ardia://version/"],{"host":"aurelia://version"}],
+  ["breadcrumb",["ardia://history"],{"host":"aurelia://history"}],
+  ["breadcrumb",["chrome://flags/"],{"host":"aurelia://flags"}]
 ],
 "host:port navigates: single-label intranet hosts over http, a number or a time never": [
   ["fixupUrl",["myserver:8080"],"http://myserver:8080"],

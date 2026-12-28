@@ -9,7 +9,7 @@ use std::sync::OnceLock;
 
 const TLD_SOURCE: &str = include_str!("../../../packages/core/src/tlds.ts");
 
-const KNOWN_SCHEMES: [&str; 28] = [
+const KNOWN_SCHEMES: [&str; 29] = [
     "http",
     "https",
     "file",
@@ -23,6 +23,7 @@ const KNOWN_SCHEMES: [&str; 28] = [
     "ftp",
     "view-source",
     "ardia",
+    "aurelia",
     "chrome",
     "chrome-extension",
     "devtools",
@@ -136,6 +137,7 @@ const HIDDEN_CHARS: [(char, char); 12] = [
     ('\u{e0100}', '\u{e01ef}'),
 ];
 pub const APP_SCHEME: &str = "ardia";
+pub const SHOWN_SCHEME: &str = "aurelia";
 
 const URI_COMPONENT: &AsciiSet = &NON_ALPHANUMERIC
     .remove(b'-')
@@ -646,7 +648,10 @@ pub fn to_app_url(url: &str) -> String {
 }
 
 fn split_webui(url: &str) -> Option<(&str, String, &str)> {
-    if let Some(app) = split_app(url, APP_SCHEME).or_else(|| split_app(url, "chrome")) {
+    if let Some(app) = [APP_SCHEME, SHOWN_SCHEME, "chrome"]
+        .iter()
+        .find_map(|scheme| split_app(url, scheme))
+    {
         return (!app.1.is_empty()).then_some(app);
     }
     let (host, tail) = about_page(url)?;
@@ -667,7 +672,7 @@ pub fn about_page(url: &str) -> Option<(&str, &str)> {
 }
 
 pub fn to_engine_url(url: &str) -> String {
-    match split_app(url, APP_SCHEME) {
+    match split_app(url, APP_SCHEME).or_else(|| split_app(url, SHOWN_SCHEME)) {
         Some((view_source, host, rest)) if !host.is_empty() => {
             format!("{view_source}chrome://{host}{rest}")
         }
@@ -680,7 +685,7 @@ pub fn to_engine_url(url: &str) -> String {
 
 pub fn app_url_origin(url: &str) -> Option<String> {
     let (view_source, host, _) = split_webui(url)?;
-    Some(format!("{view_source}{APP_SCHEME}://{host}"))
+    Some(format!("{view_source}{SHOWN_SCHEME}://{host}"))
 }
 
 pub fn host_of(url: &str) -> String {
@@ -711,14 +716,22 @@ pub fn display_host(host: &str) -> String {
     crate::host_idn::display_host(host)
 }
 
+pub fn app_url_key(url: &str) -> Option<String> {
+    app_url_as(url, APP_SCHEME)
+}
+
 fn app_url_for_display(url: &str) -> Option<String> {
+    app_url_as(url, SHOWN_SCHEME)
+}
+
+fn app_url_as(url: &str, scheme: &str) -> Option<String> {
     let (view_source, host, tail) = split_webui(url)?;
     let tail = if tail == "/" || tail.starts_with("/?") || tail.starts_with("/#") {
         tail.strip_prefix('/')?
     } else {
         tail
     };
-    Some(format!("{view_source}{APP_SCHEME}://{host}{tail}"))
+    Some(format!("{view_source}{scheme}://{host}{tail}"))
 }
 
 pub fn url_for_display(url: &str) -> String {
@@ -1146,8 +1159,8 @@ mod tests {
             "view-source:chrome://version/",
             "view-source:ardia://version",
         ] {
-            assert_eq!(url_for_display(input), "view-source:ardia://version");
-            assert_eq!(breadcrumb_host(input), "view-source:ardia://version");
+            assert_eq!(url_for_display(input), "view-source:aurelia://version");
+            assert_eq!(breadcrumb_host(input), "view-source:aurelia://version");
             assert!(same_page(input, "view-source:ardia://version#here"));
         }
         assert_eq!(
@@ -1324,7 +1337,7 @@ mod tests {
         assert_eq!(app_url_route("https://x.com"), None);
         assert_eq!(
             app_url_origin("chrome://settings/x"),
-            Some("ardia://settings".into())
+            Some("aurelia://settings".into())
         );
         assert_eq!(
             host_of("https://user@WWW.Example.com:8080/x"),
@@ -1335,7 +1348,10 @@ mod tests {
             url_for_display("https://user:pw@www.example.com/a?b"),
             "example.com/a?b"
         );
-        assert_eq!(display_url("ardia://settings/"), "ardia://settings");
+        assert_eq!(display_url("ardia://settings/"), "aurelia://settings");
+        assert_eq!(fixup_url("Aurelia://settings/tabs"), Some("ardia://settings/tabs".into()));
+        assert_eq!(to_engine_url("aurelia://flags"), "chrome://flags");
+        assert_eq!(app_url_key("aurelia://history/?q=a"), Some("ardia://history?q=a".into()));
         assert_eq!(breadcrumb_host("https://www.github.com/x"), "github.com");
         assert_eq!(breadcrumb_host("http://localhost:3000/"), "localhost:3000");
     }

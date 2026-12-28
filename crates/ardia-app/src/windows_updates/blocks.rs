@@ -107,7 +107,7 @@ pub fn blocked_notice(code: i32) -> String {
     let slots = [("code", shown.as_str())];
     match block_of(code) {
         Some(Block::Unsigned) => ardia_ui::i18n::tf(
-            "Windows blocked this update because Aurelia isn't signed yet (error {code}). Your current version still works, and trying again won't help while the block is on. See ardia.dev/docs/windows-blocked",
+            "Windows blocked this update because Aurelia isn't signed yet (error {code}). Your current version still works, and trying again won't help while the block is on.",
             &slots,
         ),
         Some(Block::Unchecked) => ardia_ui::i18n::tf(

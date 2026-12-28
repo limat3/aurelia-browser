@@ -1,5 +1,5 @@
 #define Shell "gpui"
-#define ShellMarker "ArdiaApp.dll"
+#define ShellMarker "AurelApp.dll"
 #define LoginItemName "Aurelia"
 #define RetiredLoginItemName "Aurelia WebUI"
 #ifndef CompressionLevel
@@ -51,14 +51,21 @@ Source: "{#RetiredList}"; DestName: "retired-shell.txt"; Flags: dontcopy
 Source: "{#KeptList}"; DestName: "kept-files.txt"; Flags: dontcopy
 #endif
 Source: "{#Source}\Aurelia.exe"; Flags: dontcopy
-Source: "{#Source}\ArdiaApp.dll"; Flags: dontcopy
+Source: "{#Source}\AurelApp.dll"; Flags: dontcopy
 Source: "{#Source}\chrome_elf.dll"; Flags: dontcopy
 Source: "{#Source}\chrome.dll"; Flags: dontcopy
 Source: "{#Source}\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
 Source: "{#Icon}"; DestDir: "{app}"; DestName: "Aurelia.ico"; Flags: ignoreversion
 #ifdef ShellManifest
-Source: "{#ShellManifest}"; DestDir: "{app}"; DestName: "ardia-{#Shell}-files.txt"; Flags: ignoreversion
+Source: "{#ShellManifest}"; DestDir: "{app}"; DestName: "aurelia-{#Shell}-files.txt"; Flags: ignoreversion
 #endif
+
+[InstallDelete]
+Type: files; Name: "{app}\ArdiaApp.dll"
+Type: files; Name: "{app}\Ardia.build.json"
+Type: files; Name: "{app}\ardia-gpui-files.txt"
+Type: files; Name: "{app}\ardia-update-verify.exe"
+Type: files; Name: "{app}\windows-update.pem"
 
 [UninstallDelete]
 Type: files; Name: "{app}\debug.log"
@@ -161,7 +168,7 @@ end;
 
 function AppBlocksUpdate: Boolean;
 begin
-  Result := BlocksUpdate(ExpandConstant('{app}\Aurelia.exe')) or BlocksUpdate(ExpandConstant('{app}\chrome.dll')) or BlocksUpdate(ExpandConstant('{app}\ArdiaApp.dll'));
+  Result := BlocksUpdate(ExpandConstant('{app}\Aurelia.exe')) or BlocksUpdate(ExpandConstant('{app}\chrome.dll')) or BlocksUpdate(ExpandConstant('{app}\AurelApp.dll'));
 end;
 
 function FolderBlocksUpdate(Folder: String): Boolean;
@@ -233,7 +240,7 @@ var
   I: Integer;
 begin
   Result := 0;
-  Names := ['Aurelia.exe', 'ArdiaApp.dll', 'chrome_elf.dll', 'chrome.dll'];
+  Names := ['Aurelia.exe', 'AurelApp.dll', 'chrome_elf.dll', 'chrome.dll'];
   try
     for I := 0 to GetArrayLength(Names) - 1 do
     begin
@@ -713,7 +720,7 @@ var
 begin
   Result := False;
   if not PreviousOwnFound then Exit;
-  Manifest := 'ardia-{#Shell}-files.txt';
+  Manifest := 'aurelia-{#Shell}-files.txt';
   if not ReadManifest(Folder, Manifest, Current) then
   begin
     Log('Own files: the new ' + Manifest + ' could not be read safely, so files the last build shipped stay');
@@ -745,7 +752,7 @@ var
   Folder: String;
 begin
   Folder := ExpandConstant('{app}');
-  PreviousOwnFound := ReadManifest(Folder, 'ardia-{#Shell}-files.txt', PreviousOwn);
+  PreviousOwnFound := ReadManifest(Folder, 'aurelia-{#Shell}-files.txt', PreviousOwn);
   if not PreviousOwnFound then SetArrayLength(PreviousOwn, 0);
   AddPendingOwnFiles;
 end;
@@ -773,7 +780,7 @@ begin
     RetiredChecked := RemoveRetiredShell(Folder, Failed);
     if StaleChecked then
       RegDeleteValue(HKCU, PendingOwnKey, PendingOwnValue);
-    if not KeepOwnership(Folder + '\ardia-{#Shell}-files.txt', Failed) then
+    if not KeepOwnership(Folder + '\aurelia-{#Shell}-files.txt', Failed) then
       Log('Retired shell: the files left behind went unrecorded, so ardia-webui-files.txt stays to name them next time')
     else if RetiredChecked and FileExists(Folder + '\ardia-webui-files.txt') and PathWithoutLinks(Folder, 'ardia-webui-files.txt') then
       if not DeleteFile(Folder + '\ardia-webui-files.txt') then

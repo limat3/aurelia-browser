@@ -3,7 +3,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use ardia_state::omnibox::local_file::is_local_file_url;
-use ardia_state::omnibox::url::{to_app_url, url_for_display};
+use ardia_state::omnibox::url::{app_url_origin, url_for_display};
 use ardia_state::{Action, BrowserState, TabId, WindowId};
 use ardia_theme::layout::panel;
 use ardia_theme::tokens::{opacity, radius, space};
@@ -358,10 +358,11 @@ fn decode_uri(text: &str) -> String {
 
 pub fn status_display(url: &str) -> String {
     let lower = url.get(..8).unwrap_or(url).to_ascii_lowercase();
-    let shown = if lower.starts_with("http://") || lower.starts_with("https://") {
+    let web = lower.starts_with("http://") || lower.starts_with("https://");
+    let shown = if web || app_url_origin(url).is_some() {
         url_for_display(url)
     } else {
-        to_app_url(url)
+        url.to_owned()
     };
     decode_uri(&shown)
 }

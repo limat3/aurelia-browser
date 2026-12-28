@@ -42,14 +42,14 @@ end;
   Invoke-Compiler "/Q", $probe
   $program = Join-Path $scratch "probe.exe"
   Copy-Item -LiteralPath $program -Destination (Join-Path $source "Ardia.exe")
-  foreach ($name in "ArdiaApp.dll", "chrome_elf.dll", "chrome.dll") { [System.IO.File]::WriteAllText((Join-Path $source $name), "new") }
+  foreach ($name in "AurelApp.dll", "chrome_elf.dll", "chrome.dll") { [System.IO.File]::WriteAllText((Join-Path $source $name), "new") }
 
   $script = [System.IO.File]::ReadAllText((Join-Path $PSScriptRoot "Ardia.iss"))
   $open = "CreateFile(Path, `$A0000000, 1, 0, 3,"
   $cases = @(
     @{ Name = "a file Windows won't map"; Code = 193; Script = $script },
     @{ Name = "a file Windows won't open"; Code = 80; Script = (Edit-Once $script $open $open.Replace("0, 3,", "0, 1,")) },
-    @{ Name = "a file setup can't unpack"; Code = -1; Script = (Edit-Once $script "'ArdiaApp.dll', 'chrome_elf.dll'" "'missing.dll', 'chrome_elf.dll'") },
+    @{ Name = "a file setup can't unpack"; Code = -1; Script = (Edit-Once $script "'AurelApp.dll', 'chrome_elf.dll'" "'missing.dll', 'chrome_elf.dll'") },
     @{ Name = "a block while Windows shuts down"; Code = 193; Script = (Edit-Once $script 'GetSystemMetrics($2000)' 'GetSystemMetrics(0)'); StaysClosed = $true }
   )
   foreach ($case in $cases) {
@@ -60,7 +60,7 @@ end;
 
     New-Item -ItemType Directory -Force -Path $folder | Out-Null
     Copy-Item -LiteralPath $program -Destination (Join-Path $folder "Ardia.exe")
-    [System.IO.File]::WriteAllText((Join-Path $folder "ArdiaApp.dll"), "old")
+    [System.IO.File]::WriteAllText((Join-Path $folder "AurelApp.dll"), "old")
     Remove-Item -LiteralPath "$setup.blocked" -Force -ErrorAction SilentlyContinue
     $run = Start-Process -FilePath $setup -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/relaunch=1" -Wait -PassThru
     if ($run.ExitCode -ne 7) { throw "$($case.Name): setup exited with $($run.ExitCode), not 7" }
@@ -70,9 +70,9 @@ end;
     $deadline = (Get-Date).AddSeconds($(if ($case.StaysClosed) { 3 } else { 30 }))
     while (-not (Test-Path -LiteralPath $reopened) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 100 }
     $left = (Get-ChildItem -LiteralPath $folder -Force | Sort-Object Name | ForEach-Object { $_.Name }) -join ", "
-    $expected = if ($case.StaysClosed) { "Ardia.exe, ArdiaApp.dll" } else { "Ardia.exe, ArdiaApp.dll, reopened.txt" }
+    $expected = if ($case.StaysClosed) { "Ardia.exe, AurelApp.dll" } else { "Ardia.exe, AurelApp.dll, reopened.txt" }
     if ($left -ne $expected) { throw "$($case.Name): $folder has $left" }
-    if ([System.IO.File]::ReadAllText((Join-Path $folder "ArdiaApp.dll")) -ne "old") { throw "$($case.Name): the old version was replaced" }
+    if ([System.IO.File]::ReadAllText((Join-Path $folder "AurelApp.dll")) -ne "old") { throw "$($case.Name): the old version was replaced" }
     if (Test-Path -LiteralPath $entry) { throw "$($case.Name): setup registered an install" }
     $deadline = (Get-Date).AddSeconds(30)
     while (Test-Path -LiteralPath $folder) {

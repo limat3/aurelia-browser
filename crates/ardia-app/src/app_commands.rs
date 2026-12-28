@@ -22,7 +22,7 @@ pub const NO_FREEZES: &str = "No freezes since Aurelia started.";
 pub const REPOSITORY: &str = "https://github.com/limat3/aurelia-browser";
 pub const COMPANY_SITE: &str = "https://limat3.github.io/aurelia-business-solutions/";
 pub const ORIGINAL_BROWSER: &str = "https://github.com/ardia-browser/ardia";
-pub const ABOUT_NOTICE: &str = "© 2026 Mantra Patel. Aurelia is free software under the GNU General Public License v3, with ABSOLUTELY NO WARRANTY. Its source is at the link below. It's built on Chromium and uBlock Origin, each under its own license.";
+pub const ABOUT_NOTICE: &str = "© 2026 Mantra Patel. Aurelia is free software under the GNU General Public License v3, with ABSOLUTELY NO WARRANTY. Its source is at the link below. It's a fork of Chromium and Helium, built from Ardia with uBlock Origin, each under its own license. Made with Claude.";
 
 pub const JUMP_TO_SELECTION_SCRIPT: &str = r#"(() => {
   const focused = () => {
@@ -487,39 +487,39 @@ mod tests {
     #[test]
     fn release_notes_point_at_this_version() {
         assert_eq!(
-            release_notes_url("https://ardia.dev/release-notes", "0.9.1").as_deref(),
-            Some("https://ardia.dev/release-notes#0.9.1")
+            release_notes_url("https://github.com/limat3/aurelia-browser/commits/aurelia", "0.9.1").as_deref(),
+            Some("https://github.com/limat3/aurelia-browser/commits/aurelia#0.9.1")
         );
         assert_eq!(
-            release_notes_url("https://ardia.dev/release-notes#old", "0.9.1").as_deref(),
-            Some("https://ardia.dev/release-notes#0.9.1")
+            release_notes_url("https://github.com/limat3/aurelia-browser/commits/aurelia#old", "0.9.1").as_deref(),
+            Some("https://github.com/limat3/aurelia-browser/commits/aurelia#0.9.1")
         );
         assert_eq!(
-            release_notes_url("https://ardia.dev/release-notes", "").as_deref(),
-            Some("https://ardia.dev/release-notes")
+            release_notes_url("https://github.com/limat3/aurelia-browser/commits/aurelia", "").as_deref(),
+            Some("https://github.com/limat3/aurelia-browser/commits/aurelia")
         );
         assert_eq!(release_notes_url("ftp://x/notes", "0.9.1"), None);
         assert_eq!(release_notes_url("https://", "0.9.1"), None);
         assert_eq!(release_notes_url("https://?x", "0.9.1"), None);
         assert_eq!(
-            release_notes_url("https://ardia.dev/release-notes", "0.9.1\nbad"),
+            release_notes_url("https://github.com/limat3/aurelia-browser/commits/aurelia", "0.9.1\nbad"),
             None
         );
         assert_eq!(
-            release_notes_url("https://ardia.dev/release-notes", "0.9.1\n"),
+            release_notes_url("https://github.com/limat3/aurelia-browser/commits/aurelia", "0.9.1\n"),
             None
         );
         assert_eq!(
-            release_notes_url("https://ardia.dev/release-notes", " 0.9.1 "),
+            release_notes_url("https://github.com/limat3/aurelia-browser/commits/aurelia", " 0.9.1 "),
             None
         );
         assert_eq!(
             configured_release_notes_url(None, "0.2.50-nightly.3").as_deref(),
-            Some("https://ardia.dev/release-notes#0.2.50-nightly.3")
+            Some("https://github.com/limat3/aurelia-browser/commits/aurelia#0.2.50-nightly.3")
         );
         assert_eq!(
             configured_release_notes_url(Some("   "), "0.2.50-nightly.3").as_deref(),
-            Some("https://ardia.dev/release-notes#0.2.50-nightly.3")
+            Some("https://github.com/limat3/aurelia-browser/commits/aurelia#0.2.50-nightly.3")
         );
         assert_eq!(
             configured_release_notes_url(
@@ -531,12 +531,12 @@ mod tests {
         );
         assert_eq!(
             configured_release_notes_url(Some("https://?x"), "0.2.50-nightly.3").as_deref(),
-            Some("https://ardia.dev/release-notes#0.2.50-nightly.3")
+            Some("https://github.com/limat3/aurelia-browser/commits/aurelia#0.2.50-nightly.3")
         );
         assert_eq!(
             configured_release_notes_url(Some("javascript:alert(1)"), "0.2.50-nightly.3")
                 .as_deref(),
-            Some("https://ardia.dev/release-notes#0.2.50-nightly.3")
+            Some("https://github.com/limat3/aurelia-browser/commits/aurelia#0.2.50-nightly.3")
         );
     }
 
@@ -691,12 +691,12 @@ mod tests {
             urls,
             vec![
                 "https://restored.example/".to_owned(),
-                "https://ardia.dev/release-notes#0.2.50-nightly.3".to_owned(),
+                "https://github.com/limat3/aurelia-browser/commits/aurelia#0.2.50-nightly.3".to_owned(),
             ]
         );
         assert_eq!(
             state.active_tab(window.as_str()).map(|t| t.url.as_str()),
-            Some("https://ardia.dev/release-notes#0.2.50-nightly.3")
+            Some("https://github.com/limat3/aurelia-browser/commits/aurelia#0.2.50-nightly.3")
         );
         let counts = ardia_telemetry::counts::take(ardia_telemetry::consent_now().as_ref());
         assert_eq!(
@@ -767,7 +767,7 @@ mod tests {
             shown(&app),
             vec![
                 "https://restored.example/".to_owned(),
-                "https://ardia.dev/release-notes#0.2.50-nightly.3".to_owned(),
+                "https://github.com/limat3/aurelia-browser/commits/aurelia#0.2.50-nightly.3".to_owned(),
             ]
         );
         wait_for_marker(&data, "0.2.50-nightly.3");
@@ -837,7 +837,7 @@ mod tests {
                 .active_tab(fw.as_str())
                 .map(|t| t.url.clone())
                 .as_deref(),
-            Some("https://ardia.dev/release-notes#0.2.50-nightly.3")
+            Some("https://github.com/limat3/aurelia-browser/commits/aurelia#0.2.50-nightly.3")
         );
     }
 
@@ -870,7 +870,7 @@ mod tests {
                     .snapshot()
                     .active_tab(window.as_str())
                     .map(|t| t.url.clone()),
-                Some(format!("https://ardia.dev/release-notes#{next_version}"))
+                Some(format!("https://github.com/limat3/aurelia-browser/commits/aurelia#{next_version}"))
             );
             wait_for_marker(&data, next_version);
             assert_eq!(
@@ -1011,7 +1011,7 @@ mod tests {
                 .active_tab(fw.as_str())
                 .map(|t| t.url.clone())
                 .as_deref(),
-            Some("https://ardia.dev/release-notes#0.2.50-nightly.3")
+            Some("https://github.com/limat3/aurelia-browser/commits/aurelia#0.2.50-nightly.3")
         );
 
         let closed_dir = tempfile::tempdir().expect("dir");
@@ -1065,7 +1065,7 @@ mod tests {
                 .active_tab(rw.as_str())
                 .map(|t| t.url.clone())
                 .as_deref(),
-            Some("https://ardia.dev/release-notes#0.2.50-nightly.3")
+            Some("https://github.com/limat3/aurelia-browser/commits/aurelia#0.2.50-nightly.3")
         );
     }
 
@@ -1177,7 +1177,7 @@ mod tests {
                 .active_tab(window.as_str())
                 .map(|t| t.url.clone())
                 .as_deref(),
-            Some("https://ardia.dev/release-notes#0.2.50-nightly.3")
+            Some("https://github.com/limat3/aurelia-browser/commits/aurelia#0.2.50-nightly.3")
         );
     }
 
@@ -1201,7 +1201,7 @@ mod tests {
                 .active_tab(window.as_str())
                 .map(|t| t.url.clone())
                 .as_deref(),
-            Some("https://ardia.dev/release-notes#0.2.50-nightly.3")
+            Some("https://github.com/limat3/aurelia-browser/commits/aurelia#0.2.50-nightly.3")
         );
         wait_for_marker(&ardia_state::DataDir::new(dir.path()), "0.2.50-nightly.3");
         let second = coordinator_for_release_notes(
@@ -1254,7 +1254,7 @@ mod tests {
                     {
                         "name": "BlockReleaseNotes",
                         "on": "tab.opening",
-                        "match": ["*://ardia.dev/release-notes*"],
+                        "match": ["*://github.com/limat3/aurelia-browser/commits/aurelia*"],
                         "cancel": true
                     }
                 ]
@@ -1304,10 +1304,10 @@ mod tests {
                     {
                         "name": "RewriteReleaseNotes",
                         "on": "tab.opening",
-                        "match": ["*://ardia.dev/release-notes*"],
+                        "match": ["*://github.com/limat3/aurelia-browser/commits/aurelia*"],
                         "rewrite": [
                             {
-                                "match": "*://ardia.dev/release-notes*",
+                                "match": "*://github.com/limat3/aurelia-browser/commits/aurelia*",
                                 "to": "https://mirror.ardia.dev/notes"
                             }
                         ]
@@ -1409,7 +1409,7 @@ mod tests {
                 .active_tab(rw.as_str())
                 .map(|t| t.url.clone())
                 .as_deref(),
-            Some("https://ardia.dev/release-notes#0.2.50-nightly.3")
+            Some("https://github.com/limat3/aurelia-browser/commits/aurelia#0.2.50-nightly.3")
         );
         wait_for_marker(&data, "0.2.50-nightly.3");
 
@@ -1491,7 +1491,7 @@ mod tests {
                 .active_tab(window.as_str())
                 .map(|t| t.url.clone())
                 .as_deref(),
-            Some("https://ardia.dev/release-notes#0.2.50-nightly.3")
+            Some("https://github.com/limat3/aurelia-browser/commits/aurelia#0.2.50-nightly.3")
         );
         wait_for_marker(&data, "0.2.50-nightly.3");
     }
@@ -1603,7 +1603,7 @@ mod tests {
         app.finish_open_release_notes_after_update(
             pinned_window,
             pinned_profile,
-            "https://ardia.dev/release-notes#0.2.50-nightly.3".into(),
+            "https://github.com/limat3/aurelia-browser/commits/aurelia#0.2.50-nightly.3".into(),
             plan.clone(),
         );
         settle_release_notes(&app, &wakes);
@@ -1624,7 +1624,7 @@ mod tests {
         app.finish_open_release_notes_after_update(
             other_window,
             other_profile,
-            "https://ardia.dev/release-notes#0.2.50-nightly.3".into(),
+            "https://github.com/limat3/aurelia-browser/commits/aurelia#0.2.50-nightly.3".into(),
             plan,
         );
         settle_release_notes(&app, &wakes);
@@ -1663,7 +1663,7 @@ mod tests {
                 .active_tab(window.as_str())
                 .map(|t| t.url.clone())
                 .as_deref(),
-            Some("https://ardia.dev/release-notes#0.2.50-nightly.3")
+            Some("https://github.com/limat3/aurelia-browser/commits/aurelia#0.2.50-nightly.3")
         );
         let counts = ardia_telemetry::counts::take(ardia_telemetry::consent_now().as_ref());
         assert_eq!(

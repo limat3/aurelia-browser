@@ -575,7 +575,7 @@ fn no_build_sends_reports_without_an_explicit_address() {
         },
         None,
     );
-    assert_eq!(shipped.url, "https://ardia.dev/otel/v1/logs");
+    assert_eq!(shipped.url, "https://x.invalid/otel/v1/logs");
     assert!(!shipped.events && !shipped.daily);
     let scratch = SendRule::new(
         &AppInfo {

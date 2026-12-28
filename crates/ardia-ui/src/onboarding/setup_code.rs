@@ -1,7 +1,7 @@
 use serde_json::{Map, Value, json};
 
 pub const SETUP_CODE_VERSION: u32 = 1;
-pub const SETUP_CODE_PREFIX: &str = "ardia1-";
+pub const SETUP_CODE_PREFIX: &str = "aurelia1-";
 pub const SETUP_CODE_MAX_LENGTH: usize = 160;
 pub const SETUP_CODE_MAX_INPUT: usize = SETUP_CODE_MAX_LENGTH * 8;
 const MAX_ENUM_DIGITS: usize = 2;
@@ -10,10 +10,10 @@ const CHECK_DIGITS: usize = 2;
 const CHECK_SPACE: u32 = 36 * 36;
 
 pub const ERROR_EMPTY: &str = "Paste a setup code first.";
-pub const ERROR_SHAPE: &str = "That doesn't look like a setup code. It starts with ardia1-";
+pub const ERROR_SHAPE: &str = "That doesn't look like a setup code. It starts with aurelia1-";
 pub const ERROR_NEWER: &str = "That code is from a newer Aurelia. Update Aurelia, then paste it again.";
 pub const ERROR_DAMAGED: &str =
-    "That code looks cut off or mistyped. Copy it again from ardia.dev.";
+    "That code looks cut off or mistyped. Copy it again.";
 pub const ERROR_NOTHING: &str = "That code has nothing this version of Aurelia can apply.";
 
 pub const PIN_SITES: [&str; 12] = [
@@ -180,7 +180,11 @@ pub fn decode(input: &str) -> Result<SetupChoices, &'static str> {
     if code.len() > SETUP_CODE_MAX_LENGTH {
         return Err(ERROR_SHAPE);
     }
-    let Some(after) = code.strip_prefix("ardia") else {
+    let code = match code.strip_prefix("ardia") {
+        Some(rest) => format!("aurelia{rest}"),
+        None => code,
+    };
+    let Some(after) = code.strip_prefix("aurelia") else {
         return Err(ERROR_SHAPE);
     };
     let digits: String = after.chars().take_while(char::is_ascii_digit).collect();
@@ -332,7 +336,8 @@ mod tests {
             pins: Some(vec!["gmail".into(), "github".into()]),
         };
         let code = encode(&choices);
-        assert_eq!(code, "ardia1-p0t1i2e2x1f33-qr");
+        assert_eq!(code, "aurelia1-p0t1i2e2x1f33-qr");
+        assert_eq!(decode("ardia1-p0t1i2e2x1f33-qr"), decode(&code));
         assert_eq!(decode(&code), Ok(choices.clone()));
         assert_eq!(decode(&code.to_uppercase()), Ok(choices));
         assert_eq!(checksum(""), "fp");
@@ -344,7 +349,7 @@ mod tests {
         assert_eq!(decode("hello"), Err(ERROR_SHAPE));
         assert_eq!(decode("ardia2-t1-00"), Err(ERROR_NEWER));
         assert_eq!(decode("ardia1-t1-zz"), Err(ERROR_DAMAGED));
-        let empty = format!("ardia1--{}", checksum(""));
+        let empty = format!("aurelia1--{}", checksum(""));
         assert_eq!(decode(&empty), Err(ERROR_NOTHING));
     }
 

@@ -852,7 +852,7 @@ mod tests {
             "ardia://settings/tabs",
             0,
         );
-        assert_eq!(app.label(), "ardia://settings");
+        assert_eq!(app.label(), "aurelia://settings");
         assert_eq!(single_line("  a \r\n\r\n b  "), "a b");
         assert_eq!(single_line("plain  text"), "plain  text");
     }

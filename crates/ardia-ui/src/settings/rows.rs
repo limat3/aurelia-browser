@@ -1276,11 +1276,14 @@ pub const ROWS: &[Row] = &[
     row("advanced.company", Advanced, "About Aurelia", "Aurelia Business Solutions", Link(Act::Command("settings:openUrl:https://limat3.github.io/aurelia-business-solutions/")))
         .says("The company behind this browser.")
         .keys("aurelia company website about developer business solutions"),
+    row("advanced.madeFrom", Advanced, "About Aurelia", "A fork of Chromium and Helium", Link(Act::Command("settings:openUrl:https://github.com/imputnet/helium-chromium")))
+        .says("Changed for a new look and better performance. No tracking. Made with Claude.")
+        .keys("fork chromium helium engine security performance visual design no tracking privacy made with claude"),
     row("advanced.ardia", Advanced, "About Aurelia", "Thanks to Ardia", Link(Act::Command("settings:openUrl:https://github.com/ardia-browser/ardia")))
         .says("Aurelia is built on Ardia, the open source browser by Mantra Patel.")
         .keys("ardia credits thanks original browser mantra patel open source"),
     row("advanced.licences", Advanced, "About Aurelia", "Licenses and other credits", Link(Act::Command("settings:openUrl:https://github.com/limat3/aurelia-browser/blob/aurelia/NOTICE")))
-        .says("Chromium, Helium, uBlock Origin and more. Free to share and change under GPL 3.")
+        .says("Chromium, Helium, Ardia, uBlock Origin and more. Free to share and change under GPL 3.")
         .keys("license licence gpl notice chromium helium ublock origin credits legal source code"),
 ];
 

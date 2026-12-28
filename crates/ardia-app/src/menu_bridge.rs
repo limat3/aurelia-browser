@@ -21,7 +21,7 @@ pub const IDC_INSTALL_PWA: i32 = 40254;
 pub const IDC_OPEN_IN_PWA_WINDOW: i32 = 34055;
 pub const IDC_CARET_BROWSING_TOGGLE: i32 = 40260;
 
-pub const RELEASE_NOTES_URL: &str = "https://ardia.dev/release-notes";
+pub const RELEASE_NOTES_URL: &str = "https://github.com/limat3/aurelia-browser/commits/aurelia";
 pub const REPORT_PROBLEM_URL: &str = "https://github.com/limat3/aurelia-browser/issues/new";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

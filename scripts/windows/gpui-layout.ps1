@@ -2,20 +2,18 @@ $GpuiLayout = @{
   Launcher = "Aurelia.exe"
   Engine = "chrome.dll"
   EngineLauncher = "chrome.exe"
-  AppLibrary = "ArdiaApp.dll"
-  BuildIdentity = "Ardia.build.json"
-  UpdateVerifier = "ardia-update-verify.exe"
-  UpdateKey = "windows-update.pem"
+  AppLibrary = "AurelApp.dll"
+  BuildIdentity = "Aurel.build.json"
   TestMarker = "Ardia.test-build"
   LegacyUiFolder = "ardia-ui"
   LegacyUiEntry = "ardia-ui\index.html"
   LegacyMigrator = "ardia-webui-migrate.exe"
   AppUserModelId = "Aurelia.Browser"
-  Manifest = "ardia-gpui-files.txt"
+  Manifest = "aurelia-gpui-files.txt"
 }
 
 $GpuiOwnedEntries = @(
-  "ArdiaApp.dll",
+  "AurelApp.dll",
   "Resources\Extensions\ublock.fingerprint"
 )
 
@@ -25,11 +23,9 @@ $GpuiOwnedFolders = @(
 
 $GpuiKeptFiles = @(
   "Aurelia.exe",
-  "ArdiaApp.dll",
+  "AurelApp.dll",
   "Aurelia.ico",
-  "Ardia.build.json",
-  "ardia-update-verify.exe",
-  "windows-update.pem",
+  "Aurel.build.json",
   "chrome.dll",
   "chrome_elf.dll",
   "locales\",
@@ -203,8 +199,6 @@ function Get-GpuiInstalledFiles {
     $GpuiLayout.Engine,
     "Aurelia.ico",
     $GpuiLayout.BuildIdentity,
-    $GpuiLayout.UpdateVerifier,
-    $GpuiLayout.UpdateKey,
     "unins000.exe",
     $GpuiLayout.Manifest
   )
@@ -218,11 +212,6 @@ function Get-GpuiLayoutProblems([string]$root, [switch]$AllowTestBuild) {
   }
   if (-not (Test-Path -LiteralPath (Join-Path $root $GpuiLayout.BuildIdentity) -PathType Leaf)) {
     $problems += "it has no $($GpuiLayout.BuildIdentity), so updates can't tell its version and build"
-  }
-  foreach ($name in $GpuiLayout.UpdateVerifier, $GpuiLayout.UpdateKey) {
-    if (-not (Test-Path -LiteralPath (Join-Path $root $name) -PathType Leaf)) {
-      $problems += "it has no $name, so it can't verify the updates it downloads"
-    }
   }
   if (Test-Path -LiteralPath (Join-Path $root $GpuiLayout.EngineLauncher)) {
     $problems += "it still holds $($GpuiLayout.EngineLauncher) beside $($GpuiLayout.Launcher)"
