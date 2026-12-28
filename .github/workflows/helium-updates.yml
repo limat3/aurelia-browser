@@ -1,0 +1,49 @@
+name: Helium updates
+
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+  issues: write
+
+concurrency:
+  group: helium-updates
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    if: github.repository == 'limat3/aurelia-browser'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: aurelia
+          fetch-depth: 1
+          filter: blob:none
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - name: Compare the engine with Helium's newest release and keep one issue about it
+        run: node scripts/engine/upstream-pins.mjs --issue
+      - name: Build a test version when a newer engine is ready
+        if: always()
+        run: scripts/windows/engine/take-newer-engine.sh
+      - name: Tell the owner when a release has waited too long
+        if: always()
+        run: scripts/windows/engine/late-engine.sh
+      - name: Keep the daily timer on
+        if: always()
+        run: gh workflow enable helium-updates.yml --repo "$GITHUB_REPOSITORY"
+      - name: Tell the owner when this check breaks
+        if: failure()
+        run: >-
+          scripts/windows/engine/tell-owner.sh "The daily security check failed"
+          "Aurelia couldn't check Helium for security updates: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
