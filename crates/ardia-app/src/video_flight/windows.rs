@@ -44,7 +44,7 @@ const LONGEST: f64 = 1.6;
 const PLACE_WAIT: f64 = 0.22;
 const PAGE_WAIT: f64 = 0.35;
 const LAND_WAIT: f64 = 0.9;
-const HOLD: Duration = Duration::from_secs(2);
+const HOLD: Duration = Duration::from_secs(1);
 const COVER_WAIT: Duration = Duration::from_millis(80);
 const KEY: u32 = 0x0003_0201;
 const SUBCLASS: usize = 0x4155_5245;
@@ -88,6 +88,7 @@ static PAGES_THREAD: AtomicU32 = AtomicU32::new(0);
 thread_local! {
     static CAPTURING: Cell<bool> = const { Cell::new(false) };
     static ENTERED: Cell<Option<(HWND, Instant)>> = const { Cell::new(None) };
+    static LEFT: Cell<Option<(HWND, Instant)>> = const { Cell::new(None) };
     static LEAVING: Cell<HWND> = const { Cell::new(null_mut()) };
 }
 
@@ -256,10 +257,15 @@ fn page_changing(window: HWND, change: &mut WINDOWPOS) {
         (true, false) => Way::OutOfFull,
         _ => return,
     };
+    let lately = |last: Option<(HWND, Instant)>| {
+        last.filter(|(which, since)| *which == window && since.elapsed() < HOLD)
+    };
+    if way == Way::IntoFull && lately(LEFT.get()).is_some() {
+        log::info!("[video] full size again while leaving, let it pass");
+        return;
+    }
     if way == Way::OutOfFull
-        && let Some((entered, since)) = ENTERED.get()
-        && entered == window
-        && since.elapsed() < HOLD
+        && let Some((_, since)) = lately(ENTERED.get())
     {
         log::info!(
             "[video] kept full screen {} ms in",
@@ -269,7 +275,10 @@ fn page_changing(window: HWND, change: &mut WINDOWPOS) {
         return;
     }
     if !reduced_motion() && take_off(way, window, area, now) {
-        ENTERED.set((way == Way::IntoFull).then(|| (window, Instant::now())));
+        let now = Some((window, Instant::now()));
+        let into = way == Way::IntoFull;
+        ENTERED.set(now.filter(|_| into));
+        LEFT.set(now.filter(|_| !into));
     }
 }
 

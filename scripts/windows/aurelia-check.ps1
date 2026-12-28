@@ -59,6 +59,8 @@ foreach ($old in "ArdiaApp.dll", "Ardia.build.json", "windows-update.pem") { [Sy
 Invoke-Quietly $Setup
 $leftovers = @(Get-ChildItem $app -Force | Where-Object { $_.Name -match "ardia|windows-update" } | ForEach-Object Name)
 
+$tidy = Start-Job { while ($true) { Get-Process wsl, wslinstaller, WindowsTerminal -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep -Milliseconds 300 } }
+
 function Clear-Desktop {
   Get-Process WWAHost, UserOOBEBroker, CloudExperienceHost*, StartMenuExperienceHost, SearchHost, WindowsTerminal -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
   Start-Sleep -Seconds 3
@@ -257,9 +259,16 @@ foreach ($where in "main", "small") {
   Start-Process "$app\Aurelia.exe" -RedirectStandardError "$out\video-$where.txt"
   Start-Sleep -Seconds 8
   Save-Moves $where $(if ($where -eq "main") { $full + $popped } else { $full })
+  Send-Key 0x46
+  Start-Sleep -Milliseconds 800
+  Send-Key 0x46
+  Save-Frames "video-$where-6-quick-back"
+  Start-Sleep -Seconds 2
+  Save-Screen "video-$where-6-quick-back-after"
   Stop-Aurelia
 }
 if (-not (Test-Path "$own\Aurelia Built-in Extensions\*")) { $problems += "SpeedCraft didn't install with the first window" }
+Stop-Job $tidy
 Invoke-Quietly "$app\unins000.exe"
 if (Test-Path "$app\Aurelia.exe") { $problems += "uninstalling left Aurelia.exe behind" }
 if ($problems) { throw ($problems -join "; ") }
