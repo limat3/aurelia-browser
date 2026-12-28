@@ -235,22 +235,30 @@ addEventListener("keydown", (event) => {
 });
 </script>
 '@)
-Save-Page "video-1-page" "file:///$("$out\video.html".Replace('\', '/'))" 4
-[System.Windows.Forms.Cursor]::Position = New-Object System.Drawing.Point 420, 420
-[Inputs]::mouse_event(2, 0, 0, 0, [IntPtr]::Zero)
-[Inputs]::mouse_event(4, 0, 0, 0, [IntPtr]::Zero)
-Start-Sleep -Seconds 1
-foreach ($move in @(
-    @{ name = "video-2-full-screen"; key = 0x46 },
-    @{ name = "video-3-back-from-full-screen"; key = 0x46 },
-    @{ name = "video-4-pop-out"; key = 0x50 },
-    @{ name = "video-5-back-from-pop-out"; key = 0x50 })) {
-  Send-Key $move.key
-  Save-Frames $move.name
-  Start-Sleep -Seconds 2
-  Save-Screen "$($move.name)-after"
-}
 Stop-Aurelia
+function Save-Moves([string]$where, [hashtable[]]$moves) {
+  Save-Page "video-$where-1-page" "file:///$("$out\video.html".Replace('\', '/'))" 5
+  [System.Windows.Forms.Cursor]::Position = New-Object System.Drawing.Point 420, 460
+  [Inputs]::mouse_event(2, 0, 0, 0, [IntPtr]::Zero)
+  [Inputs]::mouse_event(4, 0, 0, 0, [IntPtr]::Zero)
+  Start-Sleep -Seconds 1
+  foreach ($move in $moves) {
+    Send-Key $move.key
+    Save-Frames "video-$where-$($move.name)"
+    Start-Sleep -Seconds 2
+    Save-Screen "video-$where-$($move.name)-after"
+  }
+}
+$full = @(@{ name = "2-full-screen"; key = 0x46 }, @{ name = "3-back-from-full-screen"; key = 0x46 })
+$popped = @(@{ name = "4-pop-out"; key = 0x50 }, @{ name = "5-back-from-pop-out"; key = 0x50 })
+foreach ($where in "main", "small") {
+  [System.IO.File]::WriteAllText("$config\config.json", (@{ settings = @{ openLinksInLittleArdia = ($where -eq "small") } } | ConvertTo-Json))
+  Clear-Desktop
+  Start-Process "$app\Aurelia.exe" -RedirectStandardError "$out\video-$where.txt"
+  Start-Sleep -Seconds 8
+  Save-Moves $where $(if ($where -eq "main") { $full + $popped } else { $full })
+  Stop-Aurelia
+}
 if (-not (Test-Path "$own\Aurelia Built-in Extensions\*")) { $problems += "SpeedCraft didn't install with the first window" }
 Invoke-Quietly "$app\unins000.exe"
 if (Test-Path "$app\Aurelia.exe") { $problems += "uninstalling left Aurelia.exe behind" }

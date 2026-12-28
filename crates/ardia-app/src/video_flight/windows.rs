@@ -9,8 +9,8 @@ use std::time::{Duration, Instant};
 use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, SIZE, WPARAM};
 use windows_sys::Win32::Graphics::Dwm::{
     DWM_THUMBNAIL_PROPERTIES, DWM_TNP_OPACITY, DWM_TNP_RECTDESTINATION, DWM_TNP_RECTSOURCE,
-    DWM_TNP_VISIBLE, DWMWA_CLOAK, DwmFlush, DwmRegisterThumbnail, DwmSetWindowAttribute,
-    DwmUnregisterThumbnail, DwmUpdateThumbnailProperties,
+    DWM_TNP_VISIBLE, DWMWA_CLOAK, DWMWA_TRANSITIONS_FORCEDISABLED, DwmFlush, DwmRegisterThumbnail,
+    DwmSetWindowAttribute, DwmUnregisterThumbnail, DwmUpdateThumbnailProperties,
 };
 use windows_sys::Win32::Graphics::Gdi::{
     BitBlt, ClientToScreen, CreateCompatibleBitmap, CreateCompatibleDC, CreateSolidBrush, DeleteDC,
@@ -31,10 +31,10 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     LWA_COLORKEY, MSG, OBJID_WINDOW, PM_REMOVE, PeekMessageW, RegisterClassW, SM_CXVIRTUALSCREEN,
     SM_CYVIRTUALSCREEN, SM_XVIRTUALSCREEN, SM_YVIRTUALSCREEN, SPI_GETCLIENTAREAANIMATION,
     SW_SHOWNOACTIVATE, SWP_HIDEWINDOW, SWP_NOMOVE, SWP_NOSIZE, SetLayeredWindowAttributes,
-    ShowWindow, SystemParametersInfoW, ULW_OPAQUE, UpdateLayeredWindow, WINDOWPOS,
-    WINEVENT_INCONTEXT, WM_DESTROY, WM_NCDESTROY, WM_SHOWWINDOW, WM_WINDOWPOSCHANGING, WNDCLASSW,
-    WS_CHILD, WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_EX_TRANSPARENT,
-    WS_POPUP, WS_THICKFRAME,
+    SetPropW, ShowWindow, SystemParametersInfoW, ULW_OPAQUE, UpdateLayeredWindow, WINDOWPOS,
+    WINEVENT_INCONTEXT, WM_DESTROY, WM_NCDESTROY, WM_SHOWWINDOW, WM_STYLECHANGING,
+    WM_WINDOWPOSCHANGING, WNDCLASSW, WS_CHILD, WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW,
+    WS_EX_TOPMOST, WS_EX_TRANSPARENT, WS_POPUP, WS_THICKFRAME,
 };
 
 use super::{Place, Sighting, eased};
@@ -44,6 +44,7 @@ const LONGEST: f64 = 1.6;
 const PLACE_WAIT: f64 = 0.22;
 const PAGE_WAIT: f64 = 0.35;
 const LAND_WAIT: f64 = 0.9;
+const HOLD: Duration = Duration::from_secs(2);
 const COVER_WAIT: Duration = Duration::from_millis(80);
 const KEY: u32 = 0x0003_0201;
 const SUBCLASS: usize = 0x4155_5245;
@@ -86,6 +87,7 @@ static PAGES_THREAD: AtomicU32 = AtomicU32::new(0);
 
 thread_local! {
     static CAPTURING: Cell<bool> = const { Cell::new(false) };
+    static ENTERED: Cell<Option<(HWND, Instant)>> = const { Cell::new(None) };
     static LEAVING: Cell<HWND> = const { Cell::new(null_mut()) };
 }
 
@@ -197,6 +199,7 @@ unsafe extern "system" fn window_shown(
         && !reduced_motion()
         && let Some(place) = place_of(window)
     {
+        set_attribute(window, DWMWA_TRANSITIONS_FORCEDISABLED, true);
         cloak(window, true);
         if !take_off(Way::IntoPip, window, desktop(), place) {
             cloak(window, false);
@@ -214,8 +217,9 @@ unsafe extern "system" fn followed(
 ) -> LRESULT {
     match message {
         WM_WINDOWPOSCHANGING if long != 0 => {
-            page_changing(window, unsafe { &*(long as *const WINDOWPOS) });
+            page_changing(window, unsafe { &mut *(long as *mut WINDOWPOS) });
         }
+        WM_STYLECHANGING => ENTERED.set(None),
         WM_SHOWWINDOW if wide == 0 => pip_leaving(window),
         WM_DESTROY => pip_leaving(window),
         WM_NCDESTROY => {
@@ -226,7 +230,7 @@ unsafe extern "system" fn followed(
     unsafe { DefSubclassProc(window, message, wide, long) }
 }
 
-fn page_changing(window: HWND, change: &WINDOWPOS) {
+fn page_changing(window: HWND, change: &mut WINDOWPOS) {
     if change.flags & SWP_HIDEWINDOW != 0 {
         pip_leaving(window);
         return;
@@ -247,13 +251,25 @@ fn page_changing(window: HWND, change: &WINDOWPOS) {
         height: f64::from(change.cy),
     };
     let area = monitor_of(now);
-    let way = match (now == area, next == monitor_of(next)) {
+    let way = match (fills_a_screen(now), fills_a_screen(next)) {
         (false, true) => Way::IntoFull,
         (true, false) => Way::OutOfFull,
         _ => return,
     };
-    if !reduced_motion() {
-        take_off(way, window, area, now);
+    if way == Way::OutOfFull
+        && let Some((entered, since)) = ENTERED.get()
+        && entered == window
+        && since.elapsed() < HOLD
+    {
+        log::info!(
+            "[video] kept full screen {} ms in",
+            since.elapsed().as_millis()
+        );
+        change.flags |= SWP_NOMOVE | SWP_NOSIZE;
+        return;
+    }
+    if !reduced_motion() && take_off(way, window, area, now) {
+        ENTERED.set((way == Way::IntoFull).then(|| (window, Instant::now())));
     }
 }
 
@@ -366,6 +382,15 @@ fn monitor_of(place: Place) -> Place {
     from_rect(info.rcMonitor)
 }
 
+fn fills_a_screen(place: Place) -> bool {
+    let screen = monitor_of(place);
+    let near = |a: f64, b: f64| (a - b).abs() <= 2.0;
+    near(place.x, screen.x)
+        && near(place.y, screen.y)
+        && near(place.width, screen.width)
+        && near(place.height, screen.height)
+}
+
 fn desktop() -> Place {
     let measure = |which| f64::from(unsafe { GetSystemMetrics(which) });
     Place {
@@ -377,11 +402,15 @@ fn desktop() -> Place {
 }
 
 fn cloak(window: HWND, on: bool) {
+    set_attribute(window, DWMWA_CLOAK, on);
+}
+
+fn set_attribute(window: HWND, attribute: i32, on: bool) {
     let on = i32::from(on);
     unsafe {
         DwmSetWindowAttribute(
             window,
-            DWMWA_CLOAK as u32,
+            attribute as u32,
             (&raw const on).cast::<c_void>(),
             size_of::<i32>() as u32,
         )
@@ -412,7 +441,12 @@ impl Sheet {
                 null(),
             )
         };
-        (!window.is_null()).then_some(Sheet(window))
+        if window.is_null() {
+            return None;
+        }
+        let name: Vec<u16> = "NonRudeHWND".encode_utf16().chain([0]).collect();
+        unsafe { SetPropW(window, name.as_ptr(), std::ptr::dangling_mut::<c_void>()) };
+        Some(Sheet(window))
     }
 
     fn draw(&self, picture: &Picture, area: Place) {
@@ -905,7 +939,7 @@ fn window_origin(window: HWND) -> (f64, f64) {
 }
 
 fn window_is_back(page: HWND) -> bool {
-    let covers = |window: HWND| place_of(window).is_none_or(|place| place == monitor_of(place));
+    let covers = |window: HWND| place_of(window).is_none_or(fills_a_screen);
     let owner = unsafe { GetWindow(page, GW_OWNER) };
     !covers(page) && (owner.is_null() || !covers(owner))
 }
