@@ -526,6 +526,21 @@ impl AppCoordinator {
             log::info!("another launch asked for a window while Aurelia quits");
             return;
         }
+        let links = crate::relaunch_links::take();
+        if !private && urls.is_empty() && !links.is_empty() {
+            let batch = self.new_link_batch();
+            for (index, link) in links.iter().enumerate() {
+                self.open_url_at(
+                    link,
+                    Batch {
+                        index,
+                        len: links.len(),
+                        id: batch,
+                    },
+                );
+            }
+            return;
+        }
         if private || !urls.is_empty() {
             self.open_switch_window_activated(
                 private,

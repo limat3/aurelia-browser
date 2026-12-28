@@ -199,6 +199,7 @@ pub mod reader;
 pub mod reconcile;
 pub mod recorder;
 mod relaunch;
+mod relaunch_links;
 pub mod remote_control;
 mod remote_control_host;
 pub mod report;
