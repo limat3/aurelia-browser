@@ -835,6 +835,20 @@ pub const ROWS: &[Row] = &[
     row("tabs.layout", Tabs, "Layout", "Tab layout", Control::Custom(C::TabLayout))
         .says("In the sidebar or across the top.")
         .keys("vertical tabs horizontal tabs top tabs sidebar"),
+    row("tabs.autoHideTabs", Tabs, "Layout", "Auto-hide tabs", Toggle("autoHideTabs"))
+        .says("Tabs slide away until you point at the edge.")
+        .keys("hide tabs hide sidebar show sidebar toggle sidebar sidebar shortcut cmd s hide tab bar tab strip top tabs focus mode full screen zen window edge slide"),
+    row("tabs.sidebarSide", Tabs, "Layout", "Sidebar position", Segmented("sidebarSide", SIDEBAR_SIDES))
+        .says("Left, like Dia, or right, like Arc.")
+        .keys("right left side position flip mirror sidebar on the right right sidebar arc")
+        .when(When::Sidebar, ""),
+    row("tabs.buttons", Tabs, "Layout", "Show buttons", Control::Custom(C::Buttons))
+        .says("Hide Tabs and Clear in the sidebar.")
+        .keys("toggle sidebar sidebar button hide tabs button show the hide tabs button clear unpinned tabs close all tabs clear today divider arc show clear button clear button"),
+    row("tabs.tabStripMode", Tabs, "Layout", "Tabs across the top", Control::Custom(C::TabStripMode))
+        .says("Simple gives every tab one width and a count that opens the list. Genius adds tabs beside their source, folded sleeping tabs and the playing tab at the edge.")
+        .keys("simple genius classic tab width tab strip horizontal tabs top tabs too many tabs scroll tabs tab count fold playing same width overflow")
+        .when(When::TopTabs, ""),
     row("tabs.slimStrip", Tabs, "Layout", "Slim strip", Segmented("slimStrip", SLIM_STRIPS))
         .says("Tabs as a narrow row of icons. Point at it to see names and tools.")
         .keys("icons rail vertical tabs compact sidebar narrow thin"),
@@ -850,20 +864,6 @@ pub const ROWS: &[Row] = &[
         .says("The mouse wheel switches tabs in the slim strip. When off, it skips sleeping tabs.")
         .keys("mouse wheel scroll switch tabs asleep sleep slim strip")
         .when(When::SlimStrip, ""),
-    row("tabs.autoHideTabs", Tabs, "Layout", "Auto-hide tabs", Toggle("autoHideTabs"))
-        .says("Tabs slide away until you point at the edge.")
-        .keys("hide tabs hide sidebar show sidebar toggle sidebar sidebar shortcut cmd s hide tab bar tab strip top tabs focus mode full screen zen window edge slide"),
-    row("tabs.sidebarSide", Tabs, "Layout", "Sidebar position", Segmented("sidebarSide", SIDEBAR_SIDES))
-        .says("Left, like Dia, or right, like Arc.")
-        .keys("right left side position flip mirror sidebar on the right right sidebar arc")
-        .when(When::Sidebar, ""),
-    row("tabs.buttons", Tabs, "Layout", "Show buttons", Control::Custom(C::Buttons))
-        .says("Hide Tabs and Clear in the sidebar.")
-        .keys("toggle sidebar sidebar button hide tabs button show the hide tabs button clear unpinned tabs close all tabs clear today divider arc show clear button clear button"),
-    row("tabs.tabStripMode", Tabs, "Layout", "Tabs across the top", Control::Custom(C::TabStripMode))
-        .says("Simple gives every tab one width and a count that opens the list. Genius adds tabs beside their source, folded sleeping tabs and the playing tab at the edge.")
-        .keys("simple genius classic tab width tab strip horizontal tabs top tabs too many tabs scroll tabs tab count fold playing same width overflow")
-        .when(When::TopTabs, ""),
     row("tabs.badges", Tabs, "Tabs and Top Apps", "Unread badges", Control::Custom(C::Badges))
         .says("Show unread counts on tabs and Top Apps.")
         .keys("unread badge badges bubble count notification notifications dot red gmail inbox messages arc show unread counts on tabs pinned tiles favorites indicators"),
