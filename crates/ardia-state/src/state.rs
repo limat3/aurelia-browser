@@ -13,7 +13,7 @@ use crate::omnibox::typed_redirects::{TypedRedirect, TypedRedirects};
 use crate::persistence::migrations::WRITTEN_SESSION_VERSION;
 use crate::persistence::session::SessionData;
 use crate::profiles::{Profile, ProfileDataToDelete};
-use crate::settings::{AddressBar, Appearance, OnLaunch, Settings, SettingsMeta};
+use crate::settings::{AddressBar, Appearance, OnLaunch, Settings, SettingsMeta, SlimStrip};
 use crate::shortcuts::{Platform, ShortcutMap, default_sources};
 use crate::splits::{MAX_SPLIT_PANES, SplitView};
 use crate::tabs::Tab;
@@ -876,7 +876,17 @@ impl BrowserState {
                 .is_some_and(|w| w.kind.shows_sidebar())
     }
 
+    pub fn slim_strip(&self, window: &str) -> SlimStrip {
+        self.windows
+            .get(window)
+            .filter(|w| w.kind.shows_sidebar())
+            .map_or(SlimStrip::Off, |_| self.settings.slim_strip)
+    }
+
     pub fn effective_layout(&self, window: &str) -> EffectiveLayout {
+        if self.slim_strip(window) != SlimStrip::Off {
+            return EffectiveLayout::ArcSidebar;
+        }
         EffectiveLayout::of(
             self.tab_layout(window),
             self.settings.address_bar == AddressBar::Sidebar || self.minimalism_in(window),

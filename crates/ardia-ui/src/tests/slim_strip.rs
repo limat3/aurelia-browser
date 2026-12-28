@@ -1,0 +1,143 @@
+use std::time::Duration;
+
+use ardia_state::TabId;
+use ardia_state::settings::SettingsPatch;
+use ardia_state::shortcuts::Platform;
+use gpui::{ScrollDelta, ScrollEvent, TestAppContext, point, px};
+
+use super::support::{Browser, DrawnPlatform, SteppedClock, hover};
+use crate::sidebar::motion_clock;
+use crate::window::layout::ChromeLayout;
+use crate::window::slim_strip::{CLOSE_AFTER, OPEN_AFTER, PANEL};
+
+const SLID: Duration = Duration::from_millis(400);
+
+fn slim(browser: &Browser, cx: &mut TestAppContext, side: &str) -> ChromeLayout {
+    browser.patch(cx, SettingsPatch::new().set("slimStrip", side));
+    settle(browser, cx);
+    browser
+        .view(cx, |view| view.chrome_layout())
+        .expect("a laid out window")
+}
+
+fn settle(browser: &Browser, cx: &mut TestAppContext) {
+    browser.redraw(cx);
+    motion_clock::advance(SLID);
+    browser.redraw(cx);
+}
+
+fn wheel(browser: &Browser, cx: &mut TestAppContext, over: &'static str, up: f32) {
+    let at = browser.drawn(cx, over).center();
+    let mut visual = browser.visual(cx);
+    visual.simulate_event(ScrollEvent {
+        position: at,
+        delta: ScrollDelta::Pixels(point(px(0.0), px(up))),
+        ..ScrollEvent::default()
+    });
+    visual.run_until_parked();
+}
+
+fn width(browser: &Browser, cx: &mut TestAppContext) -> f32 {
+    f32::from(browser.drawn(cx, "slim-strip").size.width)
+}
+
+#[gpui::test]
+fn the_strip_takes_one_side_and_the_page_gets_the_full_height(cx: &mut TestAppContext) {
+    let _drawn = DrawnPlatform::on(cx, Platform::Windows);
+    let _clock = SteppedClock::start();
+    let browser = Browser::open(cx);
+
+    let right = slim(&browser, cx, "right");
+    assert_eq!(right.toolbar, 0.0);
+    assert_eq!(right.card.x, right.frame.inset);
+    assert_eq!(right.card.right(), right.width - 52.0);
+    let close = browser.drawn(cx, "caption-close");
+    let maximize = browser.drawn(cx, "caption-maximize");
+    let minimize = browser.drawn(cx, "caption-minimize");
+    assert!(close.bottom() <= maximize.top(), "{close:?} {maximize:?}");
+    assert!(maximize.bottom() <= minimize.top(), "{minimize:?}");
+    assert_eq!(close.center().x, minimize.center().x);
+    assert!(browser.bounds(cx, "sidebar").is_none());
+
+    let left = slim(&browser, cx, "left");
+    assert_eq!(left.card.x, 52.0);
+    assert_eq!(left.card.right(), left.width - left.frame.inset);
+
+    browser.patch(cx, SettingsPatch::new().set("slimStripOpen", true));
+    settle(&browser, cx);
+    let kept = browser
+        .view(cx, |view| view.chrome_layout())
+        .expect("a laid out window");
+    assert_eq!(kept.card.x, 52.0 + PANEL);
+
+    slim(&browser, cx, "off");
+    assert!(browser.bounds(cx, "slim-strip").is_none());
+}
+
+#[gpui::test]
+fn pointing_opens_the_strip_over_the_page_and_leaving_closes_it(cx: &mut TestAppContext) {
+    let _drawn = DrawnPlatform::on(cx, Platform::Windows);
+    let _clock = SteppedClock::start();
+    let browser = Browser::open(cx);
+    let before = slim(&browser, cx, "right");
+    let strip = browser.drawn(cx, "slim-tools").center();
+
+    hover(&mut browser.visual(cx), strip);
+    settle(&browser, cx);
+    assert_eq!(width(&browser, cx), 52.0, "it waits before it opens");
+    cx.executor().advance_clock(OPEN_AFTER);
+    cx.run_until_parked();
+    settle(&browser, cx);
+    assert_eq!(width(&browser, cx), 52.0 + PANEL);
+    let after = browser
+        .view(cx, |view| view.chrome_layout())
+        .expect("a laid out window");
+    assert_eq!(after.card, before.card, "the page never moves");
+
+    hover(&mut browser.visual(cx), point(px(200.0), px(300.0)));
+    cx.executor().advance_clock(CLOSE_AFTER);
+    cx.run_until_parked();
+    settle(&browser, cx);
+    assert_eq!(width(&browser, cx), 52.0);
+}
+
+#[gpui::test]
+fn the_wheel_switches_tabs_and_passes_sleeping_ones(cx: &mut TestAppContext) {
+    let _drawn = DrawnPlatform::on(cx, Platform::Windows);
+    let _clock = SteppedClock::start();
+    let browser = Browser::open(cx);
+    let tabs: Vec<TabId> = ["https://one.example/", "https://two.example/"]
+        .into_iter()
+        .map(|url| browser.new_tab(cx, url))
+        .collect();
+    let first = browser
+        .state()
+        .window(browser.window.as_str())
+        .expect("a window")
+        .tab_ids
+        .iter()
+        .find(|id| !tabs.contains(id))
+        .expect("the first tab")
+        .clone();
+    browser.activate_tab(cx, &first);
+    slim(&browser, cx, "right");
+    let list = browser
+        .state()
+        .window(browser.window.as_str())
+        .expect("a window")
+        .tab_ids
+        .clone();
+    let at = list.iter().position(|id| *id == first).expect("listed");
+    let next = list[(at + 1) % list.len()].clone();
+    let after = list[(at + 2) % list.len()].clone();
+
+    wheel(&browser, cx, "slim-list", -60.0);
+    assert_eq!(browser.active(), next);
+    wheel(&browser, cx, "slim-list", 60.0);
+    assert_eq!(browser.active(), first);
+
+    browser.sleep_tabs(cx, vec![next.clone()]);
+    settle(&browser, cx);
+    wheel(&browser, cx, "slim-list", -60.0);
+    assert_eq!(browser.active(), after, "a sleeping tab is skipped");
+}

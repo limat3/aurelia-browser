@@ -83,6 +83,7 @@ pub fn panel_variant(
         || *placement == CommandBarPlacementState::Centred
         || state.minimalism_in(window)
         || state.toolbar_in_strip(window)
+        || state.slim_strip(window) != ardia_state::settings::SlimStrip::Off
     {
         Variant::Floating
     } else if state

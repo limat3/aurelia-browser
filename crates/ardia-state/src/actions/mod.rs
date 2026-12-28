@@ -13,7 +13,7 @@ use crate::ids::{
 use crate::model::{Frame, Millis, Orientation, PageEngine, PageKind, TabLayout, TabPage, TabPin};
 use crate::omnibox::url::resolve_input;
 use crate::profiles::{ColorChoice, Profile};
-use crate::settings::{AfterClosingTab, NewTabPosition, OnLaunch, SettingsPatch};
+use crate::settings::{AfterClosingTab, NewTabPosition, OnLaunch, SettingsPatch, SlimStrip};
 use crate::shortcuts::{Shortcut, reset_override, set_override};
 use crate::splits::{MAX_SPLIT_PANES, PaneDirection, SplitSide, SplitView, even_slots};
 use crate::state::{BrowserState, order_sections, section_rank};
@@ -543,6 +543,13 @@ impl<'a> Tx<'a> {
                 })
                 .map(|_| ())
             }
+            Action::ToggleSidebar { window }
+                if self.s.slim_strip(window.as_str()) != SlimStrip::Off =>
+            {
+                let open = self.s.settings.slim_strip_open;
+                self.update_settings(&SettingsPatch::new().set("slimStripOpen", !open), false);
+                Ok(())
+            }
             Action::ToggleSidebar { window } => {
                 let hidden = self.s.auto_hides_tabs(window.as_str());
                 self.edit_window(&window, Topics::WINDOWS, |w| {
@@ -563,13 +570,16 @@ impl<'a> Tx<'a> {
             Action::SetTabLayout {
                 window: Some(window),
                 layout,
-            } => self
-                .edit_window(&window, Topics::WINDOWS, |w| w.tab_layout = Some(layout))
-                .map(|_| ()),
+            } => {
+                self.leave_slim_strip();
+                self.edit_window(&window, Topics::WINDOWS, |w| w.tab_layout = Some(layout))
+                    .map(|_| ())
+            }
             Action::SetTabLayout {
                 window: None,
                 layout,
             } => {
+                self.leave_slim_strip();
                 self.update_settings(&SettingsPatch::new().set("tabLayout", layout), false);
                 Ok(())
             }

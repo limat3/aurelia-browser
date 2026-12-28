@@ -374,6 +374,16 @@ pub trait UiHost: crate::primitives::favicon::SiteIcons + Send + Sync + 'static 
         None
     }
 
+    fn turn_system_volume(&self, _steps: i32) -> Option<u8> {
+        None
+    }
+
+    fn heaviest_tab(&self) -> Option<(TabId, u64)> {
+        None
+    }
+
+    fn weigh_tabs(&self) {}
+
     fn media_session(&self, _tab_id: &TabId) -> Option<crate::media::session::Session> {
         None
     }

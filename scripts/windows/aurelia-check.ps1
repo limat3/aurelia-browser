@@ -120,6 +120,9 @@ foreach ($mode in "light", "dark") {
 $config = New-Item -ItemType Directory -Force "$env:USERPROFILE\.config\aurelia"
 foreach ($bar in @(
     @{ name = "single-bar"; settings = @{ tabLayout = "top"; singleBar = $true } },
+    @{ name = "slim-right"; settings = @{ slimStrip = "right" } },
+    @{ name = "slim-right-open"; settings = @{ slimStrip = "right"; slimStripOpen = $true; slimStripPins = @("extensions") } },
+    @{ name = "slim-left"; settings = @{ slimStrip = "left"; slimStripWidth = 64 } },
     @{ name = "two-rows"; settings = @{ tabLayout = "top"; singleBar = $false } },
     @{ name = "frameless"; settings = @{ tabLayout = "top"; singleBar = $true; borderlessMode = $true; autoHideTabs = $true } })) {
   [System.IO.File]::WriteAllText("$config\config.json", (@{ settings = $bar.settings } | ConvertTo-Json))

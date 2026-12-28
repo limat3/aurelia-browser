@@ -45,6 +45,7 @@ pub(crate) mod root_wake;
 pub mod saved_frame;
 pub mod sidebar_peek;
 pub mod slide_frames;
+pub(crate) mod slim_strip;
 pub mod swipe_overlay;
 pub mod swipe_tracker;
 pub mod switch_hold;

@@ -1,6 +1,15 @@
 use super::*;
 
 impl Tx<'_> {
+    pub(super) fn leave_slim_strip(&mut self) {
+        if self.s.settings.slim_strip != SlimStrip::Off {
+            self.update_settings(
+                &SettingsPatch::new().set("slimStrip", SlimStrip::Off),
+                false,
+            );
+        }
+    }
+
     pub(super) fn update_settings(&mut self, patch: &SettingsPatch, from_sync: bool) {
         self.write_settings(patch, from_sync, false);
     }

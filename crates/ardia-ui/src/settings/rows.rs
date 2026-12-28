@@ -476,6 +476,7 @@ pub fn on_launch_from(value: &str) -> OnLaunch {
         _ => OnLaunch::KeepWindowsAndTabs,
     }
 }
+pub const SLIM_STRIPS: Options = &[("off", "Off"), ("right", "Right"), ("left", "Left")];
 pub const SIDEBAR_SIDES: Options = &[("left", "Left"), ("right", "Right")];
 pub const SLEEPING_LOOKS: Options = &[
     ("normal", "Look normal"),
@@ -825,6 +826,12 @@ pub const ROWS: &[Row] = &[
     row("tabs.layout", Tabs, "Layout", "Tab layout", Control::Custom(C::TabLayout))
         .says("In the sidebar or across the top.")
         .keys("vertical tabs horizontal tabs top tabs sidebar"),
+    row("tabs.slimStrip", Tabs, "Layout", "Slim strip", Segmented("slimStrip", SLIM_STRIPS))
+        .says("Tabs as a narrow row of icons. Point at it to see names and tools.")
+        .keys("icons rail vertical tabs compact sidebar narrow thin"),
+    row("tabs.wakeTabsWhenScrolling", Tabs, "Layout", "Wake sleeping tabs when scrolling", Toggle("wakeTabsWhenScrolling"))
+        .says("The mouse wheel switches tabs in the slim strip. When off, it skips sleeping tabs.")
+        .keys("mouse wheel scroll switch tabs asleep sleep slim strip"),
     row("tabs.autoHideTabs", Tabs, "Layout", "Auto-hide tabs", Toggle("autoHideTabs"))
         .says("Tabs slide away until you point at the edge.")
         .keys("hide tabs hide sidebar show sidebar toggle sidebar sidebar shortcut cmd s hide tab bar tab strip top tabs focus mode full screen zen window edge slide"),

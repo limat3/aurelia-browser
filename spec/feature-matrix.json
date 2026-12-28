@@ -1303,6 +1303,41 @@
       "iphone": "desktop-only:desktop-sidebar-and-toolbar-layout",
       "android": "desktop-only:desktop-sidebar-and-toolbar-layout"
     },
+    "slimStrip": {
+      "macos": "implemented",
+      "windows": "implemented",
+      "linux": "implemented",
+      "iphone": "desktop-only:desktop-sidebar-and-toolbar-layout",
+      "android": "desktop-only:desktop-sidebar-and-toolbar-layout"
+    },
+    "slimStripOpen": {
+      "macos": "implemented",
+      "windows": "implemented",
+      "linux": "implemented",
+      "iphone": "desktop-only:desktop-sidebar-and-toolbar-layout",
+      "android": "desktop-only:desktop-sidebar-and-toolbar-layout"
+    },
+    "slimStripPins": {
+      "macos": "implemented",
+      "windows": "implemented",
+      "linux": "implemented",
+      "iphone": "desktop-only:desktop-sidebar-and-toolbar-layout",
+      "android": "desktop-only:desktop-sidebar-and-toolbar-layout"
+    },
+    "slimStripWidth": {
+      "macos": "implemented",
+      "windows": "implemented",
+      "linux": "implemented",
+      "iphone": "desktop-only:desktop-sidebar-and-toolbar-layout",
+      "android": "desktop-only:desktop-sidebar-and-toolbar-layout"
+    },
+    "wakeTabsWhenScrolling": {
+      "macos": "implemented",
+      "windows": "implemented",
+      "linux": "implemented",
+      "iphone": "desktop-only:desktop-sidebar-and-toolbar-layout",
+      "android": "desktop-only:desktop-sidebar-and-toolbar-layout"
+    },
     "sleepUnusedTabsAfter": {
       "macos": "implemented",
       "windows": "implemented",

@@ -7,7 +7,7 @@ use ardia_state::live::{LiveCommand, LiveFolderKind};
 use ardia_state::model::{PageKind, TabLayout, TabPin};
 use ardia_state::omnibox::copied_link::copied_links;
 use ardia_state::omnibox::url::clean_url;
-use ardia_state::settings::{AddressBar, BookmarksBar, SettingsPatch};
+use ardia_state::settings::{AddressBar, BookmarksBar, SettingsPatch, SlimStrip};
 use ardia_state::splits::SplitSide;
 use ardia_state::tabs::Tab;
 use ardia_state::windows::{BrowserWindow, WindowKind};
@@ -1701,6 +1701,8 @@ pub fn bookmarks_bar_shown(state: &BrowserState, window: &BrowserWindow) -> bool
 
 pub fn browser_layout_items(state: &BrowserState, window: &BrowserWindow) -> Vec<MenuEntry> {
     let s = &state.settings;
+    let slim = state.slim_strip(window.id.as_str());
+    let is_slim = slim != SlimStrip::Off;
     let in_sidebar = state.tab_layout(window.id.as_str()) == TabLayout::Sidebar;
     let right = s.sidebar_side == ardia_state::model::SidebarSide::Right;
     let minimal = s.minimalism_mode;
@@ -1721,8 +1723,15 @@ pub fn browser_layout_items(state: &BrowserState, window: &BrowserWindow) -> Vec
             ))))
             .entry()
     };
+    let slim_on = |key: &'static str, title: &str, glyph: Icon, side: SlimStrip| {
+        MenuItem::new(key, title)
+            .icon(glyph)
+            .checked(slim == side)
+            .msg(settings(SettingsPatch::new().set("slimStrip", side)))
+            .entry()
+    };
     let mut address = Vec::new();
-    if in_sidebar && !minimal {
+    if in_sidebar && !minimal && !is_slim {
         address.push(
             MenuItem::new("layout:addressToolbar", "Address Bar in Toolbar")
                 .icon(Icon::TopStrip)
@@ -1742,7 +1751,7 @@ pub fn browser_layout_items(state: &BrowserState, window: &BrowserWindow) -> Vec
                 .entry(),
         );
     }
-    if address_in_toolbar {
+    if address_in_toolbar && !is_slim {
         address.push(
             MenuItem::new("layout:compactToolbar", "Compact Toolbar")
                 .checked(s.compact_toolbar)
@@ -1752,7 +1761,7 @@ pub fn browser_layout_items(state: &BrowserState, window: &BrowserWindow) -> Vec
                 .entry(),
         );
     }
-    if !in_sidebar && !minimal {
+    if !in_sidebar && !minimal && !is_slim {
         address.push(
             MenuItem::new("layout:singleBar", "Single Bar")
                 .checked(s.single_bar)
@@ -1770,9 +1779,13 @@ pub fn browser_layout_items(state: &BrowserState, window: &BrowserWindow) -> Vec
                 !s.frameless(),
             )))
             .entry(),
-        MenuItem::new("layout:autoHide", "Auto-Hide Tabs")
+        if is_slim {
+            MenuItem::new("layout:keepSlimOpen", "Keep Strip Open").checked(s.slim_strip_open)
+        } else {
+            MenuItem::new("layout:autoHide", "Auto-Hide Tabs")
+                .checked(state.auto_hides_tabs(window.id.as_str()))
+        }
             .icon(Icon::Eye)
-            .checked(state.auto_hides_tabs(window.id.as_str()))
             .shortcut(hint(state, "toggleSidebar"))
             .msg(store(Action::ToggleSidebar {
                 window: window.id.clone(),
@@ -1811,22 +1824,36 @@ pub fn browser_layout_items(state: &BrowserState, window: &BrowserWindow) -> Vec
                 "layout:sidebarLeft",
                 "Sidebar on Left",
                 Icon::SidebarLeft,
-                in_sidebar && !right,
+                !is_slim && in_sidebar && !right,
                 !in_sidebar && !right,
             ),
             layout(
                 "layout:sidebarRight",
                 "Sidebar on Right",
                 Icon::SidebarRight,
-                in_sidebar && right,
+                !is_slim && in_sidebar && right,
                 !in_sidebar && right,
             ),
             layout(
                 "layout:top",
                 "Top Tab Bar",
                 Icon::TopStrip,
-                !in_sidebar,
+                !is_slim && !in_sidebar,
                 in_sidebar,
+            ),
+        ],
+        vec![
+            slim_on(
+                "layout:slimRight",
+                "Slim Strip on Right",
+                Icon::InsetRight,
+                SlimStrip::Right,
+            ),
+            slim_on(
+                "layout:slimLeft",
+                "Slim Strip on Left",
+                Icon::HalfLeft,
+                SlimStrip::Left,
             ),
         ],
         address,

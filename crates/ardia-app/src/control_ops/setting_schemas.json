@@ -1388,6 +1388,63 @@
   "synced": true
  },
  {
+  "key": "slimStrip",
+  "schema": {
+   "type": "string",
+   "enum": [
+    "off",
+    "right",
+    "left",
+    "top",
+    "bottom"
+   ]
+  },
+  "default": "off",
+  "writable": true,
+  "synced": true
+ },
+ {
+  "key": "slimStripWidth",
+  "schema": {
+   "type": "number",
+   "minimum": 44,
+   "maximum": 72
+  },
+  "default": 52,
+  "writable": true,
+  "synced": true
+ },
+ {
+  "key": "slimStripOpen",
+  "schema": {
+   "type": "boolean"
+  },
+  "default": false,
+  "writable": true,
+  "synced": false
+ },
+ {
+  "key": "slimStripPins",
+  "schema": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "default": [],
+  "writable": true,
+  "synced": true
+ },
+ {
+  "key": "wakeTabsWhenScrolling",
+  "schema": {
+   "type": "boolean"
+  },
+  "default": false,
+  "writable": true,
+  "synced": true
+ },
+ {
   "key": "addressBarButtons",
   "schema": {
    "type": "string",

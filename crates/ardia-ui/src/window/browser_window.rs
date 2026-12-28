@@ -10,6 +10,7 @@ use crate::sidebar::motion_clock;
 use crate::window::place_at::PlaceAt;
 use ardia_state::model::{EffectiveLayout, SidebarSide};
 use ardia_state::omnibox::url::resolve_input;
+use ardia_state::settings::SlimStrip;
 use ardia_state::tabs::{FindState, Tab};
 use ardia_state::windows::{CommandBarPlacementState, CommandBarState, NewTabTarget, Popover};
 use ardia_state::{
@@ -162,6 +163,7 @@ pub struct BrowserWindowView {
     pub(crate) people: Entity<crate::profiles::layer::PeopleLayer>,
     pub(crate) report_sheet: Option<Entity<crate::report::sheet::ReportSheetView>>,
     pub(crate) site: crate::site::SiteUi,
+    pub(crate) slim: crate::window::slim_strip::Slim,
     pub(crate) downloads_motion: crate::popovers::downloads::Motion,
     pub(crate) native_popovers: crate::native_popover::NativePopovers,
     pub(crate) split_empty: crate::content::split_empty::SplitEmptyPanes,
@@ -590,6 +592,7 @@ impl BrowserWindowView {
             people,
             report_sheet: None,
             site: crate::site::SiteUi::new(),
+            slim: crate::window::slim_strip::Slim::new(),
             downloads_motion: crate::popovers::downloads::Motion::default(),
             native_popovers: crate::native_popover::NativePopovers::default(),
             split_empty: Default::default(),
@@ -3191,6 +3194,7 @@ impl BrowserWindowView {
             .window(self.window_id.as_str())
             .is_some_and(|w| w.kind.shows_sidebar())
             && self.state.effective_layout(self.window_id.as_str()) != EffectiveLayout::TopStrip
+            && self.slim_side() == SlimStrip::Off
     }
 
     fn resize_sidebar(&mut self, width: f32, window: &mut Window, cx: &mut Context<Self>) {
@@ -3972,6 +3976,9 @@ impl BrowserWindowView {
             cx.notify();
             return;
         }
+        if self.slim_dismiss(window, cx) {
+            return;
+        }
         let active = self
             .state
             .active_tab(self.window_id.as_str())
@@ -4346,7 +4353,8 @@ impl BrowserWindowView {
             float: self.float_morph.value(now),
             peek: self.float_peek.value(now),
         };
-        let computed = chrome_layout_morphing(
+        let slim = self.slim_side();
+        let mut computed = chrome_layout_morphing(
             LayoutInput {
                 width,
                 height,
@@ -4381,6 +4389,9 @@ impl BrowserWindowView {
             },
             morph,
         );
+        if slim != SlimStrip::Off {
+            computed.reserve_slim_strip(self.slim_room(), slim != SlimStrip::Left);
+        }
         self.layout = Some(computed);
         computed
     }
@@ -5399,6 +5410,7 @@ impl BrowserWindowView {
         let stock_was_mounted = self.stock_mounted.replace(false);
         let stock_shown = !root_replaced || stock_was_mounted;
         self.sync_page_full_screen(window, cx);
+        self.sync_slim(window, cx);
         let window_full = self.window_full_screen(window);
         let page_full = self.full_screen_page().is_some();
         let menu_bar_shown = self.menu_bar_shown(window, page_full);
@@ -5626,6 +5638,7 @@ impl BrowserWindowView {
             || panel_motion.moving
             || share_moving
             || toolbar_moving
+            || self.slim.moving(now)
         {
             if dock_moving {
                 window.hold_interactive_motion();
@@ -6327,6 +6340,8 @@ impl BrowserWindowView {
         } else {
             Vec::new()
         };
+        let slim_strip =
+            crate::window::slim_strip::slim_strip(self, &chrome, maximized, frame, window, cx);
         let root = div().id("browser-window");
         let body = crate::sidebar::drag::track_cross_window(root, &chrome)
             .key_context(
@@ -6574,6 +6589,7 @@ impl BrowserWindowView {
                     strip_cover,
                 ))
             })
+            .children(slim_strip.filter(|_| !root_replaced))
             .children(corner_captions)
             .when(downloads_open || downloads_appear > 0.0, |this| {
                 this.child(

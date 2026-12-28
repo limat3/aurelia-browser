@@ -146,6 +146,11 @@ pub const DESCRIBED: &[(&str, &str)] = &[
     ("addressBar", "must be toolbar or sidebar"),
     ("compactToolbar", "must be true or false"),
     ("singleBar", "must be true or false"),
+    ("slimStrip", "must be off, right, left, top or bottom"),
+    ("slimStripWidth", "must be a number from 44 to 72"),
+    ("slimStripOpen", "must be true or false"),
+    ("slimStripPins", "must be a list of strings"),
+    ("wakeTabsWhenScrolling", "must be true or false"),
     ("addressBarButtons", "must be hover or always"),
     (
         "addressBarAction",

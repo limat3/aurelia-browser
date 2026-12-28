@@ -278,7 +278,7 @@ fn pick(
     }
 }
 
-fn menu(
+pub(crate) fn menu(
     c: &Chrome,
     tab: &Tab,
 ) -> impl Fn(&MouseDownEvent, &mut gpui::Window, &mut gpui::App) + 'static {
@@ -296,7 +296,7 @@ fn menu(
     }
 }
 
-fn middle_press(
+pub(crate) fn middle_press(
     c: &Chrome,
     tab: &Tab,
 ) -> impl Fn(&MouseDownEvent, &mut gpui::Window, &mut gpui::App) + 'static {
@@ -305,7 +305,7 @@ fn middle_press(
     move |_, window, cx| emit.send(Msg::MiddlePressTab(id.clone()), window, cx)
 }
 
-fn middle_release(
+pub(crate) fn middle_release(
     c: &Chrome,
     tab: &Tab,
 ) -> impl Fn(&gpui::MouseUpEvent, &mut gpui::Window, &mut gpui::App) + 'static {
@@ -323,7 +323,7 @@ fn middle_release(
     }
 }
 
-fn middle_cancel(
+pub(crate) fn middle_cancel(
     c: &Chrome,
     tab: &Tab,
 ) -> impl Fn(&gpui::MouseUpEvent, &mut gpui::Window, &mut gpui::App) + 'static {

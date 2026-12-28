@@ -245,6 +245,7 @@ pub mod system_probe;
 pub mod system_quit;
 pub mod system_setup;
 pub mod system_state;
+mod system_volume;
 pub mod tab_lifecycle;
 mod tab_offers;
 pub mod tab_pictures;

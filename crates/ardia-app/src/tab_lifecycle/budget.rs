@@ -76,6 +76,14 @@ pub fn tab_memory(tasks: &Value, sessions: &HashMap<i64, TabId>) -> TabMemory {
         .collect()
 }
 
+fn heaviest(memory: &TabMemory) -> Option<(TabId, u64)> {
+    memory
+        .iter()
+        .filter(|(_, process)| process.bytes > 0)
+        .max_by(|(a, x), (b, y)| x.bytes.cmp(&y.bytes).then_with(|| b.as_str().cmp(a.as_str())))
+        .map(|(tab, process)| (tab.clone(), process.bytes))
+}
+
 #[derive(Default)]
 struct SharedProcess {
     bytes_left: u64,
@@ -271,6 +279,21 @@ impl AppCoordinator {
         }
     }
 
+    pub(crate) fn read_heaviest_tab(&self) {
+        let Some(engine) = self.engine().filter(|engine| engine.is_started()) else {
+            return;
+        };
+        let reply = engine.call_service("ac_tasks_list", "", "{}");
+        let me = self.weak();
+        self.spawn(async move {
+            let tasks = reply.await;
+            if let (Some(me), Ok(tasks)) = (me.upgrade(), tasks) {
+                let found = heaviest(&tab_memory(&tasks, &me.session_tab_map()));
+                me.bridge.lock().lifecycle.heaviest_tab = found;
+            }
+        });
+    }
+
     pub(super) fn read_tab_memory(&self, now: Millis, read: u64, warm: bool) {
         let Some(engine) = self.engine().filter(|engine| engine.is_started()) else {
             return;
@@ -358,6 +381,15 @@ mod tests {
     const NOW: Millis = 10_000 * MINUTE_MS;
 
     type Keep = fn(&mut TabSleepFacts);
+
+    #[test]
+    fn the_heaviest_tab_is_the_one_whose_process_holds_the_most() {
+        let read = memory(&[("a", 1, 300), ("b", 2, 1240), ("c", 3, 0)]);
+        assert_eq!(heaviest(&read), Some((TabId::new("b"), 1240 * MIB)));
+        assert_eq!(heaviest(&memory(&[("c", 3, 0)])), None);
+        let shared = memory(&[("y", 7, 1), ("x", 7, 1)]);
+        assert_eq!(heaviest(&shared), Some((TabId::new("x"), MIB)));
+    }
 
     fn rules(tabs: usize) -> SleepRules {
         SleepRules {

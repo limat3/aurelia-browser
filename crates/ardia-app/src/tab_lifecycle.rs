@@ -625,6 +625,7 @@ pub struct LifecycleBook {
     last_sweep_at: Option<Millis>,
     sweep_backlog: bool,
     memory_reads: u64,
+    pub(crate) heaviest_tab: Option<(TabId, u64)>,
     last_pressure: MemoryPressure,
     footprint: FootprintWatch,
     memory_trim: MemoryTrimState,

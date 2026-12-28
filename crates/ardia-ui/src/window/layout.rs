@@ -113,6 +113,22 @@ impl ChromeLayout {
         )
     }
 
+    pub(crate) fn reserve_slim_strip(&mut self, room: f32, trailing: bool) {
+        if self.page_full_screen {
+            return;
+        }
+        let taken = (room - self.frame.inset).max(0.0);
+        self.card.w = (self.card.w - taken).max(0.0);
+        if !trailing {
+            self.card.x += taken;
+        }
+        self.unreserved_card = self.card;
+        self.held = HeldPageSpans::new(self.card, self.card.w);
+        if crate::window::caption_buttons::platform() != ardia_state::shortcuts::Platform::Mac {
+            self.caption_corner = None;
+        }
+    }
+
     pub(crate) fn reserve_side_panel_room(&mut self, room: f32) {
         self.reserve_side_panel_room_beside(room, room);
     }

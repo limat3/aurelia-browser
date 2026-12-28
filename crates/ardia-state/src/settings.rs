@@ -44,6 +44,7 @@ string_enum!(SleepUnusedTabsAfter { Never = "never", OneHour = "1h", FourHours =
 string_enum!(BookmarksBar { Always = "always", NewTab = "newTab", Never = "never" } default Never);
 string_enum!(Appearance { Auto = "auto", Light = "light", Dark = "dark" } default Auto);
 string_enum!(PageScrollBars { System = "system", Thin = "thin" } default Thin);
+string_enum!(SlimStrip { Off = "off", Right = "right", Left = "left", Top = "top", Bottom = "bottom" } default Off);
 string_enum!(AddressBar { Toolbar = "toolbar", Sidebar = "sidebar" } default Toolbar);
 string_enum!(AddressBarButtons { Hover = "hover", Always = "always" } default Hover);
 string_enum!(AddressBarAction { CopyLink = "copyLink", Bookmark = "bookmark", Share = "share", FindOnPage = "findOnPage" } default CopyLink);
@@ -246,6 +247,18 @@ pub fn valid_default_page_zoom(v: &f64) -> bool {
 )]
 fn page_frame(v: &f64) -> bool {
     v.fract() == 0.0 && (f64::from(PAGE_FRAME_MIN)..=f64::from(PAGE_FRAME_MAX)).contains(v)
+}
+
+pub const SLIM_STRIP_WIDTH: f64 = 52.0;
+pub const SLIM_STRIP_LEAST: f64 = 44.0;
+pub const SLIM_STRIP_MOST: f64 = 72.0;
+
+#[expect(
+    clippy::trivially_copy_pass_by_ref,
+    reason = "settings validators share the fn(&T) -> bool shape of the settings table"
+)]
+fn slim_strip_width(v: &f64) -> bool {
+    (SLIM_STRIP_LEAST..=SLIM_STRIP_MOST).contains(v)
 }
 
 fn tab_corners(v: &Option<f64>) -> bool {
@@ -482,6 +495,11 @@ settings! {
     address_bar: "addressBar" => AddressBar = AddressBar::Toolbar, any, true;
     compact_toolbar: "compactToolbar" => bool = false, any, true;
     single_bar: "singleBar" => bool = true, any, true;
+    slim_strip: "slimStrip" => SlimStrip = SlimStrip::Off, any, true;
+    slim_strip_width: "slimStripWidth" => f64 = SLIM_STRIP_WIDTH, slim_strip_width, true;
+    slim_strip_open: "slimStripOpen" => bool = false, any, false;
+    slim_strip_pins: "slimStripPins" => Vec<String> = Vec::new(), any, true;
+    wake_tabs_when_scrolling: "wakeTabsWhenScrolling" => bool = false, any, true;
     address_bar_buttons: "addressBarButtons" => AddressBarButtons = AddressBarButtons::Hover, any, true;
     address_bar_action: "addressBarAction" => AddressBarAction = AddressBarAction::CopyLink, any, true;
     container_indicator: "containerIndicator" => ContainerIndicator = ContainerIndicator::Tint, any, true;
@@ -855,7 +873,7 @@ mod tests {
         keys.dedup();
         assert_eq!(keys.len(), SETTINGS.len());
         assert_eq!(Settings::from_value(Some(&Value::Object(fields))), defaults);
-        assert_eq!(SETTINGS.len(), 167);
+        assert_eq!(SETTINGS.len(), 172);
         assert_eq!(SETTINGS.iter().filter(|s| !s.config_file).count(), 20);
     }
 

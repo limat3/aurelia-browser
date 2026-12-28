@@ -821,7 +821,7 @@ pub fn caption_buttons(
         .collect()
 }
 
-fn closes_the_browser_window(c: &Chrome) -> CloseWith {
+pub(crate) fn closes_the_browser_window(c: &Chrome) -> CloseWith {
     let emit = c.emit.clone();
     std::rc::Rc::new(move |window, cx| {
         emit.send(

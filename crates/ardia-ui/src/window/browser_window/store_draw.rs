@@ -143,6 +143,9 @@ impl BrowserWindowView {
         redraw_card: bool,
         cx: &mut Context<Self>,
     ) {
+        if draw == StoreDraw::Full && self.slim_side() != ardia_state::settings::SlimStrip::Off {
+            self.root_draw.update(cx, |_, cx| cx.notify());
+        }
         match (draw, diff) {
             (StoreDraw::AlreadyDrawn, _) => {}
             (StoreDraw::CommandOverlay, _) => self.root_draw.update(cx, |_, cx| cx.notify()),

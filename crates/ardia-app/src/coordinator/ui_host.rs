@@ -961,6 +961,18 @@ impl UiHost for AppCoordinator {
         }
     }
 
+    fn turn_system_volume(&self, steps: i32) -> Option<u8> {
+        crate::system_volume::turn(steps)
+    }
+
+    fn heaviest_tab(&self) -> Option<(TabId, u64)> {
+        self.bridge.lock().lifecycle.heaviest_tab.clone()
+    }
+
+    fn weigh_tabs(&self) {
+        self.read_heaviest_tab();
+    }
+
     fn media_session(&self, tab_id: &TabId) -> Option<ardia_ui::media::session::Session> {
         self.media_session_of(tab_id)
     }
