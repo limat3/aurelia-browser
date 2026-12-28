@@ -22,4 +22,4 @@ if [ "$(git rev-parse HEAD)" != "$tested" ]; then
   installer="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/workflows/aurelia.yml?query=branch%3Aaurelia"
 fi
 "$tell" "Security update ready: $branch" \
-  "The new engine passed every test and is part of Aurelia now. The installer is Aurelia-Setup-arm64 at $installer"
+  "The new engine passed every test and is part of Aurelia now. The installers for ARM64 and x64 are at $installer"
