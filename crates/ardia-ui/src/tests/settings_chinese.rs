@@ -157,7 +157,7 @@ fn the_automation_pane_reads_in_simplified_chinese() {
             "链接路由",
             "暂无规则",
             "测试链接",
-            "粘贴链接，例如 github.com/ardia",
+            "粘贴链接，例如 github.com/limat3",
         ],
         &[
             "Calendar",

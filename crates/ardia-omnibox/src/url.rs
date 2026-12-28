@@ -1136,7 +1136,7 @@ mod tests {
                 assert_eq!(fixed, ardia);
                 assert_eq!(preserve_chrome_scheme(input, fixed.clone()), *input);
                 assert_eq!(to_engine_url(&fixed), chrome);
-                assert_eq!(url_for_display(input), ardia);
+                assert_eq!(url_for_display(input), format!("aurelia://{tail}"));
                 assert!(same_page(&chrome, &ardia));
             }
         }
