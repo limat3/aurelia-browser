@@ -525,7 +525,7 @@ impl Strip<'_, '_> {
             })
             .when(heavy.is_some(), |this| {
                 this.child(
-                    self.mark(Icon::Bang, c.p.warning, true)
+                    self.mark(Icon::Bang, c.p.panel_text.warning_glyph, true)
                         .debug_selector(|| "slim-heaviest".into()),
                 )
             });

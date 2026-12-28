@@ -33,6 +33,7 @@ pub fn enabler(when: When, settings: &Settings, system: &System) -> Option<&'sta
         When::Glass => "appearance.interfaceStyle",
         When::Outlines => "appearance.elementOutlines",
         When::Sidebar => "tabs.layout",
+        When::SlimStrip => "tabs.slimStrip",
         When::SidebarAddress if top => "tabs.layout",
         When::ToolbarAddress if !minimalism => "appearance.addressBar",
         When::CentredCommandBar if !minimalism => "appearance.commandBarPlacement",

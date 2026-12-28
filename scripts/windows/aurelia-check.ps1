@@ -133,6 +133,17 @@ foreach ($bar in @(
   Start-Process "$app\Aurelia.exe" -RedirectStandardError "$out\$($bar.name).txt"
   Start-Sleep -Seconds 10
   Save-Screen "$($bar.name)-new-tab"
+  if ($bar.name -eq "slim-right") {
+    $screen = [System.Windows.Forms.SystemInformation]::WorkingArea
+    foreach ($step in 0..3) {
+      [System.Windows.Forms.Cursor]::Position = New-Object System.Drawing.Point ($screen.Right - 26), (400 + $step)
+      Start-Sleep -Milliseconds 100
+    }
+    Start-Sleep -Seconds 2
+    Save-Screen "slim-right-pointed"
+    [System.Windows.Forms.Cursor]::Position = New-Object System.Drawing.Point 300, 200
+    Start-Sleep -Seconds 1
+  }
   Save-Page "$($bar.name)-page" "https://limat3.github.io/aurelia-business-solutions/" 6
   Stop-Aurelia
 }

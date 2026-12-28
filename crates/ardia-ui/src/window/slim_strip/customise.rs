@@ -364,7 +364,6 @@ impl Strip<'_, '_> {
         let body = div()
             .id("slim-tray-body")
             .size_full()
-            .overflow_y_scroll()
             .track_focus(&desk.focus)
             .on_key_down(cx.listener(|view, event, window, cx| {
                 view.slim_edit_key(event, window, cx);
@@ -386,15 +385,23 @@ impl Strip<'_, '_> {
             .child(line(hint, p.text_secondary, type_size::body()))
             .child(
                 div()
-                    .flex()
-                    .flex_wrap()
-                    .gap(px(8.0))
-                    .py(px(16.0))
-                    .children(chips),
+                    .id("slim-tray-chips")
+                    .flex_1()
+                    .min_h_0()
+                    .overflow_y_scroll()
+                    .child(
+                        div()
+                            .flex()
+                            .flex_wrap()
+                            .gap(px(8.0))
+                            .py(px(16.0))
+                            .children(chips),
+                    ),
             )
             .child(
                 div()
                     .flex()
+                    .flex_none()
                     .items_center()
                     .justify_between()
                     .gap(px(24.0))
@@ -426,6 +433,7 @@ impl Strip<'_, '_> {
             .child(
                 div()
                     .flex()
+                    .flex_none()
                     .justify_end()
                     .gap(px(8.0))
                     .pt(px(8.0))

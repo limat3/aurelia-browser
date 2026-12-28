@@ -147,6 +147,7 @@ pub enum When {
     MacOnly,
     Sidebar,
     TopTabs,
+    SlimStrip,
     GlassAvailable,
     Glass,
     Outlines,
@@ -273,6 +274,7 @@ impl Row {
             When::Always
             | When::Sidebar
             | When::TopTabs
+            | When::SlimStrip
             | When::Outlines
             | When::SidebarAddress
             | When::StandardLayout
@@ -332,6 +334,7 @@ impl Row {
             | When::KeepOnTop => true,
             When::Sidebar => !top,
             When::TopTabs => top,
+            When::SlimStrip => settings.slim_strip != ardia_state::settings::SlimStrip::Off,
             When::Glass => settings.interface_style == InterfaceStyle::Glass,
             When::Outlines => settings.element_outlines,
             When::SidebarAddress => !top && !settings.minimalism_mode,
@@ -837,13 +840,16 @@ pub const ROWS: &[Row] = &[
         .keys("icons rail vertical tabs compact sidebar narrow thin"),
     row("tabs.slimTopBar", Tabs, "Layout", "Top bar with the slim strip", Toggle("slimTopBar"))
         .says("Address box and buttons above the page. It hides while you scroll down.")
-        .keys("address bar toolbar url bar buttons above slim strip"),
+        .keys("address bar toolbar url bar buttons above slim strip")
+        .when(When::SlimStrip, ""),
     row("tabs.customizeSlimStrip", Tabs, "Layout", "Slim strip buttons", Button("Customize…", Act::Command(crate::window::slim_strip::CUSTOMISE)))
-        .says("Drag buttons onto the strip or the top bar. Turn the slim strip on first.")
-        .keys("customise customize toolbar buttons rearrange move drag pin icons"),
+        .says("Drag buttons onto the strip or the top bar.")
+        .keys("customise customize toolbar buttons rearrange move drag pin icons")
+        .when(When::SlimStrip, ""),
     row("tabs.wakeTabsWhenScrolling", Tabs, "Layout", "Wake sleeping tabs when scrolling", Toggle("wakeTabsWhenScrolling"))
         .says("The mouse wheel switches tabs in the slim strip. When off, it skips sleeping tabs.")
-        .keys("mouse wheel scroll switch tabs asleep sleep slim strip"),
+        .keys("mouse wheel scroll switch tabs asleep sleep slim strip")
+        .when(When::SlimStrip, ""),
     row("tabs.autoHideTabs", Tabs, "Layout", "Auto-hide tabs", Toggle("autoHideTabs"))
         .says("Tabs slide away until you point at the edge.")
         .keys("hide tabs hide sidebar show sidebar toggle sidebar sidebar shortcut cmd s hide tab bar tab strip top tabs focus mode full screen zen window edge slide"),
