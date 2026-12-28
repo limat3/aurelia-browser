@@ -2,10 +2,9 @@ use std::sync::{Arc, RwLock};
 
 use crate::color::RgbaColor;
 use crate::profile_theme::{
-    Backdrop, BackdropTint, CustomBackdrop, ProfileColor, Theme, ThemeFamily, ThemeMode,
-    ThemeTexture,
+    Backdrop, BackdropTint, CustomBackdrop, Theme, ThemeFamily, ThemeMode, ThemeTexture,
 };
-use crate::tokens::{self, ColorRoles};
+use crate::tokens::{self, ColorRoles, ProfileColor};
 
 const READABLE: f32 = 4.6;
 const STEP: f32 = 0.04;
