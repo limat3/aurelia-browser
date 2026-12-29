@@ -15,7 +15,7 @@
 - uBlock Origin and SpeedCraft built in, and extensions from the Chrome Web Store
 - No usage data, crash reports or other tracking sent to anyone
 
-There's no public download yet. The Aurelia for Windows ARM workflow builds the installer.
+[Download the latest release](https://github.com/limat3/aurelia-browser/releases/latest): x64 for Intel and AMD PCs, ARM64 for Windows on ARM. Aurelia doesn't update itself yet, so come back for newer versions.
 
 ## Security updates
 
