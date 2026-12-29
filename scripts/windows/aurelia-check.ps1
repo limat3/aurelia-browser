@@ -59,10 +59,12 @@ foreach ($old in "ArdiaApp.dll", "Ardia.build.json", "windows-update.pem") { [Sy
 Invoke-Quietly $Setup
 $leftovers = @(Get-ChildItem $app -Force | Where-Object { $_.Name -match "ardia|windows-update" } | ForEach-Object Name)
 
-$tidy = Start-Job { while ($true) { Get-Process wsl, wslinstaller, WindowsTerminal -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep -Milliseconds 300 } }
+$tidy = Start-Job { while ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { Get-Process wsl, wslinstaller, WindowsTerminal -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep -Milliseconds 300 } }
 
 function Clear-Desktop {
-  Get-Process WWAHost, UserOOBEBroker, CloudExperienceHost*, StartMenuExperienceHost, SearchHost, WindowsTerminal -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+  if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") {
+    Get-Process WWAHost, UserOOBEBroker, CloudExperienceHost*, StartMenuExperienceHost, SearchHost, WindowsTerminal -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+  }
   Start-Sleep -Seconds 3
   (New-Object -ComObject Shell.Application).MinimizeAll()
   Start-Sleep -Seconds 1
