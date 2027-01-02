@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "generatedAt": "2027-01-02T18:43:22.591Z",
+ "defaultBranch": "aurelia",
+ "mainSha": "1613f77c45b03a38735335450940ac77c37227e7",
+ "autoMergeAllowed": false,
+ "prs": [],
+ "actions": [],
+ "state": {
+  "stalled": {},
+  "jsonTried": {},
+  "visualByHead": {},
+  "uiSurfaceByHead": {},
+  "examinedRuns": []
+ }
+}
